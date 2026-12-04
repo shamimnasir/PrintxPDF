@@ -5,7 +5,8 @@ Readability strips the ads, menus and comment walls and you can delete blocks,
 resize text and images, then Print, save a PDF or PNG, or email it.
 
 The extension itself is a launcher. All the cleaning and exporting happens on the
-site, in your browser: nothing is uploaded and the extension makes no network
+site, in your browser. The site fetches the article through a proxy, so the proxy sees
+the page's address; your edits are never uploaded, and the extension makes no network
 requests of its own.
 
 ## What you get

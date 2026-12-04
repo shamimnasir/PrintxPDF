@@ -3,11 +3,49 @@
 Everything a human has to paste into the Chrome Web Store developer dashboard,
 field by field, plus the images that still have to be produced by hand.
 
-Package to upload: `dist-extension/printxpdf-extension-v1.0.0.zip` (12 KB), produced by
+Package to upload: `dist-extension/printxpdf-extension-v1.0.2.zip` (18 KB), produced by
 `node scripts/build-extension.mjs`. The same bytes are copied to
 `public/downloads/printxpdf-chrome-extension.zip`, which the site serves; either file works.
 `manifest.json` sits at the archive root, and README / PRIVACY / STORE_LISTING / `tools/` /
 `store-assets/` are excluded.
+
+## Release 1.0.2: what to upload
+
+This is an update to the published item, not a new submission. Open the item in the
+developer dashboard and work through these in order.
+
+1. **Package** (Package tab, "Upload new package"):
+   `dist-extension/printxpdf-extension-v1.0.2.zip` (18,084 bytes, 9 files), or the identical
+   `public/downloads/printxpdf-chrome-extension.zip`. `manifest.json` says `"version": "1.0.2"`.
+   `dist-extension/` is not committed: if the file is missing, run
+   `node scripts/build-extension.mjs` and it is rebuilt from `extension/`.
+2. **Store listing images** (Store listing tab). Replace each with the file of the same role:
+
+   | Slot | File |
+   | --- | --- |
+   | Store icon | `extension/icons/icon-128.png` (the PX logo) |
+   | Screenshot 1 | `extension/store-assets/screenshot-1-before-after.png` |
+   | Screenshot 2 | `extension/store-assets/screenshot-1-cleaner.png` |
+   | Screenshot 3 | `extension/store-assets/screenshot-3-extension-page.png` |
+   | Small promo tile | `extension/store-assets/promo-small-440x280.png` |
+   | Marquee promo tile | `extension/store-assets/promo-marquee-1400x560.png` |
+
+   Remove any older screenshot still in the listing that shows the old blue site.
+3. **Text fields:** no change is needed. The name, descriptions, single-purpose statement,
+   permission justifications and privacy answers below still match the code. The
+   permissions did not change in 1.0.2.
+4. **Submit for review.**
+
+What changed in 1.0.2 (the Web Store has no release-notes field; this is for the record):
+
+- The popup uses the new PrintxPDF look: a paper card on the dark desk, the orange
+  "Clean this page" button and the PX logo. Every text colour meets 4.5:1 contrast.
+- The "Edit this PDF" button now only appears when the tab is a PDF. In 1.0.1 a CSS rule
+  overrode its `hidden` attribute, so it showed on every page.
+- "Paste text" and "Copy clean link" sit level with each other again.
+- No change to permissions, behaviour, network use or stored data.
+
+---
 
 Policy sources this pack was checked against:
 
@@ -88,8 +126,9 @@ the address of one tab, only after you click, and only until you navigate away.
 That is why Chrome never warns you that this extension can "read and change all
 your data on all websites". It cannot.
 
-The cleaning itself happens on printxpdf.com, in your own browser. No document is
-uploaded to a server.
+The cleaning itself happens on printxpdf.com, in your own browser. To read the article,
+the page's web address is fetched through a proxy (ours first, a public one as a fallback),
+so the proxy sees that address. Your edits and screenshots are never uploaded.
 
 Privacy policy: https://printxpdf.com/extension-privacy
 ```
@@ -123,6 +162,7 @@ is the proof.
 | `storage` | `The extension stores two small values on the user's own machine and nothing else. chrome.storage.sync holds "openInNewTab", the state of the "Open in a new tab" checkbox in the popup, so the preference follows the user's Chrome profile. chrome.storage.local holds "lastSelection": a timestamp and a boolean recording whether the last clipboard copy succeeded, so the popup can remind the user to paste. Neither value contains page content, selected text, browsing history or anything identifying, and neither is transmitted anywhere.` |
 | `scripting` | `Used for exactly one feature: the "Print just this selection" context-menu item. chrome.scripting.executeScript runs a single function, once, in the tab the user just right-clicked, which serialises the user's own text selection into HTML and copies it to the clipboard. printxpdf.com is a static client-side site with no upload endpoint, and a URL query string cannot carry a page of markup, so the clipboard is how the selection reaches the paste box. There is no persistent content script and no content_scripts entry in the manifest. The injection is only ever attempted on http/https tabs, and only in response to the user's own click on that menu item, under the activeTab grant that click creates.` |
 | `clipboardWrite` | `The "Print just this selection" feature has to place the user's selected text on the clipboard, because that is how the selection reaches the paste box on printxpdf.com. The injected function calls navigator.clipboard.writeText and, when a page's permissions policy refuses the async Clipboard API, falls back to document.execCommand('copy'); Chrome requires the clipboardWrite permission for that fallback and to write reliably without transient activation. The extension only ever writes to the clipboard, never reads it, and only writes content the user selected themselves or a printxpdf.com link the user asked to copy.` |
+| `downloads` | `Used for exactly one feature: the "Capture visible tab" button in the popup. chrome.tabs.captureVisibleTab takes a PNG of the tab the user is looking at, under the activeTab grant from opening the popup, and chrome.downloads.download saves it to the user's own computer with the Save As dialog open. The image is never uploaded or sent anywhere. No other download is ever started.` |
 
 ### Are you using remote code?
 
@@ -223,7 +263,7 @@ reviewer checking single purpose could read it as unrelated functionality.
    Google account first; the dashboard requires it.
 2. **Verify the contact email** on the account (Account tab → contact email →
    verify). An unverified email blocks publishing.
-3. **The package is built:** upload `dist-extension/printxpdf-extension-v1.0.0.zip` (or the
+3. **The package is built:** upload `dist-extension/printxpdf-extension-v1.0.2.zip` (or the
    identical `public/downloads/printxpdf-chrome-extension.zip`) via "Add new item". Rebuild
    with `node scripts/build-extension.mjs` only if you change the extension source.
 4. **The privacy policy page is live** at <https://printxpdf.com/extension-privacy>. Open it

@@ -18,7 +18,6 @@ const PASTE_URL = `${PRINT_URL}?paste=1`
 const el = {
   target: document.getElementById('target'),
   clean: document.getElementById('clean'),
-  editpdf: document.getElementById('editpdf'),
   capture: document.getElementById('capture'),
   paste: document.getElementById('paste'),
   copy: document.getElementById('copy'),
@@ -141,7 +140,6 @@ async function init() {
     el.target.textContent = pretty(pageUrl)
     el.target.title = pageUrl
     if (isPdfUrl(pageUrl)) {
-      el.editpdf.hidden = false
       el.clean.textContent = 'Edit this PDF'
       el.clean.title = 'Open the same PDF editor used on printxpdf.com'
     }
@@ -177,12 +175,6 @@ async function openTab(url) {
 
 el.clean.addEventListener('click', async () => {
   await openTab(pageUrl ? (isPdfUrl(pageUrl) ? `${EDIT_URL}?url=${encodeURIComponent(pageUrl)}` : cleanUrlFor(pageUrl)) : PRINT_URL)
-  window.close()
-})
-
-el.editpdf.addEventListener('click', async () => {
-  if (!pageUrl) return
-  await openTab(`${EDIT_URL}?url=${encodeURIComponent(pageUrl)}`)
   window.close()
 })
 

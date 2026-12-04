@@ -3,7 +3,7 @@
  * Plugin Name:       PrintxPDF Print & PDF Button
  * Plugin URI:        https://printxpdf.com/wordpress
  * Description:       Adds a Print, Save-as-PDF and Email button row to your posts and pages. Printing happens in the visitor's browser. No account, no API key, no tracking, and nothing is sent anywhere by the plugin.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Nasir Uddin Shamim
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PRINTXPDF_VERSION', '1.0.0' );
+define( 'PRINTXPDF_VERSION', '1.0.1' );
 define( 'PRINTXPDF_URL', plugin_dir_url( __FILE__ ) );
 define( 'PRINTXPDF_OPTION', 'printxpdf_settings' );
 define( 'PRINTXPDF_GROUP', 'printxpdf_settings_group' );
