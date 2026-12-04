@@ -33,11 +33,16 @@ if ! command -v svn >/dev/null 2>&1; then
   echo
   echo "  brew install subversion"
   echo
-  echo "then run this script again."
+  echo "then run this script again. Homebrew no longer builds it for Intel Macs; there, use Docker:"
+  echo
+  echo "  bash wordpress-plugin/release-docker.sh"
   exit 1
 fi
 command -v rsync >/dev/null 2>&1 || die "rsync is not installed."
-command -v node >/dev/null 2>&1 || die "node is not installed; it is needed to validate the plugin first."
+# PXP_SKIP_VALIDATE=1 when the validation already ran on the host (the Docker route below)
+if [ "${PXP_SKIP_VALIDATE:-}" != 1 ]; then
+  command -v node >/dev/null 2>&1 || die "node is not installed; it is needed to validate the plugin first."
+fi
 
 [ -f "$PLUGIN/printxpdf.php" ] || die "cannot find $PLUGIN/printxpdf.php"
 [ -d "$ASSETS" ] || die "cannot find $ASSETS"
@@ -49,8 +54,10 @@ stable_tag="$(sed -n 's/^Stable tag:[[:space:]]*//p' "$PLUGIN/readme.txt" | head
 [ "$stable_tag" = "$VERSION" ] || die "readme.txt says Stable tag $stable_tag, expected $VERSION"
 grep -q "^= $VERSION =" "$PLUGIN/readme.txt" || die "readme.txt has no changelog entry for $VERSION"
 
-say "Validating the plugin with scripts/build-wp-plugin.mjs"
-(cd "$REPO" && node scripts/build-wp-plugin.mjs)
+if [ "${PXP_SKIP_VALIDATE:-}" != 1 ]; then
+  say "Validating the plugin with scripts/build-wp-plugin.mjs"
+  (cd "$REPO" && node scripts/build-wp-plugin.mjs)
+fi
 
 # ---------------------------------------------------------------- checkout
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/printxpdf-svn.XXXXXX")"
