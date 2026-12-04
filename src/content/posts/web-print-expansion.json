@@ -25,7 +25,7 @@
       "metaTitle": "Save an article without ads as a PDF",
       "metaDescription": "Save a clean article as a PDF. Free, no signup, and no watermark. Learn how pasted URLs are processed before you use the cleaner.",
       "published": "2026-11-12",
-      "updated": "2026-11-16",
+      "updated": "2026-12-04",
       "readMinutes": 5,
       "intent": "howto",
       "localize": false,
@@ -79,8 +79,8 @@
         },
         {
           "t": "cta",
-          "tool": "website-to-pdf",
-          "x": "Clean and print a web page. Free, no signup, no watermark."
+          "tool": "html-to-pdf",
+          "x": "Saved the page as an .html file, or copied its code? Turn it into a clean PDF in your tab. Free, no signup, no watermark."
         },
         {
           "t": "h2",
@@ -121,6 +121,18 @@
         },
         {
           "t": "h2",
+          "x": "Tidy the clean view before you save"
+        },
+        {
+          "t": "p",
+          "x": "Once the clean view opens, the toolbar lets you shape the copy before you print it. Delete mode removes any block you click, such as a newsletter box or a related-links list that slipped through. The Style menu sets text size, font, margins, paper size (A4 or Letter) and image size, and it can hide images or remove them all. Links can stay as links, become plain text, or show their URL in the printed copy, which helps when the PDF is a reference."
+        },
+        {
+          "t": "p",
+          "x": "Print and PDF give slightly different files. Print sends the clean view to your browser’s print dialog, so choosing Save as PDF there keeps the text selectable and searchable. The PDF button in the toolbar draws the page as an image inside the PDF instead: pictures survive reliably, but the text cannot be selected or searched. Pick Print when you want to quote or search the article later."
+        },
+        {
+          "t": "h2",
           "x": "Check the PDF before you file it"
         },
         {
@@ -147,7 +159,7 @@
         }
       ],
       "relatedTools": [
-        "website-to-pdf",
+        "html-to-pdf",
         "pdf-to-jpg",
         "remove-metadata"
       ],
@@ -165,7 +177,7 @@
       "metaTitle": "Print a web receipt without ads or menus",
       "metaDescription": "Print a web receipt clearly and check amounts and dates. Free, no signup, no watermark. Choose the method that fits the receipt privacy.",
       "published": "2026-11-12",
-      "updated": "2026-11-16",
+      "updated": "2026-12-04",
       "readMinutes": 5,
       "intent": "howto",
       "localize": false,
@@ -219,8 +231,8 @@
         },
         {
           "t": "cta",
-          "tool": "website-to-pdf",
-          "x": "Clean and print a web page. Free, no signup, no watermark."
+          "tool": "html-to-pdf",
+          "x": "Saved the page as an .html file, or copied its code? Turn it into a clean PDF in your tab. Free, no signup, no watermark."
         },
         {
           "t": "h2",
@@ -253,6 +265,18 @@
         },
         {
           "t": "h2",
+          "x": "When the receipt page is behind a login"
+        },
+        {
+          "t": "p",
+          "x": "Most receipts live in an account area, which a pasted URL cannot reach. You have two safer options. The first is your browser’s own Print, then Save as PDF, while you are signed in. The second is to save the page from your browser (File, then Save Page As, then Web page, HTML only) and open that file in Web Page Cleaner with the Open a saved page tab, or turn it into a PDF with [HTML to PDF](/tools/html-to-pdf). Both of those read the file in your tab, so the order URL is never sent anywhere."
+        },
+        {
+          "t": "p",
+          "x": "In the clean view, Delete mode removes blocks you click, such as product suggestions or a support banner, and the Style menu can hide images so a receipt fits on one page. Check that every line item, discount and tax line is still there before you save. If a store offers an official invoice later, keep that as the main record and treat your printed copy as a backup."
+        },
+        {
+          "t": "h2",
           "x": "Protect receipt details"
         },
         {
@@ -279,7 +303,7 @@
         }
       ],
       "relatedTools": [
-        "website-to-pdf",
+        "html-to-pdf",
         "merge-pdf",
         "remove-metadata"
       ],
@@ -297,7 +321,7 @@
       "metaTitle": "Print a recipe without ads or extra photos",
       "metaDescription": "Print recipes without ads and keep ingredients and steps. Free, no signup, no watermark. Review the page before you save it.",
       "published": "2026-11-12",
-      "updated": "2026-11-16",
+      "updated": "2026-12-04",
       "readMinutes": 5,
       "intent": "howto",
       "localize": false,
@@ -347,8 +371,8 @@
         },
         {
           "t": "cta",
-          "tool": "website-to-pdf",
-          "x": "Clean and print a web page. Free, no signup, no watermark."
+          "tool": "html-to-pdf",
+          "x": "Saved the page as an .html file, or copied its code? Turn it into a clean PDF in your tab. Free, no signup, no watermark."
         },
         {
           "t": "h2",
@@ -381,11 +405,27 @@
         },
         {
           "t": "h2",
+          "x": "Trim the recipe in the clean view"
+        },
+        {
+          "t": "p",
+          "x": "Recipe pages are where the cleaner’s editing tools help most. After the page loads, turn on Delete mode and click any block you do not want, such as the opening story, a video box or a list of other recipes. Click and drag to remove several blocks at once, and use Undo if you take away too much. The Style menu sets image size to Full, Large, Small or None, and Remove all images clears every photo in one step, which saves paper and ink."
+        },
+        {
+          "t": "p",
+          "x": "For a kitchen copy, a larger text size makes the ingredients easier to read from a distance. Highlight marks a line in yellow, for example an ingredient you must buy, and Note adds a printed box above any block, such as “double for eight people”. Page break starts a new page before a block, so the ingredient list and the method can sit on separate sheets."
+        },
+        {
+          "t": "p",
+          "x": "If a recipe site blocks readers, copy the recipe text and use the Paste text tab instead. Pasted text is cleaned in your tab and nothing is fetched. Check the result against the original page before you cook from it."
+        },
+        {
+          "t": "h2",
           "x": "Keep a useful, complete copy"
         },
         {
           "t": "p",
-          "x": "A printed recipe should keep units, servings, substitutions, and oven temperature. If you do not need photos, adjust browser print settings; the cleaner does not select each image precisely. Save pages only for permitted use. Do not paste private links or share account details."
+          "x": "A printed recipe should keep units, servings, substitutions, and oven temperature. If you do not need photos, set images to None in the clean view, or remove single photos with Delete mode. Save pages only for permitted use. Do not paste private links or share account details."
         }
       ],
       "faqs": [
@@ -407,7 +447,7 @@
         }
       ],
       "relatedTools": [
-        "website-to-pdf",
+        "html-to-pdf",
         "merge-pdf",
         "remove-metadata"
       ],
@@ -425,7 +465,7 @@
       "metaTitle": "Save a dynamic web page as a record",
       "metaDescription": "Save a dynamic web page with its date and context. Free, no signup, no watermark. Check what the PDF captures before you file it.",
       "published": "2026-11-12",
-      "updated": "2026-11-16",
+      "updated": "2026-12-04",
       "readMinutes": 5,
       "intent": "howto",
       "localize": false,
@@ -475,8 +515,8 @@
         },
         {
           "t": "cta",
-          "tool": "website-to-pdf",
-          "x": "Save a web page as a PDF. Free, no signup, no watermark."
+          "tool": "html-to-pdf",
+          "x": "Saved the page as an .html file, or copied its code? Turn it into a clean PDF in your tab. Free, no signup, no watermark."
         },
         {
           "t": "h2",
@@ -509,6 +549,22 @@
         },
         {
           "t": "h2",
+          "x": "Why a pasted URL may not match what you see"
+        },
+        {
+          "t": "p",
+          "x": "A reader fetches the page fresh, without your cookies, filters or open tabs. A dashboard, a search result or a page that loads data after you scroll can come back empty or in a different state. That is why the steps above start from your own open session. When the visible state is what matters, print from the page you are looking at, or save the page from your browser (File, then Save Page As) once everything has loaded."
+        },
+        {
+          "t": "p",
+          "x": "A saved .html file can be opened in Web Page Cleaner with the Open a saved page tab, or turned into a PDF with [HTML to PDF](/tools/html-to-pdf). Both read the file in your tab, so no URL is fetched or sent. Saved pages often keep the text but lose scripts, so charts drawn by scripts may be missing; a screenshot covers that gap."
+        },
+        {
+          "t": "p",
+          "x": "Name the file with the source and the date you captured it, for example site-report-2026-12-04.pdf, so the record explains itself months later."
+        },
+        {
+          "t": "h2",
           "x": "Keep context and protect privacy"
         },
         {
@@ -535,7 +591,7 @@
         }
       ],
       "relatedTools": [
-        "website-to-pdf",
+        "html-to-pdf",
         "merge-pdf",
         "pdf-reader"
       ],
@@ -553,7 +609,7 @@
       "metaTitle": "Fix browser print margins on a web page",
       "metaDescription": "Fix web page print margins by adjusting scale, paper, and preview. Free, no signup, no watermark. Check a sample page first.",
       "published": "2026-11-12",
-      "updated": "2026-11-16",
+      "updated": "2026-12-04",
       "readMinutes": 5,
       "intent": "howto",
       "localize": false,
@@ -607,8 +663,8 @@
         },
         {
           "t": "cta",
-          "tool": "website-to-pdf",
-          "x": "Clean a web page before printing. Free, no signup, no watermark."
+          "tool": "html-to-pdf",
+          "x": "Saved the page as an .html file, or copied its code? Turn it into a clean PDF in your tab. Free, no signup, no watermark."
         },
         {
           "t": "h2",
@@ -641,6 +697,22 @@
         },
         {
           "t": "h2",
+          "x": "Set margins in the clean view instead"
+        },
+        {
+          "t": "p",
+          "x": "If browser settings alone do not fix the layout, the problem is often the page’s own print styles: fixed widths, sidebars or sticky bars that do not shrink for paper. Web Page Cleaner rebuilds the article as a simple single column, which removes most of those causes. Its Style menu has three margin settings (Narrow, Normal and Wide) and two paper sizes (A4 and Letter), so you can match the copy to your printer before the print dialog opens."
+        },
+        {
+          "t": "p",
+          "x": "Long images and wide tables are the usual cause of clipping. In the clean view, set image size to Small or None, or remove a single wide block with Delete mode. Page break lets you start a new page before a heading, which stops a section title being stranded at the bottom of a sheet."
+        },
+        {
+          "t": "p",
+          "x": "Whatever you change, check the print preview once more. The browser dialog still applies its own margin setting on top of the page, so if both are wide the text area will be narrow. Default margins in the dialog plus Normal in the cleaner is a good starting point."
+        },
+        {
+          "t": "h2",
           "x": "Privacy and printer limits"
         },
         {
@@ -667,7 +739,7 @@
         }
       ],
       "relatedTools": [
-        "website-to-pdf",
+        "html-to-pdf",
         "pdf-reader"
       ],
       "relatedPosts": [
@@ -684,7 +756,7 @@
       "metaTitle": "Print a web page with a dark background",
       "metaDescription": "Print a dark web page with clear contrast and less ink. Free, no signup, no watermark. Check the preview before printing.",
       "published": "2026-11-12",
-      "updated": "2026-11-16",
+      "updated": "2026-12-04",
       "readMinutes": 5,
       "intent": "howto",
       "localize": false,
@@ -738,8 +810,8 @@
         },
         {
           "t": "cta",
-          "tool": "website-to-pdf",
-          "x": "Clean a web page before printing. Free, no signup, no watermark."
+          "tool": "html-to-pdf",
+          "x": "Saved the page as an .html file, or copied its code? Turn it into a clean PDF in your tab. Free, no signup, no watermark."
         },
         {
           "t": "h2",
@@ -772,6 +844,22 @@
         },
         {
           "t": "h2",
+          "x": "Why a clean view prints dark pages well"
+        },
+        {
+          "t": "p",
+          "x": "Web Page Cleaner keeps the article text and drops the site’s styling, so the clean view always uses dark text on a white page, whatever colors the original used. That is usually the easiest way to print a dark-themed article without spending ink on the background. You do not need to turn on Background graphics for it, because there is no dark background left to print."
+        },
+        {
+          "t": "p",
+          "x": "The trade-off is that colors which carried meaning are gone too. If the page used a red label for an error or a colored legend for a chart, read the clean view and check that the words still say what the color did. If they do not, print the original page with Background graphics turned on, or keep a screenshot beside the clean copy."
+        },
+        {
+          "t": "p",
+          "x": "Dark pages often have large images and wide banners. In the clean view’s Style menu, set images to Small or None to save more ink, and choose a larger text size if light-on-dark text was hard to read on screen. Check one page in the print preview before printing the whole article."
+        },
+        {
+          "t": "h2",
           "x": "Save ink without losing meaning"
         },
         {
@@ -798,7 +886,7 @@
         }
       ],
       "relatedTools": [
-        "website-to-pdf"
+        "html-to-pdf"
       ],
       "relatedPosts": [
         "how-to-merge-pdf-files",
