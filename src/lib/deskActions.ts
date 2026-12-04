@@ -37,7 +37,7 @@ const LABEL: Record<string, string> = {
 // The order the tray offers them in: the commonest job for each kind of file first. Tools not
 // listed follow in catalogue order.
 const FIRST = [
-  'compress-pdf', 'sign-pdf', 'redact-pdf', 'split-pdf', 'pdf-to-word',
+  'compress-pdf', 'sign-pdf', 'redact-pdf', 'split-pdf', 'pdf-to-word', 'merge-pdf',
   'word-to-pdf', 'excel-to-pdf', 'html-to-pdf', 'ppt-to-pdf', 'epub-to-pdf', 'mobi-to-pdf', 'ebook-converter',
   'jpg-to-pdf', 'image-converter', 'compress-image', 'ocr-pdf',
   'extract-zip', 'excel-to-csv', 'audio-converter', 'extract-audio-from-video',
@@ -56,12 +56,14 @@ const takesFiles = (t: ToolMeta) => {
 }
 
 /** What can be done with a file, from the tools that really take it. Pass the visible tools so
- *  a tool the admin hid is never offered. */
-export function deskActions(file: File, tools: ToolMeta[] = TOOLS, max = 5): DeskAction[] {
+ *  a tool the admin hid is never offered. With several files on the table, the listed tools
+ *  that take several at once (Merge, Make a PDF) come first. */
+export function deskActions(file: File, tools: ToolMeta[] = TOOLS, max = 5, several = false): DeskAction[] {
+  const first = (t: ToolMeta) => (several && t.multiple && rank(t.slug) < FIRST.length ? 0 : 1)
   return tools
     .map((t, i) => ({ t, i }))
     .filter(({ t }) => takesFiles(t) && matchesAccept(file, t.accept))
-    .sort((a, b) => rank(a.t.slug) - rank(b.t.slug) || a.i - b.i)
+    .sort((a, b) => first(a.t) - first(b.t) || rank(a.t.slug) - rank(b.t.slug) || a.i - b.i)
     .slice(0, max)
     .map(({ t }) => ({ slug: t.slug, label: LABEL[t.slug] || t.name, server: t.status === 'server', multiple: !!t.multiple }))
 }

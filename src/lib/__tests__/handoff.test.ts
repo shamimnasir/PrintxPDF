@@ -95,6 +95,11 @@ describe('deskActions', () => {
     expect(slugs(f('a.pptx'))[0]).toBe('ppt-to-pdf')
     expect(slugs(f('a.epub'))[0]).toBe('epub-to-pdf')
   })
+  it('puts the tools that take several files first when several are on the table', () => {
+    expect(deskActions(f('a.pdf', 'application/pdf'), TOOLS, 5, true)[0].slug).toBe('merge-pdf')
+    expect(deskActions(f('a.pdf', 'application/pdf'), TOOLS, 5, false).map((a) => a.slug)).not.toContain('merge-pdf')
+    for (const a of deskActions(f('a.png', 'image/png'), TOOLS, 3, true)) expect(a.multiple, a.slug).toBe(true)
+  })
   it('marks the tools that send the file to our server', () => {
     const ppt = deskActions(f('a.pptx')).find((a) => a.slug === 'ppt-to-pdf')
     expect(ppt?.server).toBe(true)

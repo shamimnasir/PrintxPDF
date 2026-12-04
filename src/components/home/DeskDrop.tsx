@@ -60,7 +60,7 @@ export function DeskDrop() {
     if (files.length) heading.current?.focus()
   }, [files])
 
-  const actions = file ? deskActions(file, tools) : []
+  const actions = file ? deskActions(file, tools, 5, files.length > 1) : []
   const extra = files.length - 1
 
   // how many of the files a tool gets: all it can take if it takes several, else the first
@@ -78,7 +78,7 @@ export function DeskDrop() {
   const status = !file
     ? ''
     : actions.length
-      ? `${files.length > 1 ? `${files.length} files` : file.name} on the table. ${actions.length} things you can do with it.`
+      ? `${files.length > 1 ? `${files.length} files` : file.name} on the table. ${actions.length} things you can do with ${files.length > 1 ? 'them' : 'it'}.`
       : `${file.name} on the table. None of our tools takes this kind of file.`
 
   return (
@@ -106,7 +106,7 @@ export function DeskDrop() {
             )}
             {actions.length ? (
               <>
-                <p className="muted">What should happen to it?</p>
+                <p className="muted">What should happen to {files.length > 1 ? 'them' : 'it'}?</p>
                 <div className="tray-actions">
                   {actions.map((a) => {
                     const n = taken(a).length
