@@ -47,11 +47,23 @@ export function RuntimeEffects() {
     // so a light value is used for borders only and dark surfaces keep the default.
     r.style.setProperty('--ink', inkIsTooLight(t.ink) ? '#0b0b0f' : t.ink)
     r.style.setProperty('--line-custom', t.ink)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.accent)
     return () => {
       ;['--acid', '--acid-fg', '--alarm', '--bw', '--radius', '--ink', '--line-custom'].forEach((k) => r.style.removeProperty(k))
     }
   }, [cfg.theme, search])
+
+  // ---------- browser bar colour ----------
+  // theme-color is the colour the page is painted, as index.html starts it for the desk, so the
+  // phone's browser bar runs on from the header in every design and in daylight
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (!meta) return
+    const sync = () => meta.setAttribute('content', getComputedStyle(document.body).backgroundColor)
+    sync()
+    const watch = new MutationObserver(sync)
+    watch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-design', 'data-theme', 'style'] })
+    return () => watch.disconnect()
+  }, [])
 
   // ---------- custom CSS ----------
   useEffect(() => {

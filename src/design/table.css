@@ -1,0 +1,240 @@
+/* Light table: a dark work desk with paper sheets on it. The desk is the default so the
+   prerendered page paints correctly before any script; daylight is data-theme='light'. */
+[data-design='table'] {
+  --desk: #101c19;
+  --desk-2: #172723;
+  --desk-line: #2c3f39;
+  --on: #f4f1ea;
+  --dim: #a9b8b2;
+  --desk-link: #ff9a70;
+  --sheet: #fffdf8;
+  --sheet-ink: #1c1b18;
+  --sheet-soft: #656157;
+  --sheet-2: #f6f2e8;
+  --sheet-rule: #e6e1d5;
+  --sheet-link: #a63f15;
+  --acid: #ff7a45;
+  --acid-fg: #231007;
+  --acid-2: #ff6a2e;
+  --acid-dim: #ffb293;
+  --desk-alarm: #ff8a73; /* the alarm red as words, on the desk */
+  --alarm-text: var(--desk-alarm);
+
+  --bg: var(--desk);
+  --bg-2: var(--desk-2);
+  --bg-3: var(--desk-line);
+  --fg: var(--on);
+  --fg-muted: var(--dim);
+  --line: var(--desk-line);
+  --card: var(--desk-2); /* a desk surface; only the paper scope below turns it into paper */
+  --link: var(--desk-link);
+  --grid: rgba(244, 241, 234, 0.045);
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fw-display: 600;
+  --lh-display: 1.06;
+  --tt-display: none;
+  --tt-ui: none;
+  --ls-display: -0.015em;
+  --ls-ui: 0em;
+  --ls-wide: 0.08em;
+
+  --bw: 1px;
+  --bw-thin: 1px;
+  --radius: 6px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-acid: 0 12px 28px -12px rgba(255, 122, 69, 0.6);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 28px 50px -20px rgba(0, 0, 0, 0.65);
+  --shadow-active: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-hover-sm: var(--shadow-sm);
+  --shadow-active-sm: none;
+  --shadow-card-hover: var(--shadow-hover);
+  --focus-ring: 0 0 0 3px var(--acid);
+  --press-hover: translateY(-2px);
+  --press-active: translateY(0);
+  --lift-card: translateY(-4px) rotate(-0.4deg);
+
+  --footer-bg: var(--desk);
+  --footer-fg: var(--on);
+  --footer-muted: var(--dim);
+  --footer-accent: var(--desk-link);
+  --band-bg: var(--desk-2);
+  --band-fg: var(--on);
+  --mark-bg: transparent;
+  --mark-fg: var(--desk-link);
+  --mark-style: italic;
+  color-scheme: dark;
+}
+[data-design='table'][data-theme='light'] {
+  --desk: #e7e3d8;
+  --desk-2: #dedacd;
+  --desk-line: #c6c1b2;
+  --on: #18201d;
+  --dim: #45524d;
+  --desk-link: #8f3510;
+  --desk-alarm: #b3261e;
+  --focus-ring: 0 0 0 3px var(--desk-link); /* the orange is only 2:1 on the daylight desk */
+  --grid: rgba(24, 32, 29, 0.06);
+  color-scheme: light;
+}
+
+/* the cutting mat */
+[data-design='table'] body {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* anything made of paper re-declares the text tokens, so its contents read as ink on stock */
+[data-design='table'] :is(.card:not(.card-ink):not(.card-acid), .sheet, .dropzone, .nav-menu, .tool-skeleton, .file-row, .result-row, .cmdk) {
+  --fg: var(--sheet-ink);
+  --fg-muted: var(--sheet-soft);
+  --line: var(--sheet-rule);
+  --link: var(--sheet-link);
+  --bg: var(--sheet);
+  --bg-2: var(--sheet-2);
+  --bg-3: var(--sheet-rule);
+  --card: var(--sheet);
+  --mark-fg: var(--sheet-link);
+  --alarm-text: #b3261e;
+  --focus-ring: 0 0 0 3px var(--sheet-link);
+  background-color: var(--sheet);
+  color: var(--sheet-ink);
+  color-scheme: light;
+}
+/* these two may sit on either surface, so they say what everything inside them is painted with */
+[data-design='table'] .card-ink { --acid-dim: var(--desk-link); --alarm-text: var(--desk-alarm); --fg: var(--on); --fg-muted: var(--dim); --line: var(--desk-line); --link: var(--desk-link); --mark-fg: var(--desk-link); --bg: var(--desk); --bg-2: var(--desk-2); --bg-3: var(--desk-line); --card: var(--desk); background: var(--desk-2); color: var(--on); border-color: var(--desk-line); }
+[data-design='table'] .card-acid { --fg: var(--acid-fg); --fg-muted: var(--acid-fg); --line: var(--acid-fg); --link: var(--acid-fg); --mark-fg: var(--acid-fg); --card: var(--sheet); --focus-ring: 0 0 0 3px var(--acid-fg); background: var(--acid); color: var(--acid-fg); }
+
+[data-design='table'] .header { background: color-mix(in srgb, var(--desk) 92%, transparent); border-bottom: 1px solid var(--desk-line); backdrop-filter: blur(8px); }
+[data-design='table'] :is(.btn, .nav-btn, .tab, .badge, .search-trigger, .cat-chip) { border-radius: var(--radius-pill); }
+[data-design='table'] .btn-acid { background: var(--acid); color: var(--acid-fg); border-color: var(--acid); font-weight: 700; }
+[data-design='table'] .btn-alarm { --btn-fg: var(--acid-fg); } /* white on the alarm red is 3.6:1 */
+/* the dark theme's navy row would put cream text on the row's paper icon */
+[data-design='table'] .cmdk .cmdk-item.is-active { background: var(--bg-3); color: var(--sheet-ink); }
+[data-design='table'] .footer { border-top: 1px solid var(--desk-line); }
+[data-design='table'] .acid-mark, [data-design='table'] h1 em { color: var(--mark-fg); font-style: italic; background: none; }
+/* text in the old orange or red is too faint on paper and on the daylight desk: say it in ink instead */
+[data-design='table'] .tool-shot figcaption a { color: var(--link); text-decoration-color: currentColor; }
+[data-design='table'] :is(.alarm, .donate-error) { color: var(--alarm-text); }
+[data-design='table'] .cluster-card li::before { color: var(--link); }
+[data-design='table'] :is(.ed-tool.danger.on, .ed-hint.danger) { color: var(--acid-fg); } /* white on the alarm red is 3.6:1 */
+/* a plain sheet, so the drop target reads as paper and its words sit on one known colour */
+[data-design='table'] :is(.dropzone, .dropzone:hover, .dropzone:focus-visible, .dropzone.over) { background: var(--sheet); box-shadow: var(--shadow); }
+[data-design='table'] .dropzone .dz-step { background: var(--acid); color: var(--acid-fg); }
+[data-design='table'] :is(.dropzone:hover, .dropzone.over) { outline: 2px dashed var(--acid); outline-offset: -10px; }
+
+/* ---------- header ---------- */
+/* a calm bar: quiet text buttons on the desk, one orange action (Sign up) */
+[data-design='table'] .nav-btn { color: var(--dim); font-weight: 500; font-size: .875rem; padding: .45rem .6rem; gap: .3rem; border: 0; white-space: nowrap; }
+[data-design='table'] :is(.nav-btn:hover, .nav-item.open > .nav-btn) { background: color-mix(in srgb, var(--on) 8%, transparent); color: var(--on); }
+[data-design='table'] .nav-btn[aria-current='page'] { color: var(--on); }
+[data-design='table'] .nav-caret { opacity: .7; }
+[data-design='table'] .search-trigger { background: transparent; border: 1px solid var(--desk-line); color: var(--dim); font-weight: 500; padding: .42rem .7rem; }
+[data-design='table'] .search-trigger:hover { border-color: var(--dim); color: var(--on); }
+[data-design='table'] .search-trigger kbd { background: transparent; border: 1px solid var(--desk-line); border-radius: 4px; color: var(--dim); font-weight: 500; }
+/* this bar is narrower than the older presets', so the shortcut fits from 1200px and the label once the container stops growing */
+@media (min-width: 1200px) { [data-design='table'] .search-trigger kbd { display: inline; } }
+@media (min-width: 1232px) { [data-design='table'] .search-trigger .search-label { display: inline; } }
+/* signed in, the account name and plan need that room more than the search label does */
+[data-design='table'] .header-right.is-signed-in .search-trigger .search-label { display: none; }
+[data-design='table'] .header .icon-btn { border: 1px solid var(--desk-line); border-radius: 999px; background: transparent; color: var(--on); font-weight: 400; }
+@media (min-width: 1101px) { [data-design='table'] .header .icon-btn { width: 36px; height: 36px; } }
+[data-design='table'] .header .icon-btn:hover { border-color: var(--dim); background: color-mix(in srgb, var(--on) 8%, transparent); color: var(--on); }
+[data-design='table'] :is(.nav-donate, .nav-sheet-link) { color: var(--on); font-weight: 500; }
+[data-design='table'] :is(.nav-donate, .nav-sheet-link) .heart { color: var(--desk-link); }
+[data-design='table'] .nav-donate:hover { color: var(--desk-link); }
+
+/* the menus are paper laid on the desk: ink names, a soft tint on hover, never an orange block */
+[data-design='table'] .nav-menu { border: 0; border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 28px 60px -24px rgba(0, 0, 0, .7); }
+[data-design='table'] .nav-menu a { color: var(--sheet-ink); font-weight: 500; border-radius: 6px; }
+[data-design='table'] .nav-menu a:hover { background: var(--sheet-2); color: var(--sheet-ink); }
+[data-design='table'] .nav-menu .menu-title { font-family: var(--font-body); font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+[data-design='table'] .nav-menu .mega-head { font: 600 1.05rem/1.2 var(--font-display); letter-spacing: -.01em; border-bottom-color: var(--sheet-rule); border-radius: 0; }
+[data-design='table'] .nav-menu .mega-head:hover { background: none; color: var(--sheet-link); }
+[data-design='table'] .mega-count { font-family: var(--font-body); color: var(--sheet-soft); background: var(--sheet-2); border-radius: 999px; padding: .05rem .45rem; }
+[data-design='table'] .nav-menu .menu-more { font-weight: 600; }
+[data-design='table'] .mega-foot { border-top-color: var(--sheet-rule); }
+[data-design='table'] .nav-menu .mega-pills a { border-color: var(--sheet-rule); border-radius: 999px; color: var(--sheet-soft); }
+[data-design='table'] .nav-menu .mega-pills a:hover { background: transparent; border-color: var(--sheet-soft); color: var(--sheet-ink); }
+[data-design='table'] .nav-menu .mega-links a { color: var(--sheet-link); font-weight: 600; }
+[data-design='table'] .nav-menu .mega-links a:hover { background: none; text-decoration: underline; }
+@media (max-width: 1100px) {
+  [data-design='table'] .header.menu-open .nav { background: var(--desk); border-bottom-color: var(--desk-line); }
+  [data-design='table'] .nav-item { border-bottom-color: var(--desk-line); }
+  [data-design='table'] .header .nav-btn { color: var(--on); font-size: 1rem; border-radius: 8px; }
+  [data-design='table'] .nav-menu { box-shadow: none; }
+}
+
+/* ---------- home ---------- */
+.desk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 3rem 2rem; }
+.desk-hero h1 { max-width: 19ch; font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+.desk-link-form { display: flex; gap: .4rem; padding: .4rem; border-radius: 999px; background: var(--sheet, var(--card)); max-width: 34rem; }
+.desk-link-form input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .7rem 1rem; font: inherit; color: var(--sheet-ink, var(--fg)); }
+.demo { position: relative; min-height: 400px; padding: 1.75rem; }
+.demo-label { font-size: .75rem; color: var(--fg-muted); margin: 0 0 .75rem; }
+.demo-line { height: .6rem; margin: .55rem 0; background: var(--line); border-radius: 3px; }
+.demo-junk { background: repeating-linear-gradient(45deg, #f3d9c8 0 10px, #f8e8de 10px 20px); border-radius: 4px; height: 52px; margin: .75rem 0; overflow: hidden; transition: height .5s ease, margin .5s ease, opacity .35s ease; font-size: .75rem; display: grid; place-items: center; color: #5c3a28; }
+.demo.is-clean .demo-junk { height: 0; margin: 0; opacity: 0; }
+.demo .crop { position: absolute; width: 22px; height: 22px; border: 2px solid var(--acid); opacity: 0; transition: opacity .4s ease .35s; }
+.demo.is-clean .crop { opacity: 1; }
+.crop.c1 { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.crop.c2 { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
+.crop.c3 { bottom: 70px; left: 12px; border-width: 0 0 2px 2px; }
+.crop.c4 { bottom: 70px; right: 12px; border-width: 0 2px 2px 0; }
+.job-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.job { display: block; padding: 1.1rem; text-decoration: none; min-height: 180px; }
+.job h3 { margin: .75rem 0 .25rem; font-size: 1.2rem; }
+.job p { margin: 0; font-size: .9rem; color: var(--fg-muted); }
+.job-art { height: 62px; border-radius: 4px; background: repeating-linear-gradient(var(--line) 0 5px, transparent 5px 13px); position: relative; }
+.job-art::after { content: ''; position: absolute; inset: 14px 30% 14px 8px; border-radius: 3px; background: var(--acid); opacity: .85; }
+.job:nth-child(2) .job-art::after { inset: 8px 8px 30px 55%; }
+.job:nth-child(3) .job-art::after { inset: 22px 12% 26px 20%; background: var(--sheet-ink, var(--fg)); }
+.job:nth-child(4) .job-art::after { inset: 40px 40% 6px 8px; }
+.job:nth-child(5) .job-art::after { inset: 6px 62% 6px 8px; }
+.job:nth-child(6) .job-art::after { inset: 6px 8px 6px 62%; }
+.job:nth-child(7) .job-art::after { inset: 30px 8px 12px 8px; }
+.job:nth-child(8) .job-art::after { inset: 8px 25% 34px 25%; }
+.drop-veil { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(10, 18, 16, .88); color: #f4f1ea; font: 600 clamp(1.6rem, 4vw, 2.6rem) var(--font-display); border: 3px dashed var(--acid); pointer-events: none; }
+.tray { margin-top: 1.25rem; padding: 1.25rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.tray-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tray-title { margin: 0 0 .35rem; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.tray-title .muted { font-weight: 400; font-size: .85rem; }
+.tray-note { font-size: .85rem; margin: .5rem 0; }
+.tray-server, .tray-count { font-weight: 400; }
+.page-strip { display: flex; gap: .75rem; overflow-x: auto; padding: .5rem 0; }
+.page-strip canvas { width: 108px; height: auto; border-radius: 3px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6); background: #fff; }
+.next-actions { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+/* ---------- account ---------- */
+/* the side list is paper, so its links are ink, not the header's desk grey */
+[data-design='table'] .account-grid .nav-btn { color: var(--fg); }
+[data-design='table'] .account-grid .nav-btn:hover { background: var(--bg-2); color: var(--fg); }
+
+/* ---------- choice cards ---------- */
+.choice-cards { display: grid; gap: .5rem; }
+.choice-cards label { display: flex; gap: .6rem; align-items: flex-start; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.choice-cards label:has(input:checked) { border-color: var(--acid); box-shadow: inset 0 0 0 1px var(--acid); }
+.choice-cards small { display: block; color: var(--fg-muted); }
+
+/* ---------- drawers ---------- */
+.cat-chips.is-sticky { position: sticky; top: var(--header-h); z-index: 20; background: var(--bg); padding-block: .6rem; flex-wrap: nowrap; overflow-x: auto; }
+.cat-chips.is-sticky .cat-chip { white-space: nowrap; }
+.drawer { scroll-margin-top: calc(var(--header-h) + 64px); margin-bottom: 2.5rem; }
+.drawer > .cat-head { display: inline-flex; gap: 1rem; align-items: baseline; margin-bottom: 0; padding: .7rem 1.2rem; border-radius: 10px 10px 0 0; background: var(--sheet, var(--card)); color: var(--sheet-ink, var(--fg)); }
+.drawer > .cat-head a { color: var(--sheet-soft, var(--fg-muted)); }
+.drawer-body { padding: 1.25rem; border-radius: 0 10px 10px 10px; background: var(--desk-2, var(--bg-2)); }
+
+@media (max-width: 900px) {
+  .desk-hero { grid-template-columns: minmax(0, 1fr); }
+  .job-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .job-grid, .tray { grid-template-columns: minmax(0, 1fr); }
+  .desk-link-form { flex-direction: column; border-radius: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-junk, .demo .crop { transition: none; }
+}

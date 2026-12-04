@@ -7,8 +7,10 @@ import type { Entitlement, Plan } from './api'
 export type User = { email: string; name: string; plan: Plan; createdAt: string; entitlement?: Entitlement }
 export type SavedDoc = { id: string; title: string; url?: string; html: string; savedAt: string }
 export type Signature = { id: string; name: string; dataUrl: string; createdAt: string }
+export type ThemeChoice = 'light' | 'dark' | 'system'
 export type Settings = {
-  theme: 'light' | 'dark' | 'system'
+  /** absent until the visitor picks one: the published default applies until then */
+  theme?: ThemeChoice
   defaultTextSize: 'S' | 'M' | 'L' | 'XL'
   defaultImageSize: 'full' | 'large' | 'small' | 'none'
   defaultPageSize: 'A4' | 'Letter'
@@ -40,6 +42,18 @@ function write(key: string, value: unknown): boolean {
     return false
   }
 }
+
+const DEFAULT_SETTINGS: Settings = { defaultTextSize: 'M', defaultImageSize: 'large', defaultPageSize: 'A4' }
+
+const isThemeChoice = (v: unknown): v is ThemeChoice => v === 'light' || v === 'dark' || v === 'system'
+
+/** The theme this visitor picked, if any. Blocked or damaged storage means nothing was picked. */
+export const chosenTheme = (): ThemeChoice | undefined => {
+  const theme: unknown = read<Partial<Settings> | null>(KEYS.settings, null)?.theme
+  return isThemeChoice(theme) ? theme : undefined
+}
+
+export const effectiveTheme = (publishedDefault: ThemeChoice): ThemeChoice => chosenTheme() ?? publishedDefault
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
 
@@ -107,13 +121,7 @@ export const store = {
     )
   },
 
-  getSettings: (): Settings =>
-    read<Settings>(KEYS.settings, {
-      theme: 'system',
-      defaultTextSize: 'M',
-      defaultImageSize: 'large',
-      defaultPageSize: 'A4',
-    }),
+  getSettings: (): Settings => ({ ...DEFAULT_SETTINGS, ...read<Partial<Settings> | null>(KEYS.settings, null), theme: chosenTheme() }),
   setSettings(patch: Partial<Settings>) {
     const next = { ...store.getSettings(), ...patch }
     write(KEYS.settings, next)
@@ -127,7 +135,7 @@ export const store = {
   },
 }
 
-export function applyTheme(theme: Settings['theme']) {
+export function applyTheme(theme: ThemeChoice) {
   const root = document.documentElement
   const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   root.setAttribute('data-theme', dark ? 'dark' : 'light')

@@ -1,3 +1,6 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/inter-tight';
 /* ============================================================
    PrintxPDF — Electric Brutalist design system
    ============================================================ */
@@ -528,6 +531,7 @@ p {
   border-bottom: var(--bw) solid var(--line);
 }
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -542,41 +546,91 @@ p {
   text-transform: var(--tt-display);
   text-decoration: none;
   letter-spacing: calc(var(--ls-display) * 2 / 3);
+  min-width: 0;
+  max-width: 100%;
 }
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  background: var(--acid);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  color: var(--acid-fg);
+/* a renamed site: the name as text after the mark, on one line however long it is */
+.logo span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.brand-mark {
+/* the drawn logo: letters follow currentColor, the slash is always the logo orange */
+.logo :is(.logo-lockup, .logo-mark) {
   display: block;
   flex: 0 0 auto;
-  color: var(--acid);
-  filter: drop-shadow(3px 3px 0 var(--line));
 }
-.footer .brand-mark {
-  color: var(--acid);
-  --brand-paper: var(--footer-bg);
+/* the narrowest desktop bar holds every menu on one line only with a slightly smaller logo */
+@media (min-width: 1101px) and (max-width: 1199px) {
+  .header .logo :is(.logo-lockup, .logo-mark) {
+    width: auto;
+    height: 26px;
+  }
+  .header-inner {
+    gap: 0.75rem;
+  }
+  .header-account.header-account {
+    max-width: 6rem;
+  }
+  .nav .nav-btn {
+    padding-inline: 0.45rem;
+    letter-spacing: min(var(--ls-ui), 0.02em);
+  }
 }
-.logo .x {
-  color: var(--alarm);
+/* a phone header also holds search, theme, sign up and the menu button */
+@media (max-width: 430px) {
+  .header .logo :is(.logo-lockup, .logo-mark) {
+    width: auto;
+    height: 26px;
+  }
+  /* a renamed site: a short name shows in full, smaller and over two lines if it must;
+     only a very long one is cut, at the end of the second line */
+  .header .logo span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+}
+/* the lockup's word gives way to the PX mark alone when the bar is at its tightest */
+@media (max-width: 360px) {
+  .header .logo:has(.logo-lockup) {
+    flex: none;
+    width: 41px;
+    overflow: hidden;
+  }
+  /* a renamed site's name cannot fit here at all; the mark stands alone and the link keeps the name */
+  .header .logo span {
+    display: none;
+  }
 }
 .nav {
   display: flex;
-  gap: 0.25rem;
-  margin-left: 1rem;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+  gap: 0.1rem;
+  margin-left: 0.5rem;
 }
+/* each item is as tall as the bar, so the pointer never crosses a gap on its way to the menu */
 .nav-item {
   position: relative;
+  display: flex;
+  align-items: center;
 }
-/* the menu floats 8px under the button; this invisible strip keeps the pointer "inside" on the way down */
+/* a panel spans the whole bar, so it is placed against .header-inner instead of its button */
+.nav-item.has-panel {
+  position: static;
+}
+.nav-lang {
+  margin-left: auto;
+}
+/* the menu floats 8px under the bar; this invisible strip keeps the pointer "inside" on the way down */
 .nav-item.open::after {
   content: '';
   position: absolute;
@@ -598,6 +652,14 @@ p {
   letter-spacing: var(--ls-ui);
   cursor: pointer;
   text-decoration: none;
+  touch-action: manipulation;
+}
+.nav-caret {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.nav-item.open .nav-caret {
+  transform: rotate(180deg);
 }
 .nav-btn:hover,
 .nav-item.open > .nav-btn {
@@ -618,12 +680,30 @@ p {
   display: none;
   z-index: 60;
 }
-.nav-menu.wide {
-  min-width: 560px;
-  columns: 2;
+.nav-menu:focus {
+  outline: none;
 }
-.nav-item.open .nav-menu {
+.nav-lang > .nav-menu {
+  left: auto;
+  right: 0;
+  min-width: 220px;
+}
+@keyframes nav-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.nav-item.open > .nav-menu {
   display: block;
+  animation: nav-menu-in 0.16s ease-out;
+}
+.nav.is-swapping .nav-item.open > .nav-menu {
+  animation: none;
 }
 .nav-menu a {
   display: block;
@@ -659,48 +739,312 @@ p {
   font-size: 0.65rem;
   font-weight: 500;
 }
+
+/* ---------- Tool menu panels ---------- */
+.nav-menu.mega {
+  left: 0;
+  right: 0;
+  min-width: 0;
+  padding: 1.5rem 1.75rem 1.1rem;
+  max-height: calc(100vh - var(--header-h) - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.mega-grid {
+  columns: var(--cols, 4);
+  column-gap: 2.25rem;
+}
+/* a category never splits across two columns; the columns balance, so no panel is taller than it needs */
+.mega-col {
+  break-inside: avoid;
+  min-width: 0;
+  margin-bottom: 1.5rem;
+}
+.mega-col:last-child {
+  margin-bottom: 0;
+}
+.mega-grid.is-single {
+  columns: auto;
+}
+.mega-grid.is-single .mega-list {
+  columns: var(--cols, 4);
+  column-gap: 2.25rem;
+}
+.mega-list,
+.mega-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-menu .mega-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0 0 0.45rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.mega-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+.nav-menu .mega-list a,
+.nav-menu .mega-col .menu-more {
+  padding: 0.3rem 0.5rem;
+  margin-inline: -0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-menu .mega-col .menu-more {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+}
+.mega-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.mega-popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+.mega-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+.mega-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.nav-menu .mega-pills a {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mega-links {
+  display: flex;
+  gap: 0.25rem 1.25rem;
+  flex: none;
+  margin-left: auto;
+}
+.nav-menu .mega-links a {
+  padding: 0.25rem 0;
+  font-size: 0.88rem;
+}
+
 .header-right {
   margin-left: auto;
   display: flex;
-  gap: 0.6rem;
+  gap: 0.5rem;
   align-items: center;
+  flex: none;
+}
+.nav-donate,
+.nav-sheet-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.45rem 0.35rem;
+}
+.nav-donate .heart,
+.nav-sheet-link .heart {
+  color: var(--alarm);
+}
+.nav-sheet-link {
+  display: none;
+}
+/* signed in: the name is capped and cut with an ellipsis, Sign out is an icon */
+.header-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 9.5rem;
+}
+.account-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-plan {
+  flex: none;
+}
+/* the plan badge is folded away where the bar has no room for it; the account page shows the plan */
+@media (max-width: 1231px) {
+  .account-plan {
+    display: none;
+  }
+  .header-account {
+    max-width: 8rem;
+  }
 }
 /* .icon-btn sets display later in this file, so the burger needs the extra class to stay hidden */
 .icon-btn.burger {
   display: none;
 }
-/* the nav holds six menus plus Donate; below this width it moves behind the burger */
+/* below this width the nav moves behind the burger, as an accordion: one menu open at a time */
 @media (max-width: 1100px) {
+  .header-inner {
+    position: static;
+  }
   .nav {
     display: none;
   }
   .header.menu-open .nav {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--bg);
     border-bottom: var(--bw) solid var(--line);
-    padding: 1rem;
+    padding: 0.25rem max(1rem, (100% - var(--maxw)) / 2) 1rem;
     margin: 0;
   }
-  .header.menu-open .nav-menu {
+  .nav-item,
+  .nav-item.has-panel {
     position: static;
     display: block;
-    box-shadow: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-item.open::after {
+    display: none;
+  }
+  .nav-lang {
+    margin-left: 0;
+  }
+  .header .nav-btn {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0.75rem 0.25rem;
+    font-size: 0.95rem;
+  }
+  .nav-menu,
+  .nav-menu.mega,
+  .nav-lang > .nav-menu {
+    position: static;
     min-width: 0;
-    columns: 1;
-    border-width: var(--bw-thin);
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    margin: 0 0 0.85rem;
+    padding: 1rem;
+  }
+  .mega-grid,
+  .mega-grid.is-single .mega-list {
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+  .mega-grid.is-single {
+    columns: auto;
+  }
+  .nav-menu a,
+  .nav-menu .language-coming-soon {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-menu .mega-col .menu-more {
+    display: flex;
+  }
+  /* a long name wraps in a narrow column rather than being cut */
+  .nav-menu .mega-list a {
+    white-space: normal;
+    overflow: visible;
+  }
+  .mega-foot {
+    flex-direction: column;
+  }
+  .mega-links {
+    margin-left: 0;
+  }
+  .nav-menu .mega-pills a {
+    padding: 0.35rem 0.85rem;
+    white-space: normal;
+  }
+  .header .nav-sheet-link {
+    display: flex;
+    justify-content: flex-start;
+    border: 0;
+  }
+  .header .nav-sheet-account {
+    display: none;
+  }
+  .header-right .nav-donate {
+    display: none;
+  }
+  /* every control left in the bar is a 40px tap target, in every preset */
+  .header .header-right .icon-btn,
+  .header .header-right .search-trigger {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .header .header-right .btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .header .logo {
+    min-height: 40px;
   }
   .icon-btn.burger {
     display: grid;
   }
 }
+/* categories stack on a phone; a menu that is one list of short names keeps two columns */
+@media (max-width: 520px) {
+  .mega-grid {
+    columns: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-item.open > .nav-menu {
+    animation: none;
+  }
+  .nav-caret {
+    transition: none;
+  }
+}
 @media (max-width: 900px) {
   .hide-mobile {
     display: none !important;
+  }
+  .header .nav-sheet-account {
+    display: flex;
   }
 }
 
@@ -1188,9 +1532,11 @@ code.inline {
 }
 
 /* ============================================================
-   Design presets — <html data-design="blocks|paper|studio">
-   No attribute (or "blocks") = the Electric Brutalist defaults above.
-   Dark mode stacks on top: [data-design='…'][data-theme='dark'].
+   Design presets: <html data-design="table|blocks|paper|studio">
+   "table" is the published default; its tokens live in src/design/table.css.
+   "blocks" (or no attribute) = the Electric Brutalist defaults above.
+   Dark mode stacks on top: [data-design='...'][data-theme='dark']. "table" is
+   the other way round: dark desk by default, [data-theme='light'] for daylight.
    The runtime also writes --acid / --acid-fg / --alarm / --bw / --radius /
    --ink inline from the admin theme; the values here are each preset's
    defaults so prerendered pages and previews look right without it.
@@ -1747,20 +2093,19 @@ code.inline {
 .search-trigger:hover {
   color: var(--fg);
 }
+.search-trigger svg {
+  flex: none;
+}
 .search-trigger kbd {
   font: 700 0.65rem var(--font-mono);
   padding: 0.05rem 0.3rem;
   border: var(--bw-thin) solid var(--line);
   background: var(--card);
 }
-@media (max-width: 1320px) {
-  .search-trigger .search-label,
-  .search-trigger kbd {
-    display: none;
-  }
-}
-.nav-donate {
-  color: var(--alarm) !important;
+/* compact: the icon alone, since the menus need the room; a preset with a narrower bar shows more */
+.search-trigger .search-label,
+.search-trigger kbd {
+  display: none;
 }
 .menu-more {
   font-weight: 800;

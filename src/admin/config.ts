@@ -44,7 +44,7 @@ export type SiteConfig = {
     borderWidth: number
     radius: number
     /** site-wide look; see src/design/presets.ts */
-    design: 'blocks' | 'paper' | 'studio'
+    design: 'table' | 'blocks' | 'paper' | 'studio'
   }
   home: {
     eyebrow: string
@@ -102,11 +102,11 @@ export const DEFAULT_CONFIG: SiteConfig = {
     links: { linkedin: '', x: '', github: '', website: '' },
   },
   announcement: { enabled: false, text: 'New: turn scanned pages into searchable text, right in your browser.', linkText: 'Try it', linkUrl: '/tools/ocr-pdf', dismissible: true },
-  theme: { accent: '#2b5bff', accentFg: '#ffffff', ink: '#0f172a', paper: '#ffffff', alarm: '#ff3b1f', defaultMode: 'light', borderWidth: 1, radius: 12, design: 'studio' },
+  theme: { accent: '#ff7a45', accentFg: '#231007', ink: '#1c1b18', paper: '#fffdf8', alarm: '#ff3b1f', defaultMode: 'dark', borderWidth: 1, radius: 6, design: 'table' },
   home: {
     eyebrow: 'Free · {count} tools · No account, no card, no watermark',
-    headline1: 'Print only what matters.',
-    headline2: 'Fix any PDF.',
+    headline1: 'Drop anything on the table.',
+    headline2: 'Keep only what matters.',
     lead:
       'Paste a link and keep just the article: no ads, no menus, no comment threads. Print it or save it as a PDF. Or drop in a PDF and merge, split, sign, shrink, black out private details, make scans searchable or convert it. Nearly every tool runs inside this tab, so the file never leaves your computer, and the few jobs that need our server say so before you start.',
     fileCardTitle: 'Drop in a file',

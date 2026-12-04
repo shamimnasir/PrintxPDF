@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Light table: home (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./table.css">
+<style>
+.hero{text-align:center;padding-top:14px}
+.hero h1{font-size:clamp(38px,5.2vw,62px);max-width:19ch;margin:0 auto;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero .sub{margin:18px auto 0;font-size:18px}
+.stage{position:relative;display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;gap:22px;margin-top:28px;align-items:start}
+.web{grid-column:2;padding:26px 30px;text-align:left;height:400px;overflow:hidden;position:relative;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.clean .web{transform:rotate(0)}
+.web{transform:rotate(-1.2deg)}
+.bar{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+.bar b{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.web h3{font-size:30px;margin-bottom:8px}
+.web p{font-size:14px;margin:9px 0;color:#3d3a33}
+.junk{background:repeating-linear-gradient(135deg,#ece7da 0 10px,#e4dfd0 10px 20px);color:#5a5547;font-size:12px;border-radius:3px;display:grid;place-items:center;overflow:hidden;height:54px;margin:10px 0;transition:height .6s cubic-bezier(.2,.8,.2,1),margin .6s,opacity .35s,transform .5s}
+.junk:nth-of-type(odd){--x:70px}
+.clean .junk{height:0;margin:0;opacity:0;transform:translateX(var(--x,-70px)) rotate(4deg)}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:12px 30px;background:var(--paper);border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.crop{position:absolute;width:22px;height:22px;border:solid var(--hot);opacity:0;transition:opacity .4s .35s,inset .6s}
+.clean .crop{opacity:1}
+.c1{top:10px;left:10px;border-width:2px 0 0 2px}.c2{top:10px;right:10px;border-width:2px 2px 0 0}.c3{bottom:70px;left:10px;border-width:0 0 2px 2px}.c4{bottom:70px;right:10px;border-width:0 2px 2px 0}
+.note{align-self:center;font-family:var(--serif);font-size:19px;color:var(--dim);line-height:1.35}
+.note.l{grid-column:1;grid-row:1;text-align:right}.note.r{grid-column:3;grid-row:1;text-align:left}
+.feed{margin:22px auto 0;max-width:620px;display:flex;gap:8px;padding:7px 7px 7px 22px;border-radius:999px;align-items:center}
+.feed input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);outline-offset:6px}
+.or{margin-top:14px;color:var(--dim);font-size:14px}
+.or label{text-decoration:underline;text-underline-offset:4px;color:var(--on);cursor:pointer}
+.tray{display:none;margin:22px auto 0;max-width:620px;padding:18px 22px;text-align:left}
+.tray.on{display:block;animation:drop .45s cubic-bezier(.2,.9,.3,1.2)}
+.tray .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tray .amt{font-size:14px;padding:8px 14px}
+@keyframes drop{from{transform:translateY(-30px) rotate(-3deg);opacity:0}}
+.over{position:fixed;inset:16px;border:2px dashed var(--hot);border-radius:18px;background:rgba(16,28,25,.9);color:#f4f1ea;display:none;place-items:center;font:400 40px var(--serif);z-index:9;text-align:center;padding:20px}
+.over.on{display:grid}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.job{padding:0 0 18px;display:block;transition:transform .2s}
+.job:nth-child(odd){transform:rotate(-.7deg)}.job:nth-child(even){transform:rotate(.6deg)}
+.job:hover{transform:translateY(-6px) rotate(0)}
+.art{height:130px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;position:relative}
+.job h3{font-size:22px;padding:0 18px}.job p{font-size:14px;color:var(--soft);padding:4px 18px 0}
+.mini{width:46px;height:60px;border:1px solid #cfc9b9;border-radius:2px;background:repeating-linear-gradient(#fff 0 8px,#d9d4c6 8px 10px) content-box,#fff;padding:7px}
+.mini.hot{border-top:3px solid var(--hot)}
+.stack{margin-right:-26px;transform:rotate(-8deg)}
+.plus{font:400 28px var(--serif);color:var(--hot);margin:0 6px}
+.size{font:400 30px var(--serif)}.size s{color:#a39d8e;font-size:19px;margin-right:8px}
+.sign{width:140px;border-bottom:1px solid var(--ink);font:italic 400 30px var(--serif);text-align:center}
+.black span{display:block;height:9px;background:#d9d4c6;margin:7px 0;width:130px}.black span:nth-child(2),.black span:nth-child(4){background:var(--ink);width:86px}
+.arrow{color:var(--hot);font-size:22px}
+.kind{font:500 13px var(--sans);border:1px solid #cfc9b9;border-radius:3px;padding:14px 10px;background:#fff}
+.scan{position:absolute;left:30%;right:30%;height:2px;background:var(--hot);box-shadow:0 0 12px var(--hot);animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:30px}to{top:96px}}
+.drawers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.drawer{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:17px 6px;border-bottom:1px solid var(--line);margin-right:26px;font:400 21px var(--serif);transition:padding .2s,color .2s}
+.drawer:hover{padding-left:16px;color:var(--hot)}
+.drawer small{font:400 14px var(--sans);color:var(--dim)}
+.where{display:grid;grid-template-columns:1.4fr 1fr;gap:26px}
+.where .sheet{padding:30px 34px}.where h3{font-size:28px;margin-bottom:10px}
+.where .big{font:400 84px/1 var(--serif);margin-bottom:12px}
+@media(max-width:1000px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.drawers{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.web{grid-column:1}.note{display:none}.where{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.jobs,.drawers{grid-template-columns:minmax(0,1fr)}.drawer{margin-right:0}.web{height:460px;padding:20px}.web h3{font-size:24px}.foot{padding:10px 20px}.feed{flex-direction:column;border-radius:16px;padding:12px;align-items:stretch}.feed input{padding:6px}}
+</style></head><body>
+<header class="wrap" id="top"></header>
+<main class="wrap">
+ <div class="hero">
+  <h1>Drop anything on the table. <em>Keep only what matters.</em></h1>
+  <p class="sub">Clean up a web page before you print it. Merge, shrink, sign or black out a PDF. Free, with no account and no watermark.</p>
+  <div class="stage" id="stage">
+   <p class="note l">Ads, pop-ups and "you may also like" go on the floor.</p>
+   <article class="web sheet" aria-label="Example: a recipe page before and after cleaning">
+    <i class="crop c1"></i><i class="crop c2"></i><i class="crop c3"></i><i class="crop c4"></i>
+    <div class="bar"><b></b><b></b><b></b>&nbsp;example.com/weekend-sourdough</div>
+    <div class="junk">Advert: the mattress everyone is talking about</div>
+    <h3>A weekend sourdough</h3>
+    <p>Feed the starter on Friday night so it is lively by morning.</p>
+    <div class="junk">Subscribe to our newsletter before you read on</div>
+    <p>Mix flour and water, rest for an hour, then fold in the starter and salt. Fold the dough every half hour until it holds its shape.</p>
+    <div class="junk">Video: ten gadgets you did not know you needed</div>
+    <p>Shape it, chill it overnight, and bake in a covered pot until deep brown.</p>
+    <div class="junk">You may also like: 41 more things to click</div>
+    <div class="foot"><span class="soft" id="state">The page as it arrived</span><button class="go" id="flip" type="button" style="padding:7px 16px;font-size:14px">Clean it</button></div>
+   </article>
+   <p class="note r">What is left is the part you came for, ready for paper or PDF.</p>
+  </div>
+  <form class="feed sheet" id="web" onsubmit="event.preventDefault();flip(true);document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'center'})">
+   <input type="url" aria-label="Web page address" placeholder="Paste a link to any article or recipe"><button class="go">Clean this page</button>
+  </form>
+  <p class="or">or <label>choose a file<input type="file" id="pick" hidden></label>, or drag one anywhere onto the table</p>
+  <div class="tray sheet" id="tray" role="status"></div>
+ </div>
+
+ <section><div class="head"><div><h2>Pick up a sheet</h2><p class="sub">The jobs people bring most often.</p></div><a class="pill" href="tools.html">See all tools</a></div><div class="jobs" id="jobs"></div></section>
+ <section><div class="head"><h2>Open a drawer</h2><p class="sub" id="total"></p></div><div class="drawers" id="drawers"></div></section>
+ <section><div class="head"><h2>Where your file goes</h2><p class="sub">Every tool says which, before you start.</p></div>
+  <div class="where"><div class="sheet"><div class="big" id="local"></div><h3>stay in your browser tab</h3><p class="soft">The work happens on your own device. The file is not uploaded.</p></div>
+  <div class="sheet" style="border-top:4px solid var(--hot)"><div class="big" id="server"></div><h3>use our server</h3><p class="soft">Some conversions need heavier software. The file is sent securely, converted and deleted.</p></div></div></section>
+ <section id="give"><div class="sheet give"><div><h2 style="font-size:34px">Free because people chip in</h2><p class="soft">Nothing is locked. A one-off gift through Stripe helps pay for the servers.</p></div><div><div class="amts"><button class="amt" aria-pressed="false">$3</button><button class="amt" aria-pressed="true">$5</button><button class="amt" aria-pressed="false">$10</button><button class="amt" aria-pressed="false">$25</button><button class="go" type="button">Donate $5</button></div></div></div></section>
+</main>
+<footer class="wrap" id="bottom"></footer>
+<div class="over" id="over">Let go. It goes on the table.</div>
+<script src="./data.js"></script><script src="./table.js"></script>
+<script>
+chrome('home')
+const stage = $('#stage')
+function flip(to) {
+  const on = typeof to === 'boolean' ? to : !stage.classList.contains('clean')
+  stage.classList.toggle('clean', on)
+  $('#flip').textContent = on ? 'Show the mess again' : 'Clean it'
+  $('#state').textContent = on ? 'Only the article is left' : 'The page as it arrived'
+}
+let touched = false
+$('#flip').onclick = () => { touched = true; flip() }
+setTimeout(() => { if (!touched) flip(true) }, 1800)
+
+const jobs = [
+ ['Merge PDF','Combine files in your order','<span class="mini stack"></span><span class="mini"></span><span class="plus">=</span><span class="mini hot"></span>'],
+ ['Compress PDF','Make a file small enough to send','<span class="size"><s>12.4 MB</s>3.2 MB</span>'],
+ ['Sign PDF','Draw or type your signature','<span class="sign">Ada L.</span>'],
+ ['Redact PDF','Black out private details','<span class="black"><span></span><span></span><span></span><span></span><span></span></span>'],
+ ['PDF to Word','Get an editable document','<span class="kind">PDF</span><span class="arrow">&rarr;</span><span class="kind">DOCX</span>'],
+ ['JPG to PDF','Turn pictures into pages','<span class="kind">JPG</span><span class="arrow">&rarr;</span><span class="kind">PDF</span>'],
+ ['Split PDF','Take out the pages you need','<span class="mini hot"></span><span class="arrow">&rarr;</span><span class="mini"></span><span class="mini"></span>'],
+ ['OCR PDF','Make a scan searchable','<span class="mini" style="transform:scale(1.4)"></span><span class="scan"></span>'],
+]
+$('#jobs').innerHTML = jobs.map(([n, d, a]) => `<a class="job sheet" href="${n === 'Compress PDF' ? 'tool.html' : 'tools.html?q=' + encodeURIComponent(n)}"><div class="art" aria-hidden="true">${a}</div><h3>${n}</h3><p>${d}</p></a>`).join('')
+$('#drawers').innerHTML = DATA.cats.map((c) => `<a class="drawer" href="tools.html#${c.id}">${esc(c.label)}<small>${c.count} tools</small></a>`).join('')
+const server = DATA.tools.filter((t) => t.v).length
+$('#total').textContent = `${DATA.tools.length} tools in ${DATA.cats.length} categories.`
+$('#local').textContent = DATA.tools.length - server
+$('#server').textContent = server
+
+function take(f) {
+  const pdf = /\.pdf$/i.test(f.name)
+  const acts = pdf ? ['Compress', 'Sign', 'Black out', 'Split', 'To Word'] : ['See tools for this file']
+  $('#tray').innerHTML = `<b style="font-weight:500">${esc(f.name)}</b> <span class="soft">is on the table (${(f.size / 1048576).toFixed(2)} MB). What next?</span><div class="acts">${acts.map((a) => `<a class="amt" href="${pdf ? 'tool.html' : 'tools.html'}">${a}</a>`).join('')}</div>`
+  $('#tray').classList.add('on')
+  try { sessionStorage.ltFile = f.name } catch {}
+  $('#tray').scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+$('#pick').onchange = (e) => e.target.files[0] && take(e.target.files[0])
+let depth = 0
+addEventListener('dragenter', (e) => { e.preventDefault(); depth++; $('#over').classList.add('on') })
+addEventListener('dragleave', () => { if (--depth <= 0) $('#over').classList.remove('on') })
+addEventListener('dragover', (e) => e.preventDefault())
+addEventListener('drop', (e) => { e.preventDefault(); depth = 0; $('#over').classList.remove('on'); e.dataTransfer.files[0] && take(e.dataTransfer.files[0]) })
+</script></body></html>

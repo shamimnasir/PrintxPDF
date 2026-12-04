@@ -7,7 +7,7 @@
 // get the interactive app and crawlers get the content.
 
 import { build } from 'esbuild'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -22,10 +22,14 @@ let BASE = ''
 // the published design preset: crawlers and first paint should match what the runtime will apply
 let DESIGN = 'blocks'
 let DESIGN_FONT = null
+// the published lamp state, so the served page is already lit the way a first visit will be ('system' ships none)
+let THEME = null
 let CONFIG_JSON = '{}'
 let VERIFY_META = ''
 let MANIFEST = {}
 let SHELL = ''
+// preload links for the self-hosted faces the page sets above the fold (see fontPreloads)
+let FONT_PRELOADS = { all: '', home: '' }
 const GUIDE_ART_FILES = {
   documents: 'document-guide-cover.jpg', print: 'web-to-print-cover.jpg', conversion: 'file-conversion-cover.jpg',
   scan: 'scan-ocr-cover.jpg', privacy: 'document-privacy-cover.jpg', qr: 'qr-print-cover.jpg',
@@ -177,16 +181,34 @@ function pageHtml(shell, { route, title, description, canonical, keywords, schem
     throw new Error('prerender: could not find <div id="root"></div> in dist/index.html, the shell changed, so no content would be baked in.')
   }
   if (!shell.includes('</head>')) throw new Error('prerender: no </head> in dist/index.html')
-  const fontLink = DESIGN_FONT ? `<link id="pxp-design-font" rel="stylesheet" href="${esc(DESIGN_FONT)}">\n    ` : ''
+  const fontPreload = FONT_PRELOADS.all + (route === '/' ? FONT_PRELOADS.home : '')
+  const fontLink = fontPreload + (DESIGN_FONT ? `<link id="pxp-design-font" rel="stylesheet" href="${esc(DESIGN_FONT)}">\n    ` : '')
   // the published config, inline, so the first client render matches this HTML (src/admin/config.ts reads it)
   const configScript = `<script id="pxp-config" type="application/json">${CONFIG_JSON.replace(/</g, '\\u003c')}</script>\n    `
   return shell
-    .replace(/<html([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\s*data-design="[^"]*"/, '').replace(/\s*lang="[^"]*"/, '').replace(/\s*dir="[^"]*"/, '')} lang="${esc(lang)}"${dir === 'rtl' ? ' dir="rtl"' : ''} data-design="${DESIGN}">`)
+    .replace(/<html([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\s*data-design="[^"]*"/, '').replace(/\s*data-theme="[^"]*"/, '').replace(/\s*lang="[^"]*"/, '').replace(/\s*dir="[^"]*"/, '')} lang="${esc(lang)}"${dir === 'rtl' ? ' dir="rtl"' : ''} data-design="${DESIGN}"${THEME ? ` data-theme="${THEME}"` : ''}>`)
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     // function replacers: a "$&" or "$'" in page text must not be read as a replacement pattern
     .replace('</head>', () => `  ${fontLink}${configScript}${head}\n  </head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${bodyHtml}</div>`)
+}
+
+// The table design sets its headings in Fraunces and its text in Inter Tight, both bundled from
+// @fontsource. Vite hashes the file names, so index.html cannot name them; they are found in
+// dist/assets here. Only the latin subsets are preloaded, and the italic only on the home page,
+// whose headline is the one place it shows above the fold.
+async function fontPreloads() {
+  if (DESIGN !== 'table') return { all: '', home: '' }
+  const files = await readdir(path.join(DIST, 'assets'))
+  const link = (re) => {
+    const f = files.find((name) => re.test(name))
+    return f ? `<link rel="preload" href="${BASE}/assets/${f}" as="font" type="font/woff2" crossorigin>\n    ` : ''
+  }
+  return {
+    all: link(/^fraunces-latin-wght-normal-[\w-]+\.woff2$/) + link(/^inter-tight-latin-wght-normal-[\w-]+\.woff2$/),
+    home: link(/^fraunces-latin-wght-italic-[\w-]+\.woff2$/),
+  }
 }
 
 async function writeRoute(route, html) {
@@ -207,6 +229,7 @@ async function main() {
   BASE = (process.env.VITE_BASE || '/').replace(/\/$/, '')
   DESIGN = isDesignId(cfg?.theme?.design) ? cfg.theme.design : 'blocks'
   DESIGN_FONT = fontHref(DESIGN)
+  THEME = ['dark', 'light'].includes(cfg?.theme?.defaultMode) ? cfg.theme.defaultMode : null
   const hiddenTools = new Set(cfg?.tools?.hidden || [])
   const hiddenPosts = new Set(cfg?.content?.hidden || [])
   const noindexAll = !!cfg?.seo?.noindexAll
@@ -214,6 +237,7 @@ async function main() {
   // real tool screenshots (scripts/audit-tools.mjs) double as the HowTo schema image
   const SCREENS = JSON.parse(await readFile(path.join(ROOT, 'src/content/tools/screens.json'), 'utf8').catch(() => '{}'))
   SHELL = shell
+  FONT_PRELOADS = await fontPreloads()
   MANIFEST = JSON.parse(await readFile(path.join(DIST, '.vite/manifest.json'), 'utf8'))
   CONFIG_JSON = JSON.stringify(cfg)
   // site-verification metas are read from the raw HTML by the crawler, so they are baked in here
@@ -526,8 +550,8 @@ async function main() {
     {
       route: '/',
       title: `${cfg?.site?.name || 'PrintxPDF'}, Print Only What Matters. Fix Any PDF.`,
-      description: cfg?.site?.description || 'Turn any web page into a clean printout or PDF, then merge, sign, shrink, protect or convert any PDF free in your browser. Nothing is uploaded, no account.',
-      h1: 'Print only what matters. Fix any PDF.',
+      description: cfg?.site?.description || 'Turn any web page into a clean printout or PDF, then merge, sign, shrink, protect or convert any PDF free. Most tools run in your browser; server tools are labelled. No account.',
+      h1: 'Drop anything on the table. Keep only what matters.',
       schema: [
         { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg?.site?.name || 'PrintxPDF', url: SITE, description: cfg?.site?.description || '', publisher: org },
         { '@context': 'https://schema.org', '@type': 'WebApplication', name: cfg?.site?.name || 'PrintxPDF', url: SITE, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher },

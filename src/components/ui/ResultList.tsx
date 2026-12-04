@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { nextActions } from '../../lib/deskActions'
+import { putHandoff } from '../../lib/handoff'
+import { useVisibleTools } from '../../features/pdf/useTools'
 import { downloadAll, downloadBlob, formatBytes } from '../../lib/download'
 import { zipBlobs } from '../../lib/zip'
 import { DonateBox } from './DonateBox'
@@ -22,8 +26,13 @@ export function ProgressBar({ value, msg }: { value: number; msg?: string }) {
 
 export function ResultList({ outputs, title = 'Ready', zipName = 'printxpdf-files.zip', donate = true }: { outputs: Output[]; title?: string; zipName?: string; /** the thank-you card under a finished job */ donate?: boolean }) {
   const [zipping, setZipping] = useState(false)
+  const nav = useNavigate()
+  const { pathname } = useLocation()
+  const tools = useVisibleTools()
   if (!outputs.length) return null
   const pdf = outputs.length === 1 && /\.pdf$/i.test(outputs[0].name) ? outputs[0] : null
+  const pdfFile = pdf ? new File([pdf.blob], pdf.name, { type: 'application/pdf' }) : null
+  const next = pdfFile ? nextActions(pathname, pdfFile, tools) : []
 
   const downloadZip = async () => {
     setZipping(true)
@@ -72,6 +81,17 @@ export function ResultList({ outputs, title = 'Ready', zipName = 'printxpdf-file
         <button className="btn btn-sm btn-ghost" style={{ marginTop: '0.75rem' }} onClick={() => window.open(URL.createObjectURL(pdf.blob), '_blank')}>
           Open in a new tab
         </button>
+      )}
+      {pdfFile && next.length > 0 && (
+        <div className="next-actions">
+          <span className="muted">Keep it on the table:</span>
+          {next.map((a) => (
+            <button key={a.slug} type="button" className="btn btn-sm" onClick={() => { putHandoff([pdfFile]); nav(`/tools/${a.slug}`) }}>
+              {a.label}
+              {a.server && <span className="tray-server"> · uses our server</span>}
+            </button>
+          ))}
+        </div>
       )}
     </div>
     {donate && <DonateBox />}

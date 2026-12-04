@@ -1,6 +1,7 @@
-import { useRef, useState, type DragEvent } from 'react'
+import { useEffect, useRef, useState, type DragEvent } from 'react'
 
 import { formatBytes } from '../../lib/download'
+import { takeHandoff } from '../../lib/handoff'
 
 export function Dropzone({
   accept,
@@ -18,11 +19,20 @@ export function Dropzone({
   const ref = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
 
-  const handle = (list: FileList | null) => {
+  const handle = (list: FileList | File[] | null) => {
     if (!list) return
     const files = Array.from(list)
     onFiles(multiple ? files : files.slice(0, 1))
   }
+  // a file carried over from the home page or the previous result lands here once
+  const latest = useRef(handle)
+  useEffect(() => {
+    latest.current = handle
+  })
+  useEffect(() => {
+    const files = takeHandoff(accept)
+    if (files.length) latest.current(files)
+  }, [accept])
   const acceptLabel = accept
     ?.split(',')
     .map((type) => type.trim().replace(/^\./, '').toUpperCase())

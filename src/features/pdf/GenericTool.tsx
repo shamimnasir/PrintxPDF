@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
+import { PageStrip } from '../../components/ui/PageStrip'
 import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList } from '../../components/ui/ResultList'
 import { downloadBlob } from '../../lib/download'
@@ -370,6 +371,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
         )}
         <Dropzone accept={tool.accept} multiple={!!tool.multiple} onFiles={addFiles} label={tool.multiple ? 'Drop files here' : 'Drop a file here'} />
         <FileList files={files} onRemove={(i) => setFiles(files.filter((_, k) => k !== i))} onMove={tool.multiple ? move : undefined} />
+        {files[0] && <PageStrip file={files[0]} max={tool.multiple ? 1 : 3} />}
 
         {progress && busy && <ProgressBar value={progress.f} msg={progress.msg} />}
         {error && (
@@ -396,14 +398,40 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
           </div>
         </div>
         {fields.length === 0 && <p className="muted" style={{ margin: 0 }}>Nothing to set up. Add a file and press the button.</p>}
-        {fields.map((fd) => (
+        {fields.map((fd) => {
+          // compress-pdf shows its level as cards; the select stays, hidden from everyone, so
+          // the value has one source and the tool audit can still set #level
+          const cards = tool.slug === 'compress-pdf' && fd.key === 'level' && fd.type === 'select'
+          return (
           <div className="field" key={fd.key} style={{ margin: 0 }}>
-            <label className="label" htmlFor={fd.key}>
-              {fd.label}
-              {fd.type === 'range' && <span className="mono"> · {opts[fd.key]}</span>}
-            </label>
+            {cards ? (
+              <span className="label" id={`${fd.key}-label`}>{fd.label}</span>
+            ) : (
+              <label className="label" htmlFor={fd.key}>
+                {fd.label}
+                {fd.type === 'range' && <span className="mono"> · {opts[fd.key]}</span>}
+              </label>
+            )}
+            {cards && fd.type === 'select' && (
+              <div className="choice-cards" role="radiogroup" aria-labelledby={`${fd.key}-label`}>
+                {fd.options.map(([v, l]) => {
+                  const [title, detail] = l.split(' · ')
+                  return (
+                    <label key={v}>
+                      <input type="radio" name="level-card" checked={opts.level === v} onChange={() => setOpts({ ...opts, level: v })} />
+                      <span><strong>{title}</strong><small>{detail}</small></span>
+                    </label>
+                  )
+                })}
+              </div>
+            )}
             {fd.type === 'select' && (
-              <select id={fd.key} className="select" value={String(opts[fd.key])} onChange={(e) => setOpts({ ...opts, [fd.key]: e.target.value })}>
+              <select
+                id={fd.key}
+                className={cards ? 'select sr-only' : 'select'}
+                tabIndex={cards ? -1 : undefined}
+                aria-hidden={cards || undefined}
+                value={String(opts[fd.key])} onChange={(e) => setOpts({ ...opts, [fd.key]: e.target.value })}>
                 {fd.options.map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
@@ -433,7 +461,8 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
             )}
             {fd.help && <div className="muted" style={{ fontSize: '0.75rem', marginTop: '0.3rem' }}>{fd.help}</div>}
           </div>
-        ))}
+          )
+        })}
         <button className="btn btn-acid btn-lg btn-block" disabled={!canRun} onClick={run}>
           {busy ? 'Working…' : `Run ${tool.name}`}
         </button>

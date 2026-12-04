@@ -215,10 +215,10 @@ await step('guides: post, cluster, author, byline', async () => {
 await step('theme toggle flips data-theme', async () => {
   await page.goto(`${BASE}/`)
   const before = await page.evaluate(() => document.documentElement.dataset.theme)
-  await page.getByRole('button', { name: 'Toggle dark mode' }).click()
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click()
   const after = await page.evaluate(() => document.documentElement.dataset.theme)
   if (before === after) throw new Error('theme did not change')
-  await page.getByRole('button', { name: 'Toggle dark mode' }).click()
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click()
   return `${before} -> ${after} -> back`
 })
 

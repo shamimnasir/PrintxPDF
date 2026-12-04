@@ -425,3 +425,51 @@ They have NO OCR, NO PDF to Word/Excel/PowerPoint, NO PDF/A, NO ebooks, nothing 
 - Released: PRs 2 and 3 merged into main (da38e14), Vercel deployed it, Worker deployed as
   version fad5c83b. Live /donate hands off to Stripe Checkout (checked without paying).
 - Still open: existing Stripe subscriptions must be cancelled in Stripe.
+
+## Phase 13 (2026-12-04): Light table redesign, built and verified, waiting for release approval
+
+Spec: `docs/superpowers/specs/2026-12-04-light-table-design.md`.
+Steps: `docs/superpowers/plans/2026-12-04-light-table.md`.
+
+- [x] 1. Branch and SEO baseline
+- [x] 2. `table` design preset, self-hosted fonts, tokens
+- [x] 3. Contrast sweep across pages, desk and daylight
+- [x] 4. Carry a dropped file between pages
+- [x] 5. Home page
+- [x] 6. Quiet tool pages, next actions
+- [x] 7. Tools index as drawers
+- [x] 8. Full verification and record (release itself still waits for the owner)
+- [x] Organized header menu (added 2026-12-04: keep every link for SEO, less clutter; runs after the theme task)
+- [x] New PX logo everywhere (added 2026-12-05; runs before the menu task)
+
+### Review (2026-12-05)
+
+Branch `redesign-light-table`, 22 commits on `main`, not pushed. One final review across the
+whole branch replaced the per-task reviews after the owner asked to go faster. It passed the work
+with three important handoff bugs and fourteen minor findings, all fixed before verification:
+
+- The handoff is single-use. `takeHandoff` always clears, and a handoff no page took is dropped
+  on the next route change (`handoffRouteChanged` in `Layout`), so a file never reappears later.
+- The tray's actions come from `TOOLS` and each tool's `accept`, visible tools only. `.xls`,
+  `.htm`, `.gif`, `.heic`, `.svg`, `.pptx`, `.epub` and the rest reach tools that take them; a
+  server tool says "uses our server"; a file nothing takes is told so instead of getting a dead
+  button. Several files are all handed over, multi-file tools take all they can use, Merge comes
+  first for several PDFs, and the tray says how many a one-file tool leaves out.
+- No next actions after `protect-pdf` or `pdf-to-pdfa`; alias pages are read as their base tool.
+- Smaller fixes: PageStrip destroys its pdf.js task, the drop veil counts enter and leave so Safari
+  does not flicker, an always-mounted live region and focus on the tray heading, the compress level
+  label no longer points at a hidden select, CleanDemo stays still under reduced motion, the theme
+  toggle hydrates from the published default and has `aria-pressed`, an inline script paints a
+  saved theme before the app loads, prerender preloads the latin woff2 faces of the table design,
+  the home card counts only file tools as running in the tab, and `seo-snapshot.mjs` refuses an
+  empty snapshot.
+
+Verification on a local build: `npm test` 480 passed, worker 71 passed, tsc and lint clean (12
+warnings, the same as before), build 2,171 pages, SEO snapshot "No SEO differences" over 2,171
+pages, audit:site no issues, audit-contrast fine, audit:tools 44/44 (screenshots refreshed),
+audit:features 21/22 locally. audit:layout found no layout issues; its 150 findings are all from
+the AdSense script (a report-only frame-ancestors notice and three ad-quality pixels).
+
+Left for the release: audit:features against production (the donate step needs the Worker, which
+does not answer a localhost origin), then `npm run indexnow`. Full report:
+`.superpowers/sdd/final-fix-report.md`.

@@ -193,3 +193,24 @@
   with EMFILE and every later page reads as a failure. The layout audit now serves `dist/` itself.
 - A style test only protects the files it globs. The em dash test skipped `src/content/**/*.json`,
   where the translated guides live.
+
+## 2026-12-05: the Light table redesign
+- Compare a design proposal against the competitor it is meant to beat before recommending it.
+  A mockup judged on its own can look finished without being any clearer than what it replaces.
+- The per-task review loop paid for itself. It caught unreadable surfaces, a faceted logo and a
+  signed-in header overlap, none of which a unit test could see. When the owner dropped
+  per-task reviews for speed, the one final review still found three handoff bugs, so keep at
+  least one whole-branch review.
+- A hand-kept table of file types drifts from the tools. The home tray sent `.xls`, `.gif` and
+  `.pptx` to tools that refuse them. Derive such lists from the catalogue (`accept`) and test that
+  every offered tool takes the file.
+- State held between pages needs an expiry, not only a consumer. The file handoff waited for a
+  page that could take it, so a PDF could turn up three pages later. Clear it when taken and on
+  the next route change.
+- `vite preview` and `npx serve` do not copy Vercel's `cleanUrls` or redirects. Under
+  `vite preview`, `/tools/x` without a trailing slash gets the home page's HTML, and `/pricing`
+  hydrates the app shell instead of redirecting. Judge such a page against production rules before
+  calling it a bug.
+- A background job can be killed while the server it started keeps running. Check the port
+  (`lsof -iTCP:4175 -sTCP:LISTEN`) before starting another server, and again when finishing.
+
