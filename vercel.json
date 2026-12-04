@@ -223,6 +223,11 @@
       "source": "/blog/watermark-page-numbers/:post",
       "destination": "/blog/watermark/:post",
       "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/donate",
+      "permanent": true
     }
   ],
   "rewrites": [

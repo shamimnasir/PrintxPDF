@@ -79,7 +79,7 @@ export const unlockPdf: ToolContent = {
     },
     {
       q: 'Is my PDF and password stored?',
-      a: 'No. The file is uploaded over a secure connection, unlocked in a sealed-off space and deleted the moment the unlocked copy is returned. The password is held in memory only, never written to a log, and thrown away. Free for 5 files a month, Pro 300, API 5,000, see [pricing](/pricing).',
+      a: 'No. The file is uploaded over a secure connection, unlocked in a sealed-off space and deleted the moment the unlocked copy is returned. The password is held in memory only, never written to a log, and thrown away. Free, with a fair-use ceiling of 60 server conversions a month.',
     },
   ],
   entities: ['PDF', 'PDF password', 'AES-256', 'PDF permissions', 'Adobe Acrobat', 'ISO 32000'],

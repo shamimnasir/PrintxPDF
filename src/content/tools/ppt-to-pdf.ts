@@ -78,7 +78,7 @@ export const pptToPdf: ToolContent = {
     },
     {
       q: 'What are the limits?',
-      a: 'Files up to 100 MB and 2 minutes of conversion time. The free plan includes 5 server conversions a month, Pro 300 and the API plan 5,000. Details are on the [pricing](/pricing) page.',
+      a: 'Files up to 100 MB and 2 minutes of conversion time. It is free, with a fair-use ceiling of 60 server conversions a month per connection.',
     },
   ],
   entities: ['Microsoft PowerPoint', 'PPTX', 'PDF', 'Slide deck', 'OpenDocument Presentation', 'Google Slides'],
@@ -92,5 +92,5 @@ export const pptToPdf: ToolContent = {
   ],
   metaTitle: 'PowerPoint to PDF: Convert PPTX, PPT and ODP Online',
   metaDescription:
-    'Convert PowerPoint to PDF with our converter. Every slide becomes a fixed page that opens anywhere, and your deck is deleted right after download. Free plan.',
+    'Convert PowerPoint to PDF with our converter. Every slide becomes a fixed page that opens anywhere, and your deck is deleted right after download. Free.',
 }

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
 import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList } from '../../components/ui/ResultList'
-import { canGenerateBrowserFiles, downloadBlob } from '../../lib/download'
+import { downloadBlob } from '../../lib/download'
 import type { Output } from './engines'
 import type { ToolMeta } from './toolsMeta'
 import { convertRemote, describeError, isConvertKind, PLAN_LABEL, PLAN_QUOTA, warmConverter } from '../../lib/api'
@@ -19,8 +19,12 @@ type Field =
 type Opts = Record<string, string | number>
 
 const FIELDS: Record<string, Field[]> = {
+  'merge-pdf': [
+    { key: 'ranges', label: 'Pages from each file', type: 'text', default: '', placeholder: 'All pages of every file', help: 'Optional. One entry per file in the order listed, separated by semicolons. "1-3; ; 2-" takes pages 1 to 3 of the first file, all of the second, and page 2 onwards of the third.' },
+    { key: 'gap', label: 'Between files', type: 'select', options: [['none', 'Nothing'], ['odd', 'A blank page when needed, so each file starts on a front side'], ['blank', 'Always a blank page']], default: 'none', help: 'The blank-page options help when printing double-sided and then separating the documents.' },
+  ],
   'split-pdf': [
-    { key: 'mode', label: 'Split by', type: 'select', options: [['ranges', 'Page ranges I type in'], ['every', 'Every few pages'], ['single', 'One file per page']], default: 'ranges' },
+    { key: 'mode', label: 'Split by', type: 'select', options: [['ranges', 'Page ranges I type in'], ['every', 'Every few pages'], ['single', 'One file per page'], ['odd-even', 'Odd pages and even pages'], ['half', 'Two halves']], default: 'ranges' },
     { key: 'ranges', label: 'Page ranges', type: 'text', default: '1-2, 3-', placeholder: '1-3, 4-6, 7-', help: 'Separate with commas. "7-" means from page 7 to the end.' },
     { key: 'every', label: 'Pages per file', type: 'number', default: 2, min: 1 },
   ],
@@ -35,10 +39,13 @@ const FIELDS: Record<string, Field[]> = {
       key: 'level',
       label: 'How much to shrink',
       type: 'select',
-      options: [['light', 'Light · keeps text selectable'], ['medium', 'Medium · pages become images'], ['strong', 'Strong · smallest, lower quality']],
+      options: [['light', 'Light · keeps text selectable'], ['medium', 'Medium · pages become images'], ['strong', 'Strong · smallest, lower quality'], ['custom', 'Custom · choose resolution and quality']],
       default: 'light',
-      help: 'Light tidies up the file and removes hidden details (author, program, keywords) without touching quality. Medium and Strong turn each page into a picture, which is what makes scans much smaller, but the text can no longer be selected or searched.',
+      help: 'Light tidies up the file and removes hidden details (author, program, keywords) without touching quality. The other levels turn each page into a picture, which is what makes scans much smaller, but the text can no longer be selected or searched.',
     },
+    { key: 'dpi', label: 'Resolution (dpi)', type: 'range', default: 110, min: 50, max: 220, step: 10, help: '72 to 100 is fine on screens; 150 and above for printing.' },
+    { key: 'quality', label: 'Picture quality (%)', type: 'range', default: 70, min: 30, max: 95, step: 5 },
+    { key: 'grayscale', label: 'Colour', type: 'select', options: [['no', 'Keep colour'], ['yes', 'Black and white · smaller still']], default: 'no' },
   ],
   'pdf-to-jpg': [
     { key: 'format', label: 'Picture type', type: 'select', options: [['jpg', 'JPG'], ['png', 'PNG']], default: 'jpg' },
@@ -56,7 +63,9 @@ const FIELDS: Record<string, Field[]> = {
     { key: 'size', label: 'Text size', type: 'range', default: 60, min: 12, max: 160, step: 2 },
     { key: 'opacity', label: 'How see-through', type: 'range', default: 0.25, min: 0.05, max: 1, step: 0.05, help: 'Lower numbers are fainter; 1 is solid.' },
     { key: 'rotation', label: 'Angle', type: 'range', default: 35, min: -90, max: 90, step: 5 },
-    { key: 'color', label: 'Colour', type: 'select', options: [['grey', 'Grey'], ['red', 'Red'], ['blue', 'Blue'], ['black', 'Black']], default: 'grey' },
+    { key: 'color', label: 'Colour', type: 'select', options: [['grey', 'Grey'], ['red', 'Red'], ['blue', 'Blue'], ['green', 'Green'], ['orange', 'Orange'], ['black', 'Black'], ['custom', 'My own colour']], default: 'grey' },
+    { key: 'hex', label: 'Colour code', type: 'text', default: '#2b5bff', placeholder: '#2b5bff', help: 'Six-digit hex code, as used on the web.' },
+    { key: 'font', label: 'Lettering', type: 'select', options: [['sans', 'Plain (Helvetica)'], ['serif', 'Classic (Times)'], ['mono', 'Typewriter (Courier)']], default: 'sans' },
     { key: 'pages', label: 'Pages', type: 'text', default: '', placeholder: 'All pages (or e.g. 1, 3-5)', help: 'Leave blank to stamp every page.' },
   ],
   'page-numbers': [
@@ -172,7 +181,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
   const [error, setError] = useState<string | null>(null)
   const [html, setHtml] = useState('')
   const [usage, setUsage] = useState<{ used: number; limit: number } | null>(null)
-  const [errorHint, setErrorHint] = useState<{ upgrade?: boolean; account?: boolean } | null>(null)
+  const [errorHint, setErrorHint] = useState<{ account?: boolean } | null>(null)
   const user = useUser()
   const server = isConvertKind(tool.slug)
 
@@ -203,7 +212,6 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
     })
 
   const run = async () => {
-    if (!server && !canGenerateBrowserFiles(tool.slug, 1)) return
     setBusy(true)
     setError(null)
     setErrorHint(null)
@@ -239,10 +247,10 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
       switch (tool.slug) {
         case 'merge-pdf':
           if (files.length < 2) throw new Error('Add at least two PDFs to merge')
-          out = await E.merge(files, onP)
+          out = await E.merge(files, { ranges: s('ranges'), gap: s('gap') as 'none' | 'blank' | 'odd' }, onP)
           break
         case 'split-pdf':
-          out = await E.split(f, { mode: s('mode') as 'ranges' | 'every' | 'single', ranges: s('ranges'), every: n('every') }, onP)
+          out = await E.split(f, { mode: s('mode') as 'ranges' | 'every' | 'single' | 'odd-even' | 'half', ranges: s('ranges'), every: n('every') }, onP)
           break
         case 'rotate-pdf':
           out = await E.rotate(f, n('angle') as 90 | 180 | 270, s('pages'))
@@ -254,7 +262,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
           out = await E.extractPages(f, s('pages'))
           break
         case 'compress-pdf':
-          out = await E.compress(f, { level: s('level') as 'light' | 'medium' | 'strong' }, onP)
+          out = await E.compress(f, { level: s('level') as 'light' | 'medium' | 'strong' | 'custom', dpi: n('dpi'), quality: n('quality'), grayscale: s('grayscale') === 'yes' }, onP)
           break
         case 'repair-pdf':
           out = await E.repair(f)
@@ -287,7 +295,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
           out = await E.pdfToExcel(f, onP)
           break
         case 'add-watermark':
-          out = await E.watermark(f, { text: s('text'), size: n('size'), opacity: n('opacity'), rotation: n('rotation'), color: s('color') as 'grey', position: s('position') as 'center', pages: s('pages') })
+          out = await E.watermark(f, { text: s('text'), size: n('size'), opacity: n('opacity'), rotation: n('rotation'), color: s('color') === 'custom' ? s('hex') : s('color'), font: s('font') as 'sans', position: s('position') as 'center', pages: s('pages') })
           break
         case 'page-numbers':
           out = await E.pageNumbers(f, { position: s('position') as 'bottom-center', format: s('format') as 'n', size: n('size'), start: n('start'), skipFirst: n('skipFirst') })
@@ -324,11 +332,11 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
       }
       setResults(out)
       toast(`Done: ${out.length} file${out.length > 1 ? 's' : ''} ready`)
-      if (out.length === 1 && server) downloadBlob(out[0].blob, out[0].name)
+      if (out.length === 1) downloadBlob(out[0].blob, out[0].name)
     } catch (e) {
       const d = describeError(e)
       setError(d.message)
-      setErrorHint({ upgrade: d.upgrade, account: d.account })
+      setErrorHint({ account: d.account })
     } finally {
       setBusy(false)
     }
@@ -339,6 +347,12 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
       if (fd.key === 'ranges') return opts.mode === 'ranges'
       if (fd.key === 'every') return opts.mode === 'every'
     }
+    if (tool.slug === 'compress-pdf') {
+      if (fd.key === 'dpi' || fd.key === 'quality') return opts.level === 'custom'
+      if (fd.key === 'grayscale') return opts.level !== 'light'
+    }
+    if (tool.slug === 'add-watermark' && fd.key === 'hex') return opts.color === 'custom'
+    if (tool.slug === 'merge-pdf' && fd.key === 'ranges') return files.length > 1
     if (tool.slug === 'crop-pdf') {
       // auto-detect measures the page itself, so the unit and the four edges have nothing to say
       if (['unit', 'top', 'right', 'bottom', 'left'].includes(fd.key)) return opts.mode !== 'auto'
@@ -361,13 +375,6 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
         {error && (
           <div className="card card-alarm">
             <strong className="alarm">That did not work.</strong> {error}
-            {errorHint?.upgrade && (
-              <div style={{ marginTop: '0.75rem' }}>
-                <Link to="/pricing" className="btn btn-sm btn-acid">
-                  See Pro · $3.99/month
-                </Link>
-              </div>
-            )}
             {errorHint?.account && (
               <div style={{ marginTop: '0.75rem' }}>
                 <Link to="/account/billing" className="btn btn-sm">
@@ -377,7 +384,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
             )}
           </div>
         )}
-        <ResultList outputs={results} zipName={`${tool.slug}-output.zip`} toolKey={server ? undefined : tool.slug} />
+        <ResultList outputs={results} zipName={`${tool.slug}-output.zip`} />
       </div>
 
       <div className="card stack conversion-settings">
@@ -438,8 +445,8 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
             {usage
               ? `${usage.used} of ${usage.limit} conversions used this month.`
               : user && user.plan !== 'free'
-                ? `${PLAN_LABEL[user.plan]} plan · ${PLAN_QUOTA[user.plan].toLocaleString('en-US')} conversions a month.`
-                : <>Free: 5 conversions a month. <Link to="/pricing">Pro: 300 for $3.99/month →</Link></>}
+                ? `${PLAN_LABEL[user.plan]} key · ${PLAN_QUOTA[user.plan].toLocaleString('en-US')} conversions a month.`
+                : `Free, with a fair-use limit of ${PLAN_QUOTA.free} server conversions a month.`}
           </p>
         )}
       </div>

@@ -99,8 +99,8 @@ function Overview() {
             {portal.busy ? 'Opening…' : 'Manage subscription'}
           </button>
         ) : (
-          <Link to="/pricing" className="btn btn-sm btn-acid">
-            Upgrade
+          <Link to="/donate" className="btn btn-sm btn-acid">
+            ♥ Donate
           </Link>
         )}
         <button className="btn btn-sm btn-ghost" onClick={() => store.signOut()}>
@@ -247,7 +247,7 @@ function ApiKey() {
         </>
       ) : (
         <p className="muted">
-          Your access key appears here after you subscribe. <Link to="/pricing">See plans</Link>.
+          You do not need a key: every tool is free. Keys were issued with the paid plans that have since been retired.
         </p>
       )}
       <h3 style={{ marginTop: '1.5rem' }}>Restore a plan on this device</h3>
@@ -343,10 +343,10 @@ function Billing() {
         </>
       ) : (
         <>
-          <p className="muted">You are on the free plan: 10 generated files per browser tool on this device, plus 5 server conversions a month.</p>
+          <p className="muted">Everything is free: every browser tool with no limit, plus 60 server conversions a month under fair use. There is no plan to buy.</p>
           <div className="row">
-            <Link to="/pricing" className="btn btn-acid">
-              See Pro and API plans
+            <Link to="/donate" className="btn btn-acid">
+              ♥ Support PrintxPDF
             </Link>
           </div>
         </>
@@ -452,7 +452,7 @@ export default function Account() {
       <div className="container section" style={{ maxWidth: 560 }}>
         <div className="card card-alarm">
           <strong className="alarm">Could not activate the plan.</strong> {activationError}{' '}
-          <Link to="/pricing">Back to pricing</Link>
+          <Link to="/donate">Back</Link>
         </div>
       </div>
     )

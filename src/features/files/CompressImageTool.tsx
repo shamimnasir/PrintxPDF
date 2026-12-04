@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
 import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList, type Output } from '../../components/ui/ResultList'
-import { canGenerateBrowserFiles, formatBytes } from '../../lib/download'
+import { formatBytes } from '../../lib/download'
 import { FORMAT_LABEL, compressImage, formatDelta, formatOf, isHeic, isImageFile, outName, supportsWebpEncode, type CompressResult } from './engines'
 import './files.css'
 
@@ -89,7 +89,6 @@ export default function CompressImageTool() {
 
   const run = async () => {
     if (!files.length || busy) return
-    if (!canGenerateBrowserFiles('compress-image', files.length)) return
     setBusy(true)
     setOutputs([])
     const outs: Output[] = []
@@ -189,7 +188,7 @@ export default function CompressImageTool() {
             ))}
           </div>
         )}
-        <ResultList outputs={outputs} title="Compressed" zipName="printxpdf-compressed.zip" toolKey="compress-image" />
+        <ResultList outputs={outputs} title="Compressed" zipName="printxpdf-compressed.zip" />
       </div>
 
       <div className="card stack">

@@ -73,7 +73,7 @@ function contentLinkTarget(href: string): string {
   if (href.startsWith('/एक्सटेंशन/')) return '/extensions/chrome'
   if (href === '/प्रिंट' || href === '/print') return '/print'
   if (href === '/वेबसाइट-बटन' || href === '/botão do site') return '/website-button'
-  if (href.startsWith('/मूल्य')) return '/pricing'
+  if (href.startsWith('/मूल्य')) return '/donate'
   if (href.startsWith('/गोपनीयता')) return '/privacy'
   if (href.trim().startsWith('/ ')) return '/privacy'
   return href
@@ -212,7 +212,7 @@ export default function LocalizedGuidePage({ pack }: { pack: LanguagePack }) {
         </div>
         <div className="inline-cta">
           <p>{guide.ctaLabel}</p>
-          <Link to={localizedToolPath(guide.tool)} className="btn btn-acid">{guide.ctaLabel} →</Link>
+          <Link to={localizedToolPath(guide.tool)} className="btn btn-acid btn-wrap">{guide.ctaLabel} →</Link>
           {tool && <span className="muted">{tool.name}</span>}
         </div>
         <p className="muted">{pack.toolNote}</p>

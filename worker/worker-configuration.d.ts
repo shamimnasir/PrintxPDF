@@ -10,7 +10,7 @@ interface __BaseEnv_Env {
 	PRICE_PRO: string;
 	PRICE_LIFETIME: string;
 	PRICE_API: string;
-	QUOTA_FREE: "5";
+	QUOTA_FREE: "60";
 	QUOTA_PRO: string;
 	QUOTA_LIFETIME: string;
 	QUOTA_API: "5000";

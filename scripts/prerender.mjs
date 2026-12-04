@@ -63,14 +63,14 @@ const LOCALE_IMAGE_ALT = {
 const ROUTE_MODULES = [
   [/^\/$/, 'src/pages/Home.tsx'],
   [/^\/print$/, 'src/features/webclip/WebClipPage.tsx'],
-  [/^\/tools$/, 'src/pages/ToolsIndex.tsx'],
+  [/^\/tools(\/category\/[^/]+)?$/, 'src/pages/ToolsIndex.tsx'],
   [/^\/tools\//, 'src/features/pdf/ToolPage.tsx'],
   [/^\/extensions/, 'src/pages/Extensions.tsx'],
   [/^\/extension-privacy$/, 'src/pages/ExtensionPrivacy.tsx'],
   [/^\/wordpress$/, 'src/pages/WordPress.tsx'],
   [/^\/website-button$/, 'src/pages/WebsiteButton.tsx'],
   [/^\/api$/, 'src/pages/Api.tsx'],
-  [/^\/pricing$/, 'src/pages/Pricing.tsx'],
+  [/^\/donate$/, 'src/pages/Donate.tsx'],
   [/^\/blog$/, 'src/pages/Blog.tsx'],
   [/^\/es\/guias(?:\/[^/]+)?$/, 'src/pages/localized/es.tsx'],
   [/^\/pt-br\/guias(?:\/[^/]+)?$/, 'src/pages/localized/pt-BR.tsx'],
@@ -131,7 +131,7 @@ async function loadData() {
   await writeFile(
     entry,
     `export { CLUSTERS, ALL_POSTS } from ${JSON.stringify(path.join(ROOT, 'src/content/index.ts'))}
-     export { TOOLS } from ${JSON.stringify(path.join(ROOT, 'src/features/pdf/toolsMeta.ts'))}
+     export { TOOLS, CATEGORY_LABEL, CATEGORY_BLURB, categoryDescription } from ${JSON.stringify(path.join(ROOT, 'src/features/pdf/toolsMeta.ts'))}
      export { TOOL_CONTENT } from ${JSON.stringify(path.join(ROOT, 'src/content/tools/index.ts'))}
      export { TOOL_ALIASES } from ${JSON.stringify(path.join(ROOT, 'src/content/toolAliases.ts'))}
      export { LANGUAGE_PACKS, guidePath } from ${JSON.stringify(path.join(ROOT, 'src/content/localizedGuidesFull.ts'))}
@@ -184,8 +184,9 @@ function pageHtml(shell, { route, title, description, canonical, keywords, schem
     .replace(/<html([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\s*data-design="[^"]*"/, '').replace(/\s*lang="[^"]*"/, '').replace(/\s*dir="[^"]*"/, '')} lang="${esc(lang)}"${dir === 'rtl' ? ' dir="rtl"' : ''} data-design="${DESIGN}">`)
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
-    .replace('</head>', `  ${fontLink}${configScript}${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
+    // function replacers: a "$&" or "$'" in page text must not be read as a replacement pattern
+    .replace('</head>', () => `  ${fontLink}${configScript}${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${bodyHtml}</div>`)
 }
 
 async function writeRoute(route, html) {
@@ -195,7 +196,7 @@ async function writeRoute(route, html) {
 }
 
 async function main() {
-  const { CLUSTERS, ALL_POSTS, TOOLS, TOOL_CONTENT, TOOL_ALIASES, toolAliasContent, LANGUAGE_PACKS, guidePath, guideAlternates, hubAlternates, fontHref, isDesignId } = await loadData()
+  const { CLUSTERS, ALL_POSTS, TOOLS, CATEGORY_LABEL, CATEGORY_BLURB, categoryDescription, TOOL_CONTENT, TOOL_ALIASES, toolAliasContent, LANGUAGE_PACKS, guidePath, guideAlternates, hubAlternates, fontHref, isDesignId } = await loadData()
   let cfg = {}
   try {
     cfg = JSON.parse(await readFile(path.join(ROOT, 'public/site-config.json'), 'utf8'))
@@ -476,8 +477,8 @@ async function main() {
       route,
       pageHtml(shell, { route,
         noindex: noindexAll,
-        title: `All ${TOOLS.length} PDF Tools | Free, In Your Browser`,
-        description: `Merge, split, compress, convert, sign, watermark and OCR PDFs free. ${TOOLS.length} tools that run in your browser with no upload.`,
+        title: `All ${TOOLS.length} Free Online Tools: PDF, Image, Text and More`,
+        description: `${TOOLS.length} free tools for PDFs, images, text, data, code and everyday jobs. ${TOOLS.filter((t) => t.status !== 'server').length} run entirely in your browser; every server tool is labelled.`,
         canonical: `${SITE}${route}`,
         schema: [
           crumbs([
@@ -485,6 +486,33 @@ async function main() {
             { name: 'Tools', path: '/tools' },
           ]),
           { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: TOOLS.length, itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${SITE}/tools/${t.slug}` })) },
+        ],
+        bodyHtml,
+      }),
+    )
+    count++
+  }
+
+  // ---------- tool category pages ----------
+  for (const [cat, label] of Object.entries(CATEGORY_LABEL)) {
+    const list = TOOLS.filter((t) => t.category === cat)
+    if (!list.length) continue
+    const route = `/tools/category/${cat}`
+    const bodyHtml = await ssr(route)
+    await writeRoute(
+      route,
+      pageHtml(shell, { route,
+        noindex: noindexAll,
+        title: `${label} Tools: ${list.length} Free Online Tools | PrintxPDF`,
+        description: categoryDescription(cat, list.length),
+        canonical: `${SITE}${route}`,
+        schema: [
+          crumbs([
+            { name: 'Home', path: '/' },
+            { name: 'Tools', path: '/tools' },
+            { name: label, path: route },
+          ]),
+          { '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${SITE}/tools/${t.slug}` })) },
         ],
         bodyHtml,
       }),
@@ -512,10 +540,10 @@ async function main() {
       h1: 'Paste a link. Print just the article.',
     },
     {
-      route: '/pricing',
-      title: 'Pricing | Free PDF Tools, Pro and API Plans',
-      description: 'Every browser PDF tool is free forever. Pro is $3.99 a month for 300 server conversions, API $19.99 for 5,000, or pay $119 once for lifetime.',
-      h1: 'Free is free.',
+      route: '/donate',
+      title: 'Donate | Keep PrintxPDF Free for Everyone',
+      description: 'Every PrintxPDF tool is free, with no account, no watermark and no plan to buy. A one-off donation keeps every tool free and pays for new ones.',
+      h1: 'Every tool is free. Help keep it that way.',
     },
     {
       route: '/about',

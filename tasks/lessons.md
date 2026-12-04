@@ -167,3 +167,29 @@
   discarded the one FAIL line that said why, which cost a whole second run to recover.
 - One failure in a long suite deserves a second look before it is called a flake, and a second look
   means reproducing it, not re-reading it.
+
+## 2026-12-04: growing the catalogue
+- The header has a width budget. Adding one menu, a Donate link and a search button pushed it
+  100px past a 1024px window, which nothing in the unit tests can see. Measure
+  `document.documentElement.scrollWidth` at 1000, 1120 and 1280 after any header change.
+- Two classes on one element with equal specificity: the later rule wins, wherever it is in the
+  file. `.icon-btn { display: grid }` sat after `.burger { display: none }`, so the burger icon
+  showed on every desktop. Scope the override (`.icon-btn.burger`) instead of moving rules around.
+- Parallel agents must each own their files outright. Shared registries (catalog index, content
+  index, registry) were written once, up front, with stubs, so no two agents edit the same file.
+- A menu that lists every tool stops working past a few dozen. Cap each category in the menu and
+  link the category page, which is also a crawlable landing page of its own.
+- Run `git status -sb` (and `git fetch`) before a large change, not after. This session built a
+  whole phase on a checkout 197 commits behind origin/main, which only surfaced when the bundle
+  size did not match the live site.
+- `String.replace(str, template)` reads `$&`, `$'` and `` $` `` in the replacement as patterns.
+  The prerender spliced page HTML in with a template string, so the curl-to-fetch page text
+  `$'...'` (escaped to `$&#x27;`) became a copy of `<div id="root"></div>` and React threw #418 on
+  hydration. Splice untrusted text with a function replacer: `.replace(x, () => html)`.
+- One reused Playwright tab for thousands of page loads will eventually crash, and then every
+  later route reports load-failed. The layout audit now opens a fresh tab every 200 routes and
+  retries once after a crash.
+- `npx serve` leaks a file handle for each download the browser abandons, so a long audit kills it
+  with EMFILE and every later page reads as a failure. The layout audit now serves `dist/` itself.
+- A style test only protects the files it globs. The em dash test skipped `src/content/**/*.json`,
+  where the translated guides live.

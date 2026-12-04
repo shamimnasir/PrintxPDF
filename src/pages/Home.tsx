@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ToolCard } from '../features/pdf/ToolCard'
 import { useVisibleTools } from '../features/pdf/useTools'
+import { CATEGORY_BLURB, CATEGORY_LABEL, type ToolCategory } from '../features/pdf/toolsMeta'
 import { useSiteConfig } from '../admin/useSiteConfig'
 import { ToolShot } from '../components/ui/ToolShot'
 import { breadcrumbSchema, softwareSchema, useSeo } from '../lib/seo'
@@ -113,29 +114,28 @@ export default function Home() {
             </form>
           </div>
 
-          {/* The three objections a first-time visitor actually has, answered before they scroll.
-              Billing conduct is the wedge: it is where this category is weakest. */}
+          {/* The three objections a first-time visitor actually has, answered before they scroll. */}
           <ul className="promise-row">
             <li>
-              <strong>Free tools stay free.</strong> No account, no card, no watermark on anything you make.
+              <strong>Every tool is free.</strong> No account, no card, no watermark, no download limit.
             </li>
             <li>
-              <strong>No trial that turns into a charge.</strong> There is no trial. Paid plans start only when you pick one.
+              <strong>Nothing to subscribe to.</strong> There are no plans and no trials, so nothing can turn into a charge.
             </li>
             <li>
-              <strong>Cancel in one click.</strong> No email to send, nobody talking you out of it, full refund inside 14 days, 30 on Lifetime.
+              <strong>Kept running by donations.</strong> If a tool saved you time, you can chip in once. It unlocks nothing.
             </li>
           </ul>
 
           <div className="card card-ink" style={{ maxWidth: 980, margin: '1.5rem auto 0', textAlign: 'left', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '1.5rem', alignItems: 'center' }}>
             <div>
-              <span className="eyebrow" style={{ color: 'var(--acid-dim)' }}>When you need the server</span>
-              <h2 style={{ color: 'white', margin: '0.4rem 0 0.45rem' }}>10 free files per browser tool. Pro removes the limits.</h2>
+              <span className="eyebrow" style={{ color: 'var(--acid-dim)' }}>How it stays free</span>
+              <h2 style={{ color: 'white', margin: '0.4rem 0 0.45rem' }}>{tools.length} tools, no limits. Funded by people who chip in.</h2>
               <p style={{ color: 'rgba(255,255,255,.78)', margin: 0, maxWidth: '62ch' }}>
-                Each browser tool includes 10 free generated files on this device. PowerPoint, ebook, PDF/A and password conversions get 5 free server runs each month. Pro adds unlimited browser generations and 300 server conversions for $3.99/month. Cancel any time.
+                Browser tools run on your device and have no limit at all. PowerPoint, ebook, PDF/A and password conversions run on our server, free, with a fair-use ceiling of 60 a month per connection. A one-off donation covers that server.
               </p>
             </div>
-            <Link to="/pricing" className="btn btn-acid">See the simple plans →</Link>
+            <Link to="/donate" className="btn btn-acid">♥ Donate →</Link>
           </div>
         </div>
       </section>
@@ -192,6 +192,26 @@ export default function Home() {
               .map((t) => (
                 <ToolCard key={t.slug} tool={t} />
               ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container">
+          <span className="eyebrow">Browse by category</span>
+          <h2>Far more than PDFs.</h2>
+          <div className="grid grid-3 cat-grid" style={{ marginTop: '1.5rem' }}>
+            {(Object.keys(CATEGORY_LABEL) as ToolCategory[]).map((c) => {
+              const n = tools.filter((t) => t.category === c).length
+              if (!n) return null
+              return (
+                <Link key={c} to={`/tools/category/${c}`} className="card card-hover cat-card">
+                  <strong>{CATEGORY_LABEL[c]}</strong>
+                  <span className="cat-count">{n} tools</span>
+                  <p className="muted">{CATEGORY_BLURB[c]}</p>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

@@ -13,7 +13,7 @@ const Extensions = page('Extensions')
 const WordPress = page('WordPress')
 const WebsiteButton = page('WebsiteButton')
 const Api = page('Api')
-const Pricing = page('Pricing')
+const Donate = page('Donate')
 const Blog = page('Blog')
 const ClusterPage = page('ClusterPage')
 const PostPage = page('PostPage')
@@ -53,6 +53,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="print" element={<WebClip />} />
           <Route path="tools" element={<ToolsIndex />} />
+          <Route path="tools/category/:cat" element={<ToolsIndex />} />
           <Route path="tools/:slug" element={<ToolPage />} />
           <Route path="extensions" element={<Extensions />} />
           <Route path="extensions/:browser" element={<Extensions />} />
@@ -60,7 +61,8 @@ export default function App() {
           <Route path="wordpress" element={<WordPress />} />
           <Route path="website-button" element={<WebsiteButton />} />
           <Route path="api" element={<Api />} />
-          <Route path="pricing" element={<Pricing />} />
+          <Route path="donate" element={<Donate />} />
+          <Route path="pricing" element={<Donate />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:cluster" element={<ClusterPage />} />
           <Route path="blog/:cluster/:post" element={<PostPage />} />

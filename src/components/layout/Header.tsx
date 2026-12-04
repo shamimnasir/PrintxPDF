@@ -10,6 +10,10 @@ import { Wordmark } from './Wordmark'
 import { BrandMark } from './BrandMark'
 import { useSiteConfig } from '../../admin/useSiteConfig'
 import { LANGUAGE_DIRECTORY, LANGUAGE_ROUTES, localizedGuidePath } from '../../content/localizedGuideRoutes'
+import { CommandPalette, openToolSearch } from '../ui/CommandPalette'
+
+/** Menus list the first few tools of each category; the category page lists the rest. */
+const MENU_PER_CATEGORY = 6
 
 function NavMenu({ label, children, id, open, setOpen, wide }: { label: string; id: string; children: React.ReactNode; open: string | null; setOpen: (v: string | null) => void; wide?: boolean }) {
   const isOpen = open === id
@@ -119,11 +123,16 @@ export function Header() {
                 return (
                   <div key={c} style={{ breakInside: 'avoid' }}>
                     <div className="menu-title">{CATEGORY_LABEL[c]}</div>
-                    {inCat.map((t) => (
+                    {inCat.slice(0, MENU_PER_CATEGORY).map((t) => (
                       <Link key={t.slug} to={`/tools/${t.slug}`}>
                         {t.name}
                       </Link>
                     ))}
+                    {inCat.length > MENU_PER_CATEGORY && (
+                      <Link to={`/tools/category/${c}`} className="menu-more">
+                        All {inCat.length} →
+                      </Link>
+                    )}
                   </div>
                 )
               })}
@@ -155,6 +164,7 @@ export function Header() {
           ))}
           <NavMenu label="Website Tools" id="site" open={open} setOpen={setOpen}>
             <Link to="/print">Print any web page</Link>
+            <Link to="/extensions/chrome">Chrome extension</Link>
             <Link to="/website-button">Print & PDF button for your site</Link>
             <Link to="/wordpress">WordPress plugin</Link>
             <Link to="/api">PDF API</Link>
@@ -181,15 +191,17 @@ export function Header() {
               </span>
             ))}
           </NavMenu>
-          <NavLink to="/extensions/chrome" className="nav-btn">
-            Chrome
-          </NavLink>
-          <NavLink to="/pricing" className="nav-btn">
-            Pricing
+          <NavLink to="/donate" className="nav-btn nav-donate">
+            ♥ Donate
           </NavLink>
         </nav>
 
         <div className="header-right">
+          <button className="search-trigger" onClick={openToolSearch} aria-label="Search tools" title="Search tools (Ctrl+K)">
+            <span aria-hidden="true">⌕</span>
+            <span className="search-label">Search tools</span>
+            <kbd>⌘K</kbd>
+          </button>
           <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle theme">
             {dark ? '☀' : '☾'}
           </button>
@@ -226,6 +238,7 @@ export function Header() {
         </div>
       </div>
       </header>
+      <CommandPalette />
     </div>
   )
 }

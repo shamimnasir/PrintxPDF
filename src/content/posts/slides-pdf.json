@@ -153,7 +153,7 @@
         },
         {
           "t": "note",
-          "x": "Server conversions are metered separately. Free use includes 5 server conversions a month and 10 generated files per browser tool on this device. Pro includes 300 server conversions a month and unlimited browser generations. [Compress PDF](/tools/compress-pdf) and [images to PDF](/tools/jpg-to-pdf) run locally; their browser-file allowance is separate from server conversions."
+          "x": "Server conversions are free, with a fair-use ceiling of 60 a month per connection. Browser tools such as [compress PDF](/tools/compress-pdf) and [images to PDF](/tools/jpg-to-pdf) do not count against any of that, because nothing is uploaded in the first place."
         },
         {
           "t": "h2",
@@ -235,7 +235,7 @@
         },
         {
           "q": "Is my deck kept on the server after conversion?",
-          "a": "No. The file is uploaded over a secure connection, converted, and deleted the moment the job finishes. Free accounts get 5 server conversions a month, Pro and Lifetime 300, and API keys 5,000, with a 100 MB limit per file."
+          "a": "No. The file is uploaded over a secure connection, converted, and deleted the moment the job finishes. It is free, with a fair-use ceiling of 60 server conversions a month and a 100 MB limit per file."
         }
       ],
       "relatedTools": [
@@ -355,7 +355,7 @@
             },
             {
               "h": "Upload it",
-              "x": "Open [PDF to PowerPoint](/tools/pdf-to-ppt) and drop the file in. This is a server tool: the file is uploaded over a secure connection, converted on our server, and deleted the moment it finishes. Free accounts get 5 server conversions a month, Pro and Lifetime 300, and API keys 5,000, with a 100 MB ceiling per file."
+              "x": "Open [PDF to PowerPoint](/tools/pdf-to-ppt) and drop the file in. This is a server tool: the file is uploaded over a secure connection, converted on our server, and deleted the moment it finishes. It is free, with a fair-use ceiling of 60 server conversions a month and a 100 MB limit per file."
             },
             {
               "h": "Set the slide size before you touch anything",
@@ -464,7 +464,7 @@
         },
         {
           "q": "How many conversions can I run?",
-          "a": "Free use includes 5 server conversions a month and 10 generated files per browser tool on this device. Pro and Lifetime include 300 server conversions a month and unlimited browser generations; API plans include 5,000 server conversions. Server jobs accept files up to 100 MB and run for up to two minutes. Browser tools have a separate per-tool file allowance."
+          "a": "Server conversions are free, with a fair-use ceiling of 60 a month per connection, reset on the 1st. Files up to 100 MB are accepted and each job runs for up to two minutes. Browser tools such as compressing a PDF do not use any of that allowance."
         }
       ],
       "relatedTools": [
@@ -614,7 +614,7 @@
         },
         {
           "t": "note",
-          "x": "Converting a deck is a server job: the file is uploaded over a secure connection, converted on our server, and deleted the moment it finishes. Free use includes 5 server conversions a month; Pro and Lifetime include 300, and API plans include 5,000. Compressing the resulting PDF runs inside your browser and uploads nothing, so it uses the separate 10-files-per-tool free allowance instead."
+          "x": "Converting a deck is a server job: the file is uploaded over a secure connection, converted on our server, and deleted the moment it finishes. Those are free, with a fair-use ceiling of 60 a month per connection. Compressing the resulting PDF runs inside your browser and uploads nothing, so it never touches that allowance."
         },
         {
           "t": "h2",
@@ -872,7 +872,7 @@
         },
         {
           "t": "note",
-          "x": "Converting is a server job: the deck is uploaded over a secure connection, converted on our server, and deleted as soon as it finishes. Free accounts get 5 server conversions a month, Pro and Lifetime 300, and API keys 5,000, with a 100 MB limit per file and two minutes per job."
+          "x": "Converting is a server job: the deck is uploaded over a secure connection, converted on our server, and deleted as soon as it finishes. It is free, with a fair-use ceiling of 60 server conversions a month, a 100 MB limit per file and two minutes per job."
         },
         {
           "t": "cta",

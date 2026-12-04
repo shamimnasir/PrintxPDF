@@ -15,18 +15,9 @@ const TOKEN_TTL: Record<Plan, number> = { pro: 30 * 86400, api: 365 * 86400, lif
 const REFRESH_WINDOW = 7 * 86400
 const ACTIVE = new Set(['active', 'trialing'])
 const SESSION_ID = /^cs_(live|test)_[A-Za-z0-9]+$/
-const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/
 
 function siteUrl(env: Env, origin: string | null): string {
   return origin ?? env.SITE_URL
-}
-
-function priceFor(env: Env, plan: Plan): string {
-  const id = plan === 'pro' ? env.PRICE_PRO : plan === 'lifetime' ? env.PRICE_LIFETIME : env.PRICE_API
-  if (!/^price_[A-Za-z0-9]+$/.test(id) || id === 'price_REPLACE_ME') {
-    throw new ApiError(503, 'billing_not_configured', `The ${plan} plan price is not configured yet`)
-  }
-  return id
 }
 
 function planForPrice(env: Env, priceId: string): Plan | null {
@@ -89,32 +80,14 @@ export async function subscriptionStatus(env: Env, customer: string): Promise<Su
   return status
 }
 
-export async function checkout(req: Request, env: Env, origin: string | null): Promise<Response> {
+/**
+ * Paid plans were retired in favour of donations (see donate.ts). Existing subscribers keep
+ * /billing/me, /portal and /rotate so they can see and cancel what they have; nobody new can
+ * start a subscription, so this answers 410 instead of opening Checkout.
+ */
+export async function checkout(req: Request, env: Env): Promise<Response> {
   await enforceRateLimit(env.RL_BILLING, clientIp(req))
-  requireStripe(env)
-  const body = await readJsonBody<{ plan: string; email: string }>(req)
-  if (!isPlan(body.plan)) throw new ApiError(400, 'bad_request', "plan must be 'pro', 'api' or 'lifetime'")
-  const plan = body.plan
-  const price = priceFor(env, plan)
-  const site = siteUrl(env, origin)
-  const email = typeof body.email === 'string' && EMAIL.test(body.email.trim()) ? body.email.trim() : undefined
-  // lifetime is bought once, so it is a payment session, not a subscription one
-  const lifetime = plan === 'lifetime'
-  const session = await stripe<StripeCheckoutSession>(env, 'POST', '/v1/checkout/sessions', {
-    mode: lifetime ? 'payment' : 'subscription',
-    line_items: [{ price, quantity: 1 }],
-    success_url: `${site}/account?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${site}/pricing`,
-    allow_promotion_codes: true,
-    billing_address_collection: 'auto',
-    customer_email: email,
-    metadata: { plan },
-    // a payment session has no subscription to hang metadata on, and needs a customer record
-    // so the entitlement has a stable subject to key on
-    ...(lifetime ? { customer_creation: 'always', payment_intent_data: { metadata: { plan } } } : { subscription_data: { metadata: { plan } } }),
-  })
-  if (!session.url) throw new ApiError(502, 'stripe_error', 'Checkout session has no URL')
-  return json({ url: session.url, id: session.id })
+  throw new ApiError(410, 'plans_retired', 'Paid plans are no longer sold. Every tool is free.')
 }
 
 export async function session(req: Request, env: Env, url: URL): Promise<Response> {

@@ -78,7 +78,7 @@ export const epubToPdf: ToolContent = {
     },
     {
       q: 'What are the limits?',
-      a: 'Files up to 100 MB and 2 minutes per conversion. The free plan gives you 5 server conversions a month, Pro 300 and the API plan 5,000. See [pricing](/pricing).',
+      a: 'Files up to 100 MB and 2 minutes per conversion. It is free, with a fair-use ceiling of 60 server conversions a month per connection, reset on the 1st.',
     },
   ],
   entities: ['EPUB', 'EPUB 3', 'PDF', 'Ebook', 'Apple Books', 'Kobo', 'A4'],

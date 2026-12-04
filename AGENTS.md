@@ -16,11 +16,12 @@ cd worker && npm test  # 67 tests, Worker only
 cd worker && npx tsc --noEmit
 ```
 
-Audits need a built `dist/` and a server on 4175 (`npx serve dist -l 4175`):
+Audits need a built `dist/`. `audit:layout` serves it itself; the others need a server on 4175
+(`npx serve dist -l 4175`):
 
 ```bash
 npm run audit:site     # static: links, assets, sitemap, schema. Fast.
-npm run audit:layout   # every route in a real browser, desktop and phone. ~8 min.
+npm run audit:layout   # every route in a real browser, desktop and phone. A few minutes.
 npm run audit:tools    # all 44 tools with real files, output verified. ~6 min.
 npm run audit:features # 21 end-to-end journeys. Runs against production by default.
 ```

@@ -21,12 +21,10 @@ const ENDPOINTS: [string, string, string][] = [
 
 const ERRORS: [string, string][] = [
   ['401 invalid_token', 'The key is missing, malformed, expired or rotated.'],
-  ['402 quota_exceeded', 'Free allowance used up; the body has used and limit.'],
-  ['402 subscription_inactive', 'The subscription behind the key is cancelled or unpaid.'],
-  ['413 too_large', 'Files are limited to 100 MB.'],
+    ['413 too_large', 'Files are limited to 100 MB.'],
   ['415 unsupported_media_type', 'Wrong file type for that address (we check the file contents, not just the file name).'],
   ['415 drm_protected', 'The ebook is copy-protected (DRM) and cannot be converted.'],
-  ['429 rate_limited / quota_exceeded', 'Slow down, or the paid quota is used up for the month.'],
+  ['429 rate_limited / quota_exceeded', 'Slow down, or the monthly fair-use ceiling is reached; the body has used and limit.'],
   ['503 busy', 'Every converter is busy; wait the number of seconds given in Retry-After and try again.'],
   ['504 timeout', 'The job passed the two-minute limit.'],
 ]
@@ -85,21 +83,20 @@ export default function Api() {
           </div>
         </div>
         <div className="card">
-          <h3>Plans and limits</h3>
-          <div className="table-scroll" tabIndex={0} role="region" aria-label="Plans and limits">
+          <h3>Limits</h3>
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Limits">
             <table className="table" style={{ fontSize: '0.85rem' }}>
               <thead>
                 <tr>
-                  <th>Plan</th>
+                  <th>Who</th>
                   <th>Conversions / month</th>
                   <th>Key</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Free</td><td>5 per IP address</td><td>none</td></tr>
-                <tr><td>Pro · $3.99</td><td>300</td><td>yes</td></tr>
-                <tr><td>API · $19.99</td><td>5,000</td><td>yes, valid for one year</td></tr>
-                <tr><td>Lifetime · $119 once</td><td>300</td><td>yes</td></tr>
+                <tr><td>Everyone</td><td>60 per IP address, free</td><td>none needed</td></tr>
+                <tr><td>Earlier Pro or Lifetime key</td><td>300</td><td>yes, while active</td></tr>
+                <tr><td>Earlier API key</td><td>5,000</td><td>yes, while active</td></tr>
               </tbody>
             </table>
           </div>
@@ -113,10 +110,10 @@ export default function Api() {
             </>
           ) : (
             <p>
-              <Link to="/pricing" className="btn btn-sm btn-acid">
-                Get a key
-              </Link>{' '}
-              with the Pro or API plan. Keys are shown under Account, then Access key.
+              No key is needed: call the endpoints without one and the fair-use allowance applies to your IP address. Keys
+              were issued with the paid plans that have since been retired, and still work while active. Need more volume for
+              a project? <Link to="/contact">Tell us about it</Link>. If the API saves you time,{' '}
+              <Link to="/donate">a donation</Link> keeps it running.
             </p>
           )}
           <h4 style={{ marginTop: '1.5rem' }}>Errors</h4>

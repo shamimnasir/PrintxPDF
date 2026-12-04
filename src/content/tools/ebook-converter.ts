@@ -88,7 +88,7 @@ export const ebookConverter: ToolContent = {
     },
     {
       q: 'What are the limits and is the file kept?',
-      a: 'Files up to 100 MB, 2 minutes per conversion. The upload is deleted the moment the result is returned. The free plan includes 5 server conversions a month, Pro 300 and the API plan 5,000, see [pricing](/pricing).',
+      a: 'Files up to 100 MB, 2 minutes per conversion. The upload is deleted the moment the result is returned. It is free, with a fair-use ceiling of 60 server conversions a month per connection, reset on the 1st.',
     },
   ],
   entities: ['EPUB', 'MOBI', 'AZW3', 'FB2', 'Ebook', 'Amazon Kindle', 'Apple Books', 'Kobo'],

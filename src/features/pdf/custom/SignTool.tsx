@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Dropzone } from '../../../components/ui/Dropzone'
 import { useToast } from '../../../components/ui/toastContext'
-import { canGenerateBrowserFiles, downloadGeneratedFiles } from '../../../lib/download'
+import { downloadAll } from '../../../lib/download'
 import { loadPdf, renderPageToCanvas } from '../../../lib/pdfjs'
 import { store, uid, type Signature } from '../../../lib/store'
 
@@ -187,7 +187,6 @@ export default function SignTool() {
 
   const apply = async () => {
     if (!file || !placed.length) return
-    if (!canGenerateBrowserFiles('sign-pdf')) return
     setBusy(true)
     try {
       const sigs = await Promise.all(
@@ -195,7 +194,7 @@ export default function SignTool() {
       )
       const { signPdf } = await import('../engines')
       const [out] = await signPdf(file, sigs)
-      downloadGeneratedFiles([out], 'sign-pdf')
+      downloadAll([out])
       toast('Signed PDF downloaded')
     } catch (e) {
       toast((e as Error).message, 'error')

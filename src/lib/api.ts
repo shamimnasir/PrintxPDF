@@ -1,6 +1,6 @@
-// Client for api.printxpdf.com, the only server this site talks to. It handles billing
-// (Stripe Checkout and the customer portal, via the Worker) and the four conversions that
-// need a real layout engine. Everything else on the site runs in the browser.
+// Client for api.printxpdf.com, the only server this site talks to. It handles donations and
+// the account of anyone who subscribed before plans were retired (Stripe, via the Worker), and
+// the conversions that need a real layout engine. Everything else runs in the browser.
 import { stripExt } from './download'
 import type { Output } from '../components/ui/ResultList'
 
@@ -70,9 +70,17 @@ const bearer = (token: string) => ({ authorization: `Bearer ${token}` })
 const post = (body?: unknown, headers: Record<string, string> = {}): RequestInit =>
   body === undefined ? { method: 'POST', headers } : { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }
 
+/** Whole dollars a donation may be; the Worker enforces the same bounds. */
+export const DONATION_MIN = 1
+export const DONATION_MAX = 500
+
+export const donation = {
+  /** Opens Stripe Checkout for a one-off gift; the caller redirects to `url`. No account, no plan. */
+  checkout: (amount: number, tool?: string) => call<{ url: string; id: string }>('/donate/checkout', post({ amount, tool })),
+}
+
+/** Paid plans are retired. These remain so earlier subscribers can see, refresh and cancel theirs. */
 export const billing = {
-  /** Starts Stripe Checkout; the caller redirects to `url`. Works signed-out, Checkout collects the email. */
-  checkout: (plan: PaidPlan, email?: string) => call<{ url: string; id: string }>('/billing/checkout', post({ plan, email: email || undefined })),
   /** Exchanges a completed checkout session for the entitlement. Idempotent, so a page refresh is safe. */
   session: (id: string) => call<Entitlement>(`/billing/session?id=${encodeURIComponent(id)}`),
   me: (token: string) => call<Me>('/billing/me', { headers: bearer(token) }),
@@ -84,8 +92,8 @@ export const billing = {
  *  ternaries and a paying customer saw their plan as "Free", so it lives in one place now. */
 export const PLAN_LABEL: Record<Plan, string> = { free: 'Free', pro: 'Pro', api: 'API', lifetime: 'Lifetime' }
 
-/** Server conversions included each month. Lifetime buys the Pro allowance, permanently. */
-export const PLAN_QUOTA: Record<Plan, number> = { free: 5, pro: 300, api: 5000, lifetime: 300 }
+/** Server conversions each month. Free is a fair-use ceiling (QUOTA_FREE in worker/wrangler.jsonc); the rest belong to earlier subscribers. */
+export const PLAN_QUOTA: Record<Plan, number> = { free: 60, pro: 300, api: 5000, lifetime: 300 }
 
 /** The key's payload is plain base64url JSON; only the signature is secret. Never trust it for access, the server does. */
 export function decodeToken(token: string): { sub: string; email: string; plan: PaidPlan; exp: number } | null {
@@ -191,7 +199,7 @@ export async function convertRemote(kind: ConvertKind, file: File, { token, onPr
 }
 
 /** Turns an API failure into something a person can act on. */
-export function describeError(e: unknown): { message: string; upgrade?: boolean; account?: boolean } {
+export function describeError(e: unknown): { message: string; account?: boolean } {
   if (!(e instanceof ApiError)) return { message: e instanceof Error ? e.message : 'Something went wrong' }
   const used = e.data.used as number | undefined
   const limit = e.data.limit as number | undefined
@@ -199,11 +207,13 @@ export function describeError(e: unknown): { message: string; upgrade?: boolean;
     case 'network':
       return { message: 'Could not reach our server. Check your internet connection and try again.' }
     case 'quota_exceeded':
-      return e.status === 402
-        ? { message: `You have used all ${limit ?? 5} free server conversions this month. Pro includes 300 a month for $3.99.`, upgrade: true }
-        : { message: `Monthly limit reached (${used ?? '?'} of ${limit ?? '?'}). It resets on the 1st.`, account: true }
+      return { message: `You have reached the fair-use limit of ${limit ?? '?'} server conversions this month (${used ?? '?'} used). It resets on the 1st. Every browser tool keeps working with no limit.` }
     case 'subscription_inactive':
-      return { message: 'Your subscription is not active. Manage it from your account.', account: true }
+      return { message: 'Your earlier subscription is not active. Manage it from your account.', account: true }
+    case 'bad_amount':
+      return { message: e.message }
+    case 'plans_retired':
+      return { message: 'Paid plans are gone: every tool is free. If you would like to help, a one-off donation keeps it that way.' }
     case 'invalid_token':
       return { message: 'Your sign-in has expired. Open your account to refresh it.', account: true }
     case 'too_large':
@@ -228,11 +238,11 @@ export function describeError(e: unknown): { message: string; upgrade?: boolean;
     case 'conversion_failed':
       return { message: `Our server could not convert this file.${e.data.detail ? ` (${String(e.data.detail).slice(-160)})` : ''}` }
     case 'billing_not_configured':
-      return { message: 'Payments are not switched on yet. Try again soon.' }
+      return { message: 'Donations are not switched on yet. Thank you for trying; please come back soon.' }
     case 'billing_key_invalid':
     case 'stripe_error':
       // Nothing the visitor can do, so give them the way through instead of asking them to retry.
-      return { message: 'Checkout is down for a moment. Email support@printxpdf.com and we will set you up by hand.' }
+      return { message: 'Checkout is down for a moment. Please try again later, or email support@printxpdf.com.' }
     default:
       return { message: e.message }
   }

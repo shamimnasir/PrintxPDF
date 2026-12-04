@@ -87,7 +87,7 @@ export const protectPdf: ToolContent = {
     },
     {
       q: 'Is my document uploaded, and is the password stored?',
-      a: 'The PDF is uploaded over a secure connection, because browsers cannot write PDF encryption, and it is deleted the moment the protected copy is returned. The password is held in memory only, never written to a log, and thrown away. Free for 5 files a month, Pro 300, API 5,000.',
+      a: 'The PDF is uploaded over a secure connection, because browsers cannot write PDF encryption, and it is deleted the moment the protected copy is returned. The password is held in memory only, never written to a log, and thrown away. Free, with a fair-use ceiling of 60 server conversions a month.',
     },
   ],
   entities: ['PDF', 'AES-256 encryption', 'Password protection', 'Adobe Acrobat', 'PDF permissions', 'Secure document sharing'],
@@ -101,5 +101,5 @@ export const protectPdf: ToolContent = {
   ],
   metaTitle: 'Password Protect PDF: Lock a PDF with Strong Encryption',
   metaDescription:
-    'Password protect a PDF with strong AES-256 encryption. Set the password, block printing or copying, and your file is deleted right after download. Free plan.',
+    'Password protect a PDF with strong AES-256 encryption. Set the password, block printing or copying, and your file is deleted right after download. Free.',
 }

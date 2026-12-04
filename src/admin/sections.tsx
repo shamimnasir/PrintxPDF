@@ -236,7 +236,7 @@ export function Pages({ cfg }: P) {
   const set = useSet()
   const PAGE_KEYS = [
     ['about', 'About'],
-    ['pricing', 'Pricing'],
+    ['donate', 'Donate'],
     ['api', 'API'],
     ['wordpress', 'WordPress'],
     ['website-button', 'Website button'],
@@ -409,7 +409,7 @@ export function Seo({ cfg }: P) {
   const set = useSet()
   const { toast } = useToast()
   const urls = [
-    '/', '/print', '/tools', '/blog', '/pricing', '/about', '/api', '/wordpress', '/website-button', '/extensions/chrome', '/privacy', '/terms',
+    '/', '/print', '/tools', '/blog', '/donate', '/about', '/api', '/wordpress', '/website-button', '/extensions/chrome', '/privacy', '/terms',
     ...TOOLS.filter((t) => !cfg.tools.hidden.includes(t.slug)).map((t) => `/tools/${t.slug}`),
     ...CLUSTERS.map((c) => `/blog/${c.slug}`),
     ...ALL_POSTS.filter((p) => !cfg.content.hidden.includes(p.slug)).map((p) => `/blog/${p.cluster}/${p.slug}`),

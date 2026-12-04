@@ -1,5 +1,5 @@
 import html2canvas from 'html2canvas'
-import { canGenerateBrowserFiles, downloadGeneratedFiles } from '../../lib/download'
+import { downloadAll } from '../../lib/download'
 import { canvasToPdf, type PageSize } from '../../lib/canvasToPdf'
 import { API_BASE } from '../../lib/api'
 
@@ -39,11 +39,10 @@ export function pageBreakOffsets(el: HTMLElement, canvas: HTMLCanvasElement) {
 }
 
 export async function exportPdf(el: HTMLElement, filename: string, size: PageSize = 'A4') {
-  if (!canGenerateBrowserFiles('web-page-cleaner')) return
   const canvas = await snapshot(el)
   const pdf = canvasToPdf(canvas, size, 12, 0.92, pageBreakOffsets(el, canvas))
   pdf.setProperties({ title: filename.replace(/\.pdf$/, ''), creator: 'PrintxPDF' })
-  downloadGeneratedFiles([{ blob: pdf.output('blob'), name: filename }], 'web-page-cleaner')
+  downloadAll([{ blob: pdf.output('blob'), name: filename }])
 }
 
 export type ImageKind = 'png' | 'jpg'
@@ -51,7 +50,6 @@ export type ImageKind = 'png' | 'jpg'
 /** Screenshot of the cleaned page. JPEG has no alpha channel, so transparent areas are painted white
  *  first, otherwise the browser encodes them as black. */
 export async function exportImage(el: HTMLElement, filename: string, kind: ImageKind = 'png', quality = 0.92) {
-  if (!canGenerateBrowserFiles('web-page-cleaner')) return
   let canvas = await snapshot(el)
   if (kind === 'jpg') {
     const flat = document.createElement('canvas')
@@ -65,7 +63,7 @@ export async function exportImage(el: HTMLElement, filename: string, kind: Image
   }
   const mime = kind === 'jpg' ? 'image/jpeg' : 'image/png'
   const blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error(`${kind.toUpperCase()} failed`))), mime, quality))
-  downloadGeneratedFiles([{ blob, name: filename }], 'web-page-cleaner')
+  downloadAll([{ blob, name: filename }])
 }
 
 export const exportPng = (el: HTMLElement, filename: string) => exportImage(el, filename, 'png')

@@ -83,7 +83,7 @@ export const mobiToPdf: ToolContent = {
     },
     {
       q: 'Is the file uploaded, and is it kept?',
-      a: 'It is sent over a secure connection, because the conversion runs on our server, and it is deleted the moment the PDF is sent back. Files up to 100 MB; 5 free conversions a month, Pro 300, API 5,000, see [pricing](/pricing).',
+      a: 'It is sent over a secure connection, because the conversion runs on our server, and it is deleted the moment the PDF is sent back. Files up to 100 MB. It is free, with a fair-use ceiling of 60 server conversions a month per connection.',
     },
   ],
   entities: ['MOBI', 'AZW3', 'AZW', 'Amazon Kindle', 'Kindle ebook', 'PDF'],

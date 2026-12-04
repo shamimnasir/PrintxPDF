@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
 import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList, type Output } from '../../components/ui/ResultList'
-import { canGenerateBrowserFiles, formatBytes } from '../../lib/download'
+import { formatBytes } from '../../lib/download'
 import { FORMAT_LABEL, formatDelta, formatOf, isImageFile, outName, removeImageMetadata, supportsWebpEncode, type OutFormat } from './engines'
 import './files.css'
 
@@ -38,7 +38,6 @@ export default function RemoveImageMetadataTool() {
 
   const run = async () => {
     if (!files.length || busy) return
-    if (!canGenerateBrowserFiles('remove-image-metadata', files.length)) return
     setBusy(true); setDone([]); setOutputs([])
     const results: Done[] = []
     const outs: Output[] = []
@@ -68,7 +67,7 @@ export default function RemoveImageMetadataTool() {
       <FileList files={files} onRemove={(i) => { setDone([]); setOutputs([]); setFiles((current) => current.filter((_, j) => j !== i)) }} />
       {progress && <ProgressBar value={progress.f} msg={progress.msg} />}
       {done.length > 0 && <div className="card stack"><h4 style={{ margin: 0 }}>Clean copies</h4>{done.map((item) => <div className="row" key={item.name} style={{ justifyContent: 'space-between', gap: '1rem' }}><span>{item.name}</span><span className="muted">{item.error || `${item.width}×${item.height} · ${formatDelta(item.before, item.after)}`}</span></div>)}</div>}
-      <ResultList outputs={outputs} title="Metadata-free images" zipName="printxpdf-clean-images.zip" toolKey="remove-image-metadata" />
+      <ResultList outputs={outputs} title="Metadata-free images" zipName="printxpdf-clean-images.zip" />
     </div>
     <div className="card stack conversion-settings">
       <div className="conversion-panel-head"><span className="conversion-step" aria-hidden="true">2</span><div><h4>Make a clean copy</h4><p>The output is rebuilt from visible pixels, not edited in place.</p></div></div>

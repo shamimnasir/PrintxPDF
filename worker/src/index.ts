@@ -1,6 +1,7 @@
 /** printxpdf-api: router, CORS, and the error envelope. Handlers live in the sibling modules. */
 import * as admin from './admin'
 import * as billing from './billing'
+import { donate } from './donate'
 import { Converter } from './container'
 import { matchOrigin, preflight, withCors } from './cors'
 import { handleConvert, handleWarm, isKind } from './convert'
@@ -34,7 +35,8 @@ async function route(req: Request, env: Env, ctx: ExecutionContext, url: URL, or
   if (pathname === '/' || pathname === '/health') {
     return method === 'GET' || method === 'HEAD' ? json({ ok: true, version: VERSION }) : methodNotAllowed('GET')
   }
-  if (pathname === '/billing/checkout') return method === 'POST' ? billing.checkout(req, env, origin) : methodNotAllowed('POST')
+  if (pathname === '/donate/checkout') return method === 'POST' ? donate(req, env, origin) : methodNotAllowed('POST')
+  if (pathname === '/billing/checkout') return method === 'POST' ? billing.checkout(req, env) : methodNotAllowed('POST')
   if (pathname === '/billing/session') return method === 'GET' ? billing.session(req, env, url) : methodNotAllowed('GET')
   if (pathname === '/billing/portal') return method === 'POST' ? billing.portal(req, env, origin) : methodNotAllowed('POST')
   if (pathname === '/billing/me') return method === 'GET' ? billing.me(req, env) : methodNotAllowed('GET')

@@ -10,7 +10,7 @@ export default function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
     description:
       kind === 'privacy'
         ? 'Learn what PrintxPDF collects, how Google Analytics and cookies work, when files are processed locally or by our server, and how to contact us about privacy.'
-        : 'Terms for using PrintxPDF: free browser tools, a monthly allowance of server conversions, and Pro and API plans billed by Stripe with a 14-day refund.',
+        : 'Terms for using PrintxPDF: every tool is free, server conversions have a fair-use ceiling, and optional one-off donations are taken by Stripe.',
     path: kind === 'privacy' ? '/privacy' : '/terms',
     schema: [
       breadcrumbSchema([
@@ -101,31 +101,28 @@ export default function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
             Conversions are best-effort. Check the output before relying on it, especially for signed or legal documents. Our
             liability is limited to the amount you paid us in the month the problem occurred.
           </p>
-          <h3 id="billing">Billing</h3>
+          <h3 id="donations">Donations</h3>
           <p>
-            The free plan includes 10 generated files per browser tool on this device and 5 server conversions per month. Pro ($3.99 per month) and API ($19.99 per month) are billed monthly by Stripe and renew automatically until
-            cancelled. Cancel any time from Account → Subscription; access continues to the end of the period you have paid
-            for, and you are not charged again. There is no trial, so nothing converts into a charge on its own, and there is
-            no cancellation or early termination fee. Prices exclude any VAT or sales tax Stripe is required to add for your
-            location.
+            Every tool is free. There are no plans to buy and nothing is unlocked by paying. Donations are one-off payments
+            taken by Stripe; they do not renew and there is nothing to cancel. If you gave by mistake or gave the wrong amount,
+            contact {contact} and we will refund it.
           </p>
+          <h3 id="billing">Earlier subscriptions</h3>
           <p>
-            <strong>Lifetime ($119, paid once).</strong> One payment, no renewal and nothing to cancel. It carries the Pro
-            allowance of 300 server conversions a month, and the browser tools that are free for everyone. "Lifetime" means
-            the working life of the service, not your own: if PrintxPDF ever shuts down we will say so at least 90 days
-            beforehand on this site and by email, and the browser tools will be released so they keep working without us. It
-            covers one person, and is not transferable.
+            Pro, API and Lifetime plans are no longer sold. If you bought one before they were retired, your access key keeps
+            the allowance it came with while it is active, and you can still open Account, then Subscription, to see invoices
+            or cancel a renewal. Cancelling stops future charges and access continues to the end of the period you paid for.
           </p>
           <h3 id="refunds">Refunds</h3>
           <p>
-            If a monthly plan is not what you expected, ask within 14 days of your first charge and we refund it in full,
-            with no fee kept and no questions asked. Later months are not refunded, since you can cancel at any time and are
-            not charged again. Lifetime has a longer window: 30 days from purchase, refunded in full. Contact {contact}.
+            For an earlier monthly plan, ask within 14 days of a charge and we refund it in full. Lifetime purchases can be
+            refunded within 30 days of purchase. Contact {contact}.
           </p>
           <h3>Fair use</h3>
           <p>
-            Plan quotas (5, 300 and 5,000 conversions a month) reset on the first of each month. Files are limited to 100 MB and
-            jobs to two minutes.
+            The tools that run on our server have a fair-use ceiling of 60 conversions a month per connection, which resets on
+            the first of each month. Files are limited to 100 MB and jobs to two minutes. Tools that run in your browser have
+            no limit.
           </p>
           <h3>Changes</h3>
           <p>We may update these terms; material changes are announced on this site before they take effect.</p>

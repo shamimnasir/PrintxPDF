@@ -33,15 +33,15 @@ const FAQS = [
   },
   {
     q: 'A server conversion failed or timed out',
-    a: 'Server jobs accept files up to 100 MB and get two minutes to finish. Very large decks and ebooks can run out of time. Free accounts get 5 conversions a month, Pro and Lifetime 300, API 5,000; if you are out, the tool says so rather than failing quietly.',
+    a: 'Server jobs accept files up to 100 MB and get two minutes to finish. Very large decks and ebooks can run out of time. They are free with a fair-use ceiling of 60 a month per connection (earlier Pro and Lifetime keys keep 300, API keys 5,000); if you reach it, the tool says so rather than failing quietly.',
   },
   {
-    q: 'I moved to a new computer and lost my Pro plan',
+    q: 'I moved to a new computer and lost my earlier Pro plan',
     a: 'Your account lives in the browser, not on our server, so it does not follow you automatically. Open Account, then Access key, on the machine where Pro works, copy the key, and paste it on the new machine. The key restores the plan anywhere.',
   },
   {
     q: 'How do I cancel?',
-    a: 'Account, then Subscription, then Manage subscription. That opens the billing portal run by Stripe, our payment provider, where you can cancel in one click, change plan or download invoices. Cancelling stops the next charge and you keep the plan until the period ends.',
+    a: 'Plans are no longer sold, but an earlier subscription can still renew. Open Account, then Subscription, then Manage subscription. That opens the billing portal run by Stripe, our payment provider, where you can cancel in one click or download invoices. Cancelling stops the next charge and you keep the allowance until the period ends.',
   },
   {
     q: 'Can I get a refund?',
@@ -133,10 +133,10 @@ export default function Support() {
             Step-by-step walkthroughs for the jobs people ask about most.
           </p>
         </Link>
-        <Link to="/pricing" className="card card-hover" style={{ textDecoration: 'none' }}>
-          <h4 style={{ marginBottom: '0.3rem' }}>Plans and limits</h4>
+        <Link to="/donate" className="card card-hover" style={{ textDecoration: 'none' }}>
+          <h4 style={{ marginBottom: '0.3rem' }}>Free, funded by donations</h4>
           <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-            What you can do free, what is limited, and what paid plans add.
+            Why every tool is free, the fair-use limit on server jobs, and how to chip in.
           </p>
         </Link>
         <Link to="/privacy" className="card card-hover" style={{ textDecoration: 'none' }}>

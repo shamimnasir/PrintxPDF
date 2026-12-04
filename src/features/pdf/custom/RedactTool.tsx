@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Dropzone } from '../../../components/ui/Dropzone'
 import { ProgressBar } from '../../../components/ui/ResultList'
 import { useToast } from '../../../components/ui/toastContext'
-import { canGenerateBrowserFiles, downloadGeneratedFiles, stripExt } from '../../../lib/download'
+import { downloadAll, stripExt } from '../../../lib/download'
 import { canvasToBlob, loadPdf, renderPageToCanvas } from '../../../lib/pdfjs'
 import { uid } from '../../../lib/store'
 
@@ -92,7 +92,6 @@ export default function RedactTool() {
 
   const run = async () => {
     if (!file || !pdf || !boxes.length) return
-    if (!canGenerateBrowserFiles('redact-pdf')) return
     setBusy(true)
     setProgress({ v: 0, msg: 'Preparing…' })
     try {
@@ -123,7 +122,7 @@ export default function RedactTool() {
       }
       setProgress({ v: 1, msg: 'Saving…' })
       const bytes = await out.save()
-      downloadGeneratedFiles([{ blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name: `${stripExt(file.name)}-redacted.pdf` }], 'redact-pdf')
+      downloadAll([{ blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name: `${stripExt(file.name)}-redacted.pdf` }])
       toast(`Blacked out ${touched.size} page(s)`)
     } catch (e) {
       toast(`Could not black out the pages: ${(e as Error).message}`, 'error')
