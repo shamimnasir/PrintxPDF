@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { downloadBlob, formatBytes } from '../../lib/download'
+import { downloadAll, downloadBlob, formatBytes } from '../../lib/download'
 import { zipBlobs } from '../../lib/zip'
 import { DonateBox } from './DonateBox'
 
@@ -28,7 +28,8 @@ export function ResultList({ outputs, title = 'Ready', zipName = 'printxpdf-file
   const downloadZip = async () => {
     setZipping(true)
     try {
-      downloadBlob(await zipBlobs(outputs), zipName)
+      const blob = await zipBlobs(outputs)
+      downloadBlob(blob, zipName)
     } finally {
       setZipping(false)
     }
@@ -43,7 +44,7 @@ export function ResultList({ outputs, title = 'Ready', zipName = 'printxpdf-file
             <button className="btn btn-sm btn-acid" disabled={zipping} onClick={downloadZip}>
               {zipping ? 'Zipping…' : `Download ZIP (${outputs.length})`}
             </button>
-            <button className="btn btn-sm btn-ghost" onClick={() => outputs.forEach((r, i) => setTimeout(() => downloadBlob(r.blob, r.name), i * 250))}>
+            <button className="btn btn-sm btn-ghost" onClick={() => downloadAll(outputs)}>
               Separately
             </button>
           </div>

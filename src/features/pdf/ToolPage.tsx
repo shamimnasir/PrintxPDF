@@ -3,11 +3,12 @@ import { Link, useParams } from 'react-router-dom'
 import { useTool, useVisibleTools } from './useTools'
 import { postsForTool } from '../../content'
 import { breadcrumbSchema, faqSchema, howToSchema, softwareSchema, useSeo, SITE_URL } from '../../lib/seo'
-import { shotAbsoluteUrl } from '../../components/ui/ToolShot'
+import { shotAbsoluteUrl } from '../../components/ui/toolShotUtils'
 import { isFilled, toolContent } from '../../content/tools'
 import { TOOL_ALIASES, toolAliasBySlug } from '../../content/toolAliases'
 import { toolAliasContent } from '../../content/toolAliasContent'
-import { ToolContentSections, stepAnchor } from './ToolContent'
+import { ToolContentSections } from './ToolContent'
+import { stepAnchor } from './toolContentUtils'
 import { StatusBadge, ToolCard } from './ToolCard'
 import { GenericTool } from './GenericTool'
 import { ClientOnly } from '../../components/ClientOnly'
@@ -29,6 +30,7 @@ const ScanTool = lazy(() => import('./custom/ScanTool'))
 // file and image tools live outside the PDF feature so their decoders never load with it
 const ImageConvertTool = lazy(() => import('../files/ImageConvertTool'))
 const CompressImageTool = lazy(() => import('../files/CompressImageTool'))
+const RemoveImageMetadataTool = lazy(() => import('../files/RemoveImageMetadataTool'))
 const ZipTool = lazy(() => import('../files/ZipTool'))
 const UnzipTool = lazy(() => import('../files/UnzipTool'))
 const KitTool = lazy(() => import('../kit/KitTool'))
@@ -99,6 +101,7 @@ export default function ToolPage() {
         <p className="lead">{alias?.answer || tool.description}</p>
       </div>
 
+
       {/* the workbench reads files and browser APIs, so it is left out of the static HTML and
           mounts after hydration; the skeleton keeps the page from jumping meanwhile */}
       <ClientOnly fallback={<div className="card tool-skeleton" aria-busy="true"><span className="badge badge-ink">Loading tool…</span></div>}>
@@ -115,6 +118,7 @@ export default function ToolPage() {
         {tool.custom === 'scan' && <ScanTool key={key} />}
         {tool.custom === 'image' && <ImageConvertTool key={key} initialFormat={alias?.target} />}
         {tool.custom === 'compress-image' && <CompressImageTool key={key} />}
+        {tool.custom === 'remove-image-metadata' && <RemoveImageMetadataTool key={key} />}
         {tool.custom === 'zip' && <ZipTool key={key} />}
         {tool.custom === 'unzip' && <UnzipTool key={key} />}
         {tool.custom === 'kit' && <KitTool key={key} tool={tool} />}

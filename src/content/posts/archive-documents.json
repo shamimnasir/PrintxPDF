@@ -242,6 +242,31 @@
         {
           "t": "p",
           "x": "The honest summary: PDF/A costs you a conversion step and some file size, and buys you a document that renders the same on a machine that shares nothing with yours. For a receipt, do not bother. For anything you will be asked to produce again in ten years, do it once, now, while you still have the original."
+        },
+        {
+          "t": "h2",
+          "x": "How to make an archive-ready PDF/A copy"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Keep the source unchanged",
+              "x": "Duplicate the document first. Preserve signed or regulated originals before you convert anything."
+            },
+            {
+              "h": "Check the required profile",
+              "x": "Ask the receiving archive whether it requires PDF/A-1b, PDF/A-2b, or another profile."
+            },
+            {
+              "h": "Convert the working copy",
+              "x": "Use [PDF to PDF/A](/tools/pdf-to-pdfa) only when its server processing is approved for the document."
+            },
+            {
+              "h": "Validate the result",
+              "x": "Open the converted file and compare page count, fonts, images, and searchability with the source."
+            }
+          ]
         }
       ],
       "faqs": [
@@ -275,7 +300,8 @@
         "will-this-file-still-open",
         "scan-paper-to-pdf",
         "make-pdf-searchable"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "scan-paper-to-pdf",
@@ -502,7 +528,8 @@
         "how-to-ocr-a-scanned-pdf",
         "improve-ocr-accuracy",
         "what-is-pdfa"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "convert-pdf-to-markdown",
@@ -729,7 +756,8 @@
         "pdf-to-text",
         "will-this-file-still-open",
         "make-pdf-searchable"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "will-this-file-still-open",
@@ -932,6 +960,36 @@
         {
           "t": "p",
           "x": "If you do only one thing after reading this, do a pass over the last three years of documents and sort them into two piles. Anything where the layout is the record goes to [PDF/A](/blog/archive/what-is-pdfa). Anything that is really just words goes to [Markdown or plain text](/blog/archive/convert-pdf-to-markdown). That single sorting exercise, done once, is worth more than any storage strategy, because it fixes the failure nobody sees coming."
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-pdfa",
+          "x": "Create an archive-ready PDF/A copy when layout must remain stable. Start free with clear server-processing notice."
+        },
+        {
+          "t": "h2",
+          "x": "How to keep an important document readable"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Keep the original",
+              "x": "Save the source document and record where it came from."
+            },
+            {
+              "h": "Make an open-format access copy",
+              "x": "Use [PDF to PDF/A](/tools/pdf-to-pdfa) for layout records or a text format for editable notes when appropriate."
+            },
+            {
+              "h": "Store more than one copy",
+              "x": "Keep copies on different storage types and at least one off-site location."
+            },
+            {
+              "h": "Open and review periodically",
+              "x": "Test important files every few years, then migrate or re-export while the source software still works."
+            }
+          ]
         }
       ],
       "faqs": [
@@ -965,7 +1023,8 @@
         "what-is-pdfa",
         "convert-pdf-to-markdown",
         "archive-web-pages"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "prepare-pdf-for-long-term-archive",
@@ -978,37 +1037,822 @@
       "readMinutes": 7,
       "intent": "howto",
       "primaryKeyword": "prepare pdf for long term archiving",
-      "secondaryKeywords": ["PDF archive checklist", "convert PDF to PDF/A", "searchable PDF records", "remove metadata before archiving", "validate archived PDF"],
-      "entities": ["PDF/A", "ISO 19005", "OCR", "document metadata", "checksum", "retention policy", "digital records", "PDF reader"],
+      "secondaryKeywords": [
+        "PDF archive checklist",
+        "convert PDF to PDF/A",
+        "searchable PDF records",
+        "remove metadata before archiving",
+        "validate archived PDF"
+      ],
+      "entities": [
+        "PDF/A",
+        "ISO 19005",
+        "OCR",
+        "document metadata",
+        "checksum",
+        "retention policy",
+        "digital records",
+        "PDF reader"
+      ],
       "answer": "Before archiving a PDF, make sure it opens, check that scanned pages have usable text, remove personal metadata if policy requires it, and preserve the original. Convert to PDF/A only when your records policy calls for it, then verify the converted copy and store it with a checksum and retention details.",
       "body": [
-        {"t":"p","x":"An archive copy should still open years from now, be findable by its contents, and carry only the information your retention policy allows. No single conversion guarantees that. Keep an untouched source, make a working copy, and record what you changed. The right process differs between an informal family folder and regulated business records, so follow the policy that applies to the document."},
-        {"t":"h2","x":"Start with an inventory, not a conversion"},
-        {"t":"p","x":"Record the original filename, source, received date, owner, and retention category in the archive system. Where your process supports it, calculate a checksum for the source and store it beside the record. A checksum helps detect later byte changes, but it does not prove the PDF is authentic by itself. Preserve signed originals separately because re-saving or converting a signed file can change its signature status."},
-        {"t":"h2","x":"Check that the file opens and can be searched"},
-        {"t":"steps","items":[
-          {"h":"Open a working copy","x":"Use the [PDF Reader](/tools/pdf-reader) to check every page, page order, orientation, missing fonts, and whether the document opens without a password you do not have."},
-          {"h":"Test text selection","x":"Try selecting a sentence and searching for a distinctive phrase. If the page is only a picture, run [OCR](/tools/ocr-pdf) on a working copy and inspect names, dates, numbers, and other high-risk text against the scan."},
-          {"h":"Repair only a broken copy","x":"If a file fails to open, try [Repair PDF](/tools/repair-pdf), then compare page count and appearance against the source or another trusted copy. Repair is best effort, not proof that every object was recovered."},
-          {"h":"Remove metadata only when required","x":"If your privacy or records policy calls for it, use [Remove Metadata](/tools/remove-metadata) on the distribution copy. It clears standard document properties and document-level XMP, not information embedded in photos, comments, or attachments."},
-          {"h":"Create PDF/A when your policy requires it","x":"Use [PDF to PDF/A](/tools/pdf-to-pdfa) for a compatible working copy. This conversion uploads the file to the PrintxPDF server, so do not use it for confidential records unless that processing is approved."}
-        ]},
-        {"t":"cta","tool":"pdf-reader","x":"Inspect a PDF locally before you file it. Keep the original record unchanged."},
-        {"t":"h2","x":"PDF/A is a requirement, not a magic preservation button"},
-        {"t":"p","x":"PDF/A is a family of PDF profiles intended for long-term preservation, with restrictions around items such as fonts and external dependencies. It does not guarantee that the words are correct, that the scan is readable, or that the file will remain accessible forever. Confirm which profile your receiving organization requires; do not convert just because the suffix sounds safer."},
-        {"t":"warn","x":"PDF/A conversion may alter features, appearance, encryption, forms, or signatures. Keep the source and compare the result. The PrintxPDF PDF/A converter is server-processed and has usage limits, unlike the browser-only reader and OCR tools."},
-        {"t":"h2","x":"Package the record so it can be understood later"},
-        {"t":"p","x":"Store the PDF with a stable identifier, descriptive filename, date, source, retention rule, and any conversion notes. If a password is needed, keep it in the approved access-control system rather than in the same folder or filename. [Protect PDF](/tools/protect-pdf) is server processed; if you use it, ensure the added encryption fits your preservation and access requirements. Encryption can complicate future access if the key is lost."},
-        {"t":"p","x":"For a scanned paper record, compare the OCR copy with the original image and keep the scan where policy requires evidentiary fidelity. Our guides to [PDF/A basics](/blog/archive/what-is-pdfa), [making a scan searchable](/blog/ocr/make-pdf-searchable), and [removing PDF metadata](/blog/privacy/remove-metadata-from-pdf) explain those separate tasks in more depth."},
-        {"t":"p","x":"Finally, schedule a future readability check. Long-term preservation depends on storage redundancy, access controls, documented formats, and migration planning as well as the file itself. A good checklist makes each operation reversible: original preserved, working copy verified, changes noted, and the archived item retrievable by someone who did not create it."}
+        {
+          "t": "p",
+          "x": "An archive copy should still open years from now, be findable by its contents, and carry only the information your retention policy allows. No single conversion guarantees that. Keep an untouched source, make a working copy, and record what you changed. The right process differs between an informal family folder and regulated business records, so follow the policy that applies to the document."
+        },
+        {
+          "t": "h2",
+          "x": "Start with an inventory, not a conversion"
+        },
+        {
+          "t": "p",
+          "x": "Record the original filename, source, received date, owner, and retention category in the archive system. Where your process supports it, calculate a checksum for the source and store it beside the record. A checksum helps detect later byte changes, but it does not prove the PDF is authentic by itself. Preserve signed originals separately because re-saving or converting a signed file can change its signature status."
+        },
+        {
+          "t": "h2",
+          "x": "Check that the file opens and can be searched"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Open a working copy",
+              "x": "Use the [PDF Reader](/tools/pdf-reader) to check every page, page order, orientation, missing fonts, and whether the document opens without a password you do not have."
+            },
+            {
+              "h": "Test text selection",
+              "x": "Try selecting a sentence and searching for a distinctive phrase. If the page is only a picture, run [OCR](/tools/ocr-pdf) on a working copy and inspect names, dates, numbers, and other high-risk text against the scan."
+            },
+            {
+              "h": "Repair only a broken copy",
+              "x": "If a file fails to open, try [Repair PDF](/tools/repair-pdf), then compare page count and appearance against the source or another trusted copy. Repair is best effort, not proof that every object was recovered."
+            },
+            {
+              "h": "Remove metadata only when required",
+              "x": "If your privacy or records policy calls for it, use [Remove Metadata](/tools/remove-metadata) on the distribution copy. It clears standard document properties and document-level XMP, not information embedded in photos, comments, or attachments."
+            },
+            {
+              "h": "Create PDF/A when your policy requires it",
+              "x": "Use [PDF to PDF/A](/tools/pdf-to-pdfa) for a compatible working copy. This conversion uploads the file to the PrintxPDF server, so do not use it for confidential records unless that processing is approved."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-reader",
+          "x": "Inspect a PDF locally before you file it. Keep the original record unchanged."
+        },
+        {
+          "t": "h2",
+          "x": "PDF/A is a requirement, not a magic preservation button"
+        },
+        {
+          "t": "p",
+          "x": "PDF/A is a family of PDF profiles intended for long-term preservation, with restrictions around items such as fonts and external dependencies. It does not guarantee that the words are correct, that the scan is readable, or that the file will remain accessible forever. Confirm which profile your receiving organization requires; do not convert just because the suffix sounds safer."
+        },
+        {
+          "t": "warn",
+          "x": "PDF/A conversion may alter features, appearance, encryption, forms, or signatures. Keep the source and compare the result. The PrintxPDF PDF/A converter is server-processed and has usage limits, unlike the browser-only reader and OCR tools."
+        },
+        {
+          "t": "h2",
+          "x": "Package the record so it can be understood later"
+        },
+        {
+          "t": "p",
+          "x": "Store the PDF with a stable identifier, descriptive filename, date, source, retention rule, and any conversion notes. If a password is needed, keep it in the approved access-control system rather than in the same folder or filename. [Protect PDF](/tools/protect-pdf) is server processed; if you use it, ensure the added encryption fits your preservation and access requirements. Encryption can complicate future access if the key is lost."
+        },
+        {
+          "t": "p",
+          "x": "For a scanned paper record, compare the OCR copy with the original image and keep the scan where policy requires evidentiary fidelity. Our guides to [PDF/A basics](/blog/archive/what-is-pdfa), [making a scan searchable](/blog/ocr/make-pdf-searchable), and [removing PDF metadata](/blog/privacy/remove-metadata-from-pdf) explain those separate tasks in more depth."
+        },
+        {
+          "t": "h2",
+          "x": "Archive copy versus working copy"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Copy",
+            "Purpose",
+            "What to keep"
+          ],
+          "rows": [
+            [
+              "Original",
+              "Evidence and provenance",
+              "Keep unchanged with its source details."
+            ],
+            [
+              "Working copy",
+              "OCR, repair, or format conversion",
+              "Document each change and verify the result."
+            ],
+            [
+              "Access copy",
+              "Routine viewing or sharing",
+              "Apply only policy-approved privacy steps."
+            ],
+            [
+              "PDF/A copy",
+              "Long-term layout preservation",
+              "Record the profile and validation result."
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Finally, schedule a future readability check. Long-term preservation depends on storage redundancy, access controls, documented formats, and migration planning as well as the file itself. A good checklist makes each operation reversible: original preserved, working copy verified, changes noted, and the archived item retrievable by someone who did not create it."
+        }
       ],
       "faqs": [
-        {"q":"Should every PDF be converted to PDF/A?","a":"No. Convert only when the receiving organization or records policy requires a particular PDF/A profile. Keep the source and verify the converted file because conversion can change features or signatures."},
-        {"q":"Does OCR change the original scan?","a":"OCR creates searchable text associated with a new output. Keep the original scan when fidelity or evidence matters and check recognized text against the image."},
-        {"q":"Does removing metadata make a PDF anonymous?","a":"No. It clears standard document properties and document-level XMP, but photos, comments, attachments, visible text, and other embedded content may still identify a person."}
+        {
+          "q": "Should every PDF be converted to PDF/A?",
+          "a": "No. Convert only when the receiving organization or records policy requires a particular PDF/A profile. Keep the source and verify the converted file because conversion can change features or signatures."
+        },
+        {
+          "q": "Does OCR change the original scan?",
+          "a": "OCR creates searchable text associated with a new output. Keep the original scan when fidelity or evidence matters and check recognized text against the image."
+        },
+        {
+          "q": "Does removing metadata make a PDF anonymous?",
+          "a": "No. It clears standard document properties and document-level XMP, but photos, comments, attachments, visible text, and other embedded content may still identify a person."
+        },
+        {
+          "q": "Should I delete the original after making a PDF/A copy?",
+          "a": "Usually no. Preserve the original when policy, evidentiary needs, signatures, or provenance matter. Treat the PDF/A file as a documented working or archive copy."
+        }
       ],
-      "relatedTools": ["repair-pdf","pdf-to-pdfa","remove-metadata","protect-pdf"],
-      "relatedPosts": ["what-is-pdfa","scan-paper-to-pdf","convert-pdf-to-markdown","how-to-ocr-a-scanned-pdf","compress-pdf-for-email-outlook-gmail","sign-pdf-without-printing"]
+      "relatedTools": [
+        "repair-pdf",
+        "pdf-to-pdfa",
+        "remove-metadata",
+        "protect-pdf"
+      ],
+      "relatedPosts": [
+        "what-is-pdfa",
+        "scan-paper-to-pdf",
+        "convert-pdf-to-markdown",
+        "how-to-ocr-a-scanned-pdf",
+        "compress-pdf-for-email-outlook-gmail",
+        "sign-pdf-without-printing"
+      ],
+      "localize": false
+    },
+    {
+      "slug": "fix-pdf-that-wont-open",
+      "cluster": "archive",
+      "title": "How to fix a PDF that will not open",
+      "metaTitle": "How to fix a PDF that will not open",
+      "metaDescription": "How to fix a PDF that will not open free with no signup, no watermark, and private in-browser best-effort PDF repair.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "fix PDF that will not open",
+      "secondaryKeywords": [
+        "repair corrupted PDF",
+        "PDF will not open",
+        "fix damaged PDF",
+        "recover PDF file"
+      ],
+      "entities": [
+        "PDF",
+        "PDF index",
+        "corrupted file",
+        "PDF Reader",
+        "document recovery"
+      ],
+      "answer": "To fix a PDF that will not open, first obtain a fresh copy if possible, then try a best-effort structural repair, and inspect every important page. Repair can rebuild a damaged PDF index but cannot recreate missing page content.",
+      "body": [
+        {
+          "t": "p",
+          "x": "A PDF that refuses to open is not always empty or beyond recovery."
+        },
+        {
+          "t": "h2",
+          "x": "How to repair a PDF that will not open"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Keep the damaged original",
+              "x": "Save a copy before attempting any repair. It may be needed for a fresh export, recovery process, or evidence record."
+            },
+            {
+              "h": "Open Repair PDF",
+              "x": "Add the file to [Repair PDF](/tools/repair-pdf) in your browser tab."
+            },
+            {
+              "h": "Run the best-effort repair",
+              "x": "The tool reads recoverable PDF parts and writes a new file with a rebuilt internal index."
+            },
+            {
+              "h": "Read the result note",
+              "x": "Check the reported page count and download the repaired copy only if the result is useful."
+            },
+            {
+              "h": "Inspect every important page",
+              "x": "Open it with [PDF Reader](/tools/pdf-reader) and check text, images, signatures, and attachments against the original or source."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "repair-pdf",
+          "x": "Try a private, best-effort PDF repair in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "Repair, re-download, or recreate?"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Problem",
+            "Best first action",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Download stopped early",
+              "Download a fresh source copy",
+              "Missing bytes cannot be reliably invented."
+            ],
+            [
+              "PDF opens in one reader only",
+              "Repair PDF",
+              "A rebuilt index can improve structural compatibility."
+            ],
+            [
+              "Page images are blank or corrupt",
+              "Export or scan again",
+              "Damage may be inside the page content."
+            ],
+            [
+              "Password or permission issue",
+              "Unlock PDF with authorization",
+              "Repair does not bypass access controls."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "What a structural PDF repair can do"
+        },
+        {
+          "t": "p",
+          "x": "A PDF contains page objects and an internal index that tells a reader where those objects live. If that index or footer is malformed, a strict reader may reject a document whose page content is still present. Repair PDF reads what it can, skips unreadable pieces, and writes a fresh structure. This can make a file open again, but it cannot recreate content that was never saved or was destroyed."
+        },
+        {
+          "t": "h2",
+          "x": "Why results must be reviewed"
+        },
+        {
+          "t": "p",
+          "x": "A successful download does not prove a document is complete. A repaired file can have blank pages, missing images, altered bookmarks, or lost interactive features when those components were damaged. Compare the page count and the high-risk pages to a trusted source. For signed, regulated, or evidentiary documents, preserve the source and follow the organization’s formal recovery process instead of treating a repair as proof of authenticity."
+        },
+        {
+          "t": "h2",
+          "x": "Privacy matters even for broken files"
+        },
+        {
+          "t": "p",
+          "x": "A broken contract, statement, or medical record is still sensitive. PrintxPDF performs its standard repair workflow inside your browser, avoiding a routine upload for this best-effort task. Keep downloads in an approved location and do not email the repaired file until you have verified both the visible content and the intended recipient."
+        },
+        {
+          "t": "h2",
+          "x": "Use the right follow-up tool"
+        },
+        {
+          "t": "p",
+          "x": "If the repaired PDF opens but is difficult to search, create a working copy with [OCR PDF](/tools/ocr-pdf) and verify recognition. If it opens but has unwanted properties, [Remove Metadata](/tools/remove-metadata) can prepare a separate sharing copy. Neither action restores missing page content, so keep the original and a source export until you know the new file is complete."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Repair PDF recover missing pages?",
+          "a": "No. It can rebuild recoverable PDF structure, but it cannot recreate page content or bytes that are missing from the file."
+        },
+        {
+          "q": "Will repairing a PDF change the original?",
+          "a": "No. The tool creates a separate repaired copy. Keep the source file until you have inspected the new output."
+        },
+        {
+          "q": "Why does a repaired PDF have blank pages?",
+          "a": "The index may have been fixed while page drawing instructions, fonts, or images were damaged. Re-export or re-scan the source when possible."
+        },
+        {
+          "q": "Is Repair PDF private?",
+          "a": "The standard repair workflow runs in the browser tab, so the file is not routinely uploaded for processing."
+        }
+      ],
+      "relatedTools": [
+        "repair-pdf",
+        "pdf-reader",
+        "ocr-pdf",
+        "remove-metadata",
+        "unlock-pdf"
+      ],
+      "relatedPosts": [
+        "prepare-pdf-for-long-term-archive",
+        "make-pdf-searchable",
+        "remove-metadata-from-pdf",
+        "will-this-file-still-open"
+      ]
+    },
+    {
+      "slug": "repair-corrupted-pdf-without-adobe",
+      "cluster": "archive",
+      "title": "How to repair a corrupted PDF without Adobe",
+      "metaTitle": "How to repair a corrupted PDF without Adobe",
+      "metaDescription": "How to repair a corrupted PDF without Adobe free with no signup, no watermark, and private in-browser best-effort PDF repair.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "repair corrupted PDF without Adobe",
+      "secondaryKeywords": [
+        "repair corrupted PDF",
+        "PDF will not open",
+        "fix damaged PDF",
+        "recover PDF file"
+      ],
+      "entities": [
+        "PDF",
+        "PDF index",
+        "corrupted file",
+        "PDF Reader",
+        "document recovery"
+      ],
+      "answer": "You can try to repair a corrupted PDF without Adobe by using a browser-based structural repair tool, then checking the rebuilt copy page by page. Keep the original because repair is best effort and cannot guarantee restoration of missing content.",
+      "body": [
+        {
+          "t": "p",
+          "x": "You do not need desktop software to try a simple structural PDF repair."
+        },
+        {
+          "t": "h2",
+          "x": "How to repair a PDF that will not open"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Keep the damaged original",
+              "x": "Save a copy before attempting any repair. It may be needed for a fresh export, recovery process, or evidence record."
+            },
+            {
+              "h": "Open Repair PDF",
+              "x": "Add the file to [Repair PDF](/tools/repair-pdf) in your browser tab."
+            },
+            {
+              "h": "Run the best-effort repair",
+              "x": "The tool reads recoverable PDF parts and writes a new file with a rebuilt internal index."
+            },
+            {
+              "h": "Read the result note",
+              "x": "Check the reported page count and download the repaired copy only if the result is useful."
+            },
+            {
+              "h": "Inspect every important page",
+              "x": "Open it with [PDF Reader](/tools/pdf-reader) and check text, images, signatures, and attachments against the original or source."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "repair-pdf",
+          "x": "Try a private, best-effort PDF repair in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "Repair, re-download, or recreate?"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Problem",
+            "Best first action",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Download stopped early",
+              "Download a fresh source copy",
+              "Missing bytes cannot be reliably invented."
+            ],
+            [
+              "PDF opens in one reader only",
+              "Repair PDF",
+              "A rebuilt index can improve structural compatibility."
+            ],
+            [
+              "Page images are blank or corrupt",
+              "Export or scan again",
+              "Damage may be inside the page content."
+            ],
+            [
+              "Password or permission issue",
+              "Unlock PDF with authorization",
+              "Repair does not bypass access controls."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "What a structural PDF repair can do"
+        },
+        {
+          "t": "p",
+          "x": "A PDF contains page objects and an internal index that tells a reader where those objects live. If that index or footer is malformed, a strict reader may reject a document whose page content is still present. Repair PDF reads what it can, skips unreadable pieces, and writes a fresh structure. This can make a file open again, but it cannot recreate content that was never saved or was destroyed."
+        },
+        {
+          "t": "h2",
+          "x": "Why results must be reviewed"
+        },
+        {
+          "t": "p",
+          "x": "A successful download does not prove a document is complete. A repaired file can have blank pages, missing images, altered bookmarks, or lost interactive features when those components were damaged. Compare the page count and the high-risk pages to a trusted source. For signed, regulated, or evidentiary documents, preserve the source and follow the organization’s formal recovery process instead of treating a repair as proof of authenticity."
+        },
+        {
+          "t": "h2",
+          "x": "Privacy matters even for broken files"
+        },
+        {
+          "t": "p",
+          "x": "A broken contract, statement, or medical record is still sensitive. PrintxPDF performs its standard repair workflow inside your browser, avoiding a routine upload for this best-effort task. Keep downloads in an approved location and do not email the repaired file until you have verified both the visible content and the intended recipient."
+        },
+        {
+          "t": "h2",
+          "x": "Use the right follow-up tool"
+        },
+        {
+          "t": "p",
+          "x": "If the repaired PDF opens but is difficult to search, create a working copy with [OCR PDF](/tools/ocr-pdf) and verify recognition. If it opens but has unwanted properties, [Remove Metadata](/tools/remove-metadata) can prepare a separate sharing copy. Neither action restores missing page content, so keep the original and a source export until you know the new file is complete."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Repair PDF recover missing pages?",
+          "a": "No. It can rebuild recoverable PDF structure, but it cannot recreate page content or bytes that are missing from the file."
+        },
+        {
+          "q": "Will repairing a PDF change the original?",
+          "a": "No. The tool creates a separate repaired copy. Keep the source file until you have inspected the new output."
+        },
+        {
+          "q": "Why does a repaired PDF have blank pages?",
+          "a": "The index may have been fixed while page drawing instructions, fonts, or images were damaged. Re-export or re-scan the source when possible."
+        },
+        {
+          "q": "Is Repair PDF private?",
+          "a": "The standard repair workflow runs in the browser tab, so the file is not routinely uploaded for processing."
+        }
+      ],
+      "relatedTools": [
+        "repair-pdf",
+        "pdf-reader",
+        "ocr-pdf",
+        "remove-metadata",
+        "unlock-pdf"
+      ],
+      "relatedPosts": [
+        "prepare-pdf-for-long-term-archive",
+        "make-pdf-searchable",
+        "remove-metadata-from-pdf",
+        "will-this-file-still-open"
+      ]
+    },
+    {
+      "slug": "pdf-opens-in-one-reader-not-another",
+      "cluster": "archive",
+      "title": "Why a PDF opens in one reader but not another",
+      "metaTitle": "Why a PDF opens in one reader but not another",
+      "metaDescription": "Why a PDF opens in one reader but not another free with no signup, no watermark, and private in-browser best-effort PDF repair.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "PDF opens in one reader not another",
+      "secondaryKeywords": [
+        "repair corrupted PDF",
+        "PDF will not open",
+        "fix damaged PDF",
+        "recover PDF file"
+      ],
+      "entities": [
+        "PDF",
+        "PDF index",
+        "corrupted file",
+        "PDF Reader",
+        "document recovery"
+      ],
+      "answer": "A PDF may open in one reader but fail in another when the file structure is malformed and one app is more forgiving. Rebuilding the PDF index can improve compatibility, but always inspect the resulting document.",
+      "body": [
+        {
+          "t": "p",
+          "x": "PDF readers do not all enforce the format in exactly the same way."
+        },
+        {
+          "t": "h2",
+          "x": "How to repair a PDF that will not open"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Keep the damaged original",
+              "x": "Save a copy before attempting any repair. It may be needed for a fresh export, recovery process, or evidence record."
+            },
+            {
+              "h": "Open Repair PDF",
+              "x": "Add the file to [Repair PDF](/tools/repair-pdf) in your browser tab."
+            },
+            {
+              "h": "Run the best-effort repair",
+              "x": "The tool reads recoverable PDF parts and writes a new file with a rebuilt internal index."
+            },
+            {
+              "h": "Read the result note",
+              "x": "Check the reported page count and download the repaired copy only if the result is useful."
+            },
+            {
+              "h": "Inspect every important page",
+              "x": "Open it with [PDF Reader](/tools/pdf-reader) and check text, images, signatures, and attachments against the original or source."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "repair-pdf",
+          "x": "Try a private, best-effort PDF repair in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "Repair, re-download, or recreate?"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Problem",
+            "Best first action",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Download stopped early",
+              "Download a fresh source copy",
+              "Missing bytes cannot be reliably invented."
+            ],
+            [
+              "PDF opens in one reader only",
+              "Repair PDF",
+              "A rebuilt index can improve structural compatibility."
+            ],
+            [
+              "Page images are blank or corrupt",
+              "Export or scan again",
+              "Damage may be inside the page content."
+            ],
+            [
+              "Password or permission issue",
+              "Unlock PDF with authorization",
+              "Repair does not bypass access controls."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "What a structural PDF repair can do"
+        },
+        {
+          "t": "p",
+          "x": "A PDF contains page objects and an internal index that tells a reader where those objects live. If that index or footer is malformed, a strict reader may reject a document whose page content is still present. Repair PDF reads what it can, skips unreadable pieces, and writes a fresh structure. This can make a file open again, but it cannot recreate content that was never saved or was destroyed."
+        },
+        {
+          "t": "h2",
+          "x": "Why results must be reviewed"
+        },
+        {
+          "t": "p",
+          "x": "A successful download does not prove a document is complete. A repaired file can have blank pages, missing images, altered bookmarks, or lost interactive features when those components were damaged. Compare the page count and the high-risk pages to a trusted source. For signed, regulated, or evidentiary documents, preserve the source and follow the organization’s formal recovery process instead of treating a repair as proof of authenticity."
+        },
+        {
+          "t": "h2",
+          "x": "Privacy matters even for broken files"
+        },
+        {
+          "t": "p",
+          "x": "A broken contract, statement, or medical record is still sensitive. PrintxPDF performs its standard repair workflow inside your browser, avoiding a routine upload for this best-effort task. Keep downloads in an approved location and do not email the repaired file until you have verified both the visible content and the intended recipient."
+        },
+        {
+          "t": "h2",
+          "x": "Use the right follow-up tool"
+        },
+        {
+          "t": "p",
+          "x": "If the repaired PDF opens but is difficult to search, create a working copy with [OCR PDF](/tools/ocr-pdf) and verify recognition. If it opens but has unwanted properties, [Remove Metadata](/tools/remove-metadata) can prepare a separate sharing copy. Neither action restores missing page content, so keep the original and a source export until you know the new file is complete."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Repair PDF recover missing pages?",
+          "a": "No. It can rebuild recoverable PDF structure, but it cannot recreate page content or bytes that are missing from the file."
+        },
+        {
+          "q": "Will repairing a PDF change the original?",
+          "a": "No. The tool creates a separate repaired copy. Keep the source file until you have inspected the new output."
+        },
+        {
+          "q": "Why does a repaired PDF have blank pages?",
+          "a": "The index may have been fixed while page drawing instructions, fonts, or images were damaged. Re-export or re-scan the source when possible."
+        },
+        {
+          "q": "Is Repair PDF private?",
+          "a": "The standard repair workflow runs in the browser tab, so the file is not routinely uploaded for processing."
+        }
+      ],
+      "relatedTools": [
+        "repair-pdf",
+        "pdf-reader",
+        "ocr-pdf",
+        "remove-metadata",
+        "unlock-pdf"
+      ],
+      "relatedPosts": [
+        "prepare-pdf-for-long-term-archive",
+        "make-pdf-searchable",
+        "remove-metadata-from-pdf",
+        "will-this-file-still-open"
+      ]
+    },
+    {
+      "slug": "convert-pdf-to-pdfa-for-archive",
+      "cluster": "archive",
+      "title": "How to convert a PDF to PDF/A for an archive",
+      "metaTitle": "Convert PDF to PDF/A for an Archive",
+      "metaDescription": "Convert a PDF to PDF/A for archiving with clear server-processing notice, source preservation, and post-conversion checks.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "convert PDF to PDF/A for archive",
+      "secondaryKeywords": [
+        "PDF/A archive copy",
+        "PDF preservation format",
+        "PDF/A conversion",
+        "long term PDF archive"
+      ],
+      "entities": [
+        "PDF/A",
+        "PDF",
+        "ISO 19005",
+        "document archive",
+        "source record"
+      ],
+      "answer": "To make a PDF/A archive copy, preserve the original, confirm the required PDF/A profile, convert an approved working copy, then compare the result against the source. PrintxPDF’s PDF/A conversion is server processed and clearly labelled, so use it only when that processing is approved.",
+      "body": [
+        {
+          "t": "p",
+          "x": "PDF/A is a preservation-oriented PDF profile, not a magic guarantee that a document will remain correct or accessible forever. Use it when an archive, court, university, or records policy asks for it. Preserve the original first, confirm the exact profile required, and compare the converted result before filing it. PrintxPDF labels PDF/A conversion as server processed: the file is sent over a secure connection, converted, and deleted after completion."
+        },
+        {
+          "t": "h2",
+          "x": "How to create a PDF/A archive copy"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Preserve the original record",
+              "x": "Keep the source PDF unchanged, especially if it is signed, regulated, or needed as evidence."
+            },
+            {
+              "h": "Confirm the PDF/A requirement",
+              "x": "Ask whether the receiving archive requires PDF/A-1b, PDF/A-2b, or another specific profile."
+            },
+            {
+              "h": "Use an approved working copy",
+              "x": "Open [PDF to PDF/A](/tools/pdf-to-pdfa) only when server processing is allowed for the document."
+            },
+            {
+              "h": "Compare the converted PDF",
+              "x": "Check page count, fonts, images, forms, signatures, and searchable text against the source."
+            },
+            {
+              "h": "Store conversion notes",
+              "x": "Record the profile, date, source identifier, and any changes required by your archive process."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-pdfa",
+          "x": "Create an archive-ready PDF/A copy with clear server-processing notice. Free core access, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "Original PDF versus PDF/A archive copy"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Copy",
+            "Purpose",
+            "What to keep"
+          ],
+          "rows": [
+            [
+              "Original PDF",
+              "Provenance and source evidence",
+              "Keep unchanged when policy or signatures matter."
+            ],
+            [
+              "Working copy",
+              "Conversion and review",
+              "Document the changes made."
+            ],
+            [
+              "PDF/A copy",
+              "Long-term layout preservation",
+              "Record the required profile and validation check."
+            ],
+            [
+              "Access copy",
+              "Routine distribution",
+              "Apply approved privacy and access controls."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "PDF/A conversion can change features"
+        },
+        {
+          "t": "p",
+          "x": "PDF/A restricts features such as encryption and external dependencies so a file is more self-contained. That can affect interactive forms, JavaScript, media, transparency, fonts, or signatures. A successful conversion does not prove that every feature is preserved or that the archive will accept the file. Inspect the output at normal zoom and use the receiving organization’s validator or submission process when one is specified."
+        },
+        {
+          "t": "h2",
+          "x": "Use server processing deliberately"
+        },
+        {
+          "t": "p",
+          "x": "Most PrintxPDF tools work locally in the browser, but PDF/A conversion needs a server-side font and color engine. The site states this before use. Do not upload confidential, restricted, or regulated records unless the processing is approved for your situation. The upload is deleted after conversion, but your organization’s rules still determine whether this method is suitable."
+        },
+        {
+          "t": "h2",
+          "x": "Keep preservation and privacy separate"
+        },
+        {
+          "t": "p",
+          "x": "PDF/A focuses on long-term rendering, not on removing confidential material. A converted file can still contain visible sensitive text, document properties, attachments, or other information. Use [Remove Metadata](/tools/remove-metadata) for a separate distribution-copy metadata step when policy requires it, and use verified redaction for content that must not be visible. Preserve the original record separately."
+        },
+        {
+          "t": "h2",
+          "x": "Review before filing"
+        },
+        {
+          "t": "p",
+          "x": "Open the PDF/A output, compare representative pages with the source, and verify the receiving system accepts the profile. Check names, dates, totals, images, signatures, and page order. Store the original, the archive copy, and the conversion notes according to the retention policy. This makes a later review possible even when a future viewer or archive system changes."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is PDF/A better than PDF for archives?",
+          "a": "PDF/A is designed for long-term preservation requirements, but it is not automatically required or better for every document. Follow the receiving archive’s stated profile."
+        },
+        {
+          "q": "Does PDF/A conversion change the original file?",
+          "a": "No. Convert a working copy and retain the original source, especially when signatures, evidence, or provenance matter."
+        },
+        {
+          "q": "Is PDF to PDF/A processed in the browser?",
+          "a": "No. PDF/A conversion is server processed and clearly labelled because it requires a font and color engine. Files are deleted after conversion."
+        },
+        {
+          "q": "Does PDF/A remove metadata or private text?",
+          "a": "No. PDF/A is about preservation constraints. Use separate metadata-removal or redaction steps when needed."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-pdfa",
+        "remove-metadata",
+        "pdf-reader",
+        "repair-pdf"
+      ],
+      "relatedPosts": [
+        "what-is-pdfa",
+        "prepare-pdf-for-long-term-archive",
+        "will-this-file-still-open",
+        "remove-metadata-from-pdf"
+      ]
     }
   ]
 }

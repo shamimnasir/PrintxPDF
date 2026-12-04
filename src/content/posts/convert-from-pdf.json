@@ -285,7 +285,8 @@
         "pdf-to-text",
         "pdf-to-excel",
         "how-to-ocr-a-scanned-pdf"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "pdf-to-excel",
@@ -517,7 +518,8 @@
         "pdf-to-text",
         "pdf-to-word",
         "how-to-ocr-a-scanned-pdf"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "pdf-to-text",
@@ -759,7 +761,8 @@
         "pdf-to-word",
         "pdf-to-excel",
         "make-pdf-searchable"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "pdf-to-powerpoint",
@@ -966,7 +969,8 @@
         "pdf-to-text",
         "pdf-to-jpg",
         "pdf-to-word"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "pdf-to-jpg-pages",
@@ -1113,6 +1117,985 @@
         "pdf-to-jpg",
         "extract-pages-from-pdf",
         "best-image-format-for-print"
+      ],
+      "localize": false
+    },
+    {
+      "slug": "convert-pdf-table-to-excel-free",
+      "cluster": "from-pdf",
+      "title": "How to convert a PDF table to Excel free",
+      "metaTitle": "How to convert a PDF table to Excel free",
+      "metaDescription": "How to convert a PDF table to Excel free free, no signup, no watermark, and private in-browser conversion for ordinary PDF files.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "convert PDF table to Excel free",
+      "secondaryKeywords": [
+        "PDF to Excel free",
+        "convert PDF to XLSX",
+        "extract PDF table",
+        "PDF spreadsheet converter"
+      ],
+      "entities": [
+        "PDF",
+        "XLSX",
+        "Microsoft Excel",
+        "OCR",
+        "spreadsheet"
+      ],
+      "answer": "To convert a PDF table to Excel, use a text-based PDF, create a workbook, then check each column and convert values to numbers. PrintxPDF uses spacing between words, so tightly formatted or merged table cells require cleanup.",
+      "body": [
+        {
+          "t": "p",
+          "x": "A PDF table looks structured to a person, but its file often contains only text placed at coordinates."
+        },
+        {
+          "t": "h2",
+          "x": "How to convert a PDF to an Excel workbook"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Check whether the PDF has selectable text",
+              "x": "Try selecting a word. If it is a scan, run [OCR PDF](/tools/ocr-pdf) on a copy first."
+            },
+            {
+              "h": "Open PDF to Excel",
+              "x": "Add the PDF to [PDF to Excel](/tools/pdf-to-excel) in your browser. Standard conversion stays on your device."
+            },
+            {
+              "h": "Create the workbook",
+              "x": "Run the conversion. Each PDF page becomes a worksheet, each line becomes a row, and wide gaps split text into cells."
+            },
+            {
+              "h": "Download and inspect",
+              "x": "Open the XLSX in Excel, Sheets, or Numbers and check headings, dates, and figures."
+            },
+            {
+              "h": "Clean values for analysis",
+              "x": "Convert numeric-looking text to numbers and remove repeated page headers before sorting or totaling."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-excel",
+          "x": "Convert PDF text to an Excel workbook in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "What to expect from a PDF to Excel conversion"
+        },
+        {
+          "t": "table",
+          "head": [
+            "PDF content",
+            "Likely result",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Spaced text columns",
+              "Useful cells and rows",
+              "Check totals and headers."
+            ],
+            [
+              "Table with drawn borders",
+              "Rows based on text spacing",
+              "Repair tight or merged columns."
+            ],
+            [
+              "Scanned page image",
+              "Little or no text to convert",
+              "Run OCR on a working copy first."
+            ],
+            [
+              "Complex form or chart",
+              "Partial text extraction",
+              "Review manually against the PDF."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "PDF tables are not real spreadsheet tables"
+        },
+        {
+          "t": "p",
+          "x": "A PDF stores text at fixed positions. A drawn table line does not tell a converter which words belong in a cell, and a merged heading has no universal spreadsheet meaning. PrintxPDF splits text using wide gaps or tabs, which is transparent and useful for clean statements or reports. It also means that tight columns, wrapped lines, and irregular layouts need manual review."
+        },
+        {
+          "t": "h2",
+          "x": "Check numbers before making decisions"
+        },
+        {
+          "t": "p",
+          "x": "The workbook is a starting point, not an accounting result. Excel may treat values as text, dates may need local formatting, and a minus sign or decimal can move when the source layout is unusual. Compare totals, account numbers, dates, and high-value rows against the original PDF. For financial, tax, medical, or legal decisions, retain the source document and follow the required review process."
+        },
+        {
+          "t": "h2",
+          "x": "Why browser-local conversion helps"
+        },
+        {
+          "t": "p",
+          "x": "Statements, invoices, and payroll reports often contain personal or financial data. PDF to Excel reads the PDF and builds the XLSX in your browser, avoiding a routine upload to a third-party conversion server. You still decide where the file is saved and shared, so verify the output filename and worksheet contents before attaching it to an email or storing it in a shared drive."
+        },
+        {
+          "t": "h2",
+          "x": "Prepare the PDF when needed"
+        },
+        {
+          "t": "p",
+          "x": "For only a few relevant pages, use [Extract Pages](/tools/extract-pages) before conversion. For a scanned document, use OCR first and verify recognition. If the source has sensitive document properties, [Remove Metadata](/tools/remove-metadata) can create a cleaner sharing copy, but it does not replace access controls or a review of the visible data."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert a PDF table to Excel for free?",
+          "a": "Yes. The converter makes one worksheet per PDF page and splits text into cells at wide gaps. Review the workbook because drawn table borders are not semantic data."
+        },
+        {
+          "q": "Why are values text in my converted Excel file?",
+          "a": "PDF text has no dependable spreadsheet data type. Use Excel’s Convert to Number or Text to Columns, then check totals and date formats."
+        },
+        {
+          "q": "Can I convert scanned PDFs to Excel?",
+          "a": "Run OCR on a working copy first. OCR creates selectable text, but recognition errors and complex tables still require review."
+        },
+        {
+          "q": "Is PDF to Excel private?",
+          "a": "For standard conversion, PrintxPDF processes the text and creates the workbook inside the browser tab, so the file is not routinely uploaded."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-excel",
+        "ocr-pdf",
+        "extract-pages",
+        "remove-metadata"
+      ],
+      "relatedPosts": [
+        "pdf-to-excel",
+        "make-pdf-searchable",
+        "extract-specific-pages-from-pdf-free",
+        "remove-metadata-from-pdf"
+      ]
+    },
+    {
+      "slug": "convert-scanned-pdf-to-excel",
+      "cluster": "from-pdf",
+      "title": "How to convert a scanned PDF to Excel",
+      "metaTitle": "How to convert a scanned PDF to Excel",
+      "metaDescription": "How to convert a scanned PDF to Excel free, no signup, no watermark, and private in-browser conversion for ordinary PDF files.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "convert scanned PDF to Excel",
+      "secondaryKeywords": [
+        "PDF to Excel free",
+        "convert PDF to XLSX",
+        "extract PDF table",
+        "PDF spreadsheet converter"
+      ],
+      "entities": [
+        "PDF",
+        "XLSX",
+        "Microsoft Excel",
+        "OCR",
+        "spreadsheet"
+      ],
+      "answer": "To convert a scanned PDF to Excel, first OCR a working copy so the page has selectable text, then convert that copy and verify every important value. Handwriting, blur, and tight tables need extra review.",
+      "body": [
+        {
+          "t": "p",
+          "x": "Scanned PDFs are pictures of pages, not collections of words that a spreadsheet converter can immediately place in cells."
+        },
+        {
+          "t": "h2",
+          "x": "How to convert a PDF to an Excel workbook"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Check whether the PDF has selectable text",
+              "x": "Try selecting a word. If it is a scan, run [OCR PDF](/tools/ocr-pdf) on a copy first."
+            },
+            {
+              "h": "Open PDF to Excel",
+              "x": "Add the PDF to [PDF to Excel](/tools/pdf-to-excel) in your browser. Standard conversion stays on your device."
+            },
+            {
+              "h": "Create the workbook",
+              "x": "Run the conversion. Each PDF page becomes a worksheet, each line becomes a row, and wide gaps split text into cells."
+            },
+            {
+              "h": "Download and inspect",
+              "x": "Open the XLSX in Excel, Sheets, or Numbers and check headings, dates, and figures."
+            },
+            {
+              "h": "Clean values for analysis",
+              "x": "Convert numeric-looking text to numbers and remove repeated page headers before sorting or totaling."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-excel",
+          "x": "Convert PDF text to an Excel workbook in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "What to expect from a PDF to Excel conversion"
+        },
+        {
+          "t": "table",
+          "head": [
+            "PDF content",
+            "Likely result",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Spaced text columns",
+              "Useful cells and rows",
+              "Check totals and headers."
+            ],
+            [
+              "Table with drawn borders",
+              "Rows based on text spacing",
+              "Repair tight or merged columns."
+            ],
+            [
+              "Scanned page image",
+              "Little or no text to convert",
+              "Run OCR on a working copy first."
+            ],
+            [
+              "Complex form or chart",
+              "Partial text extraction",
+              "Review manually against the PDF."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "PDF tables are not real spreadsheet tables"
+        },
+        {
+          "t": "p",
+          "x": "A PDF stores text at fixed positions. A drawn table line does not tell a converter which words belong in a cell, and a merged heading has no universal spreadsheet meaning. PrintxPDF splits text using wide gaps or tabs, which is transparent and useful for clean statements or reports. It also means that tight columns, wrapped lines, and irregular layouts need manual review."
+        },
+        {
+          "t": "h2",
+          "x": "Check numbers before making decisions"
+        },
+        {
+          "t": "p",
+          "x": "The workbook is a starting point, not an accounting result. Excel may treat values as text, dates may need local formatting, and a minus sign or decimal can move when the source layout is unusual. Compare totals, account numbers, dates, and high-value rows against the original PDF. For financial, tax, medical, or legal decisions, retain the source document and follow the required review process."
+        },
+        {
+          "t": "h2",
+          "x": "Why browser-local conversion helps"
+        },
+        {
+          "t": "p",
+          "x": "Statements, invoices, and payroll reports often contain personal or financial data. PDF to Excel reads the PDF and builds the XLSX in your browser, avoiding a routine upload to a third-party conversion server. You still decide where the file is saved and shared, so verify the output filename and worksheet contents before attaching it to an email or storing it in a shared drive."
+        },
+        {
+          "t": "h2",
+          "x": "Prepare the PDF when needed"
+        },
+        {
+          "t": "p",
+          "x": "For only a few relevant pages, use [Extract Pages](/tools/extract-pages) before conversion. For a scanned document, use OCR first and verify recognition. If the source has sensitive document properties, [Remove Metadata](/tools/remove-metadata) can create a cleaner sharing copy, but it does not replace access controls or a review of the visible data."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert a PDF table to Excel for free?",
+          "a": "Yes. The converter makes one worksheet per PDF page and splits text into cells at wide gaps. Review the workbook because drawn table borders are not semantic data."
+        },
+        {
+          "q": "Why are values text in my converted Excel file?",
+          "a": "PDF text has no dependable spreadsheet data type. Use Excel’s Convert to Number or Text to Columns, then check totals and date formats."
+        },
+        {
+          "q": "Can I convert scanned PDFs to Excel?",
+          "a": "Run OCR on a working copy first. OCR creates selectable text, but recognition errors and complex tables still require review."
+        },
+        {
+          "q": "Is PDF to Excel private?",
+          "a": "For standard conversion, PrintxPDF processes the text and creates the workbook inside the browser tab, so the file is not routinely uploaded."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-excel",
+        "ocr-pdf",
+        "extract-pages",
+        "remove-metadata"
+      ],
+      "relatedPosts": [
+        "pdf-to-excel",
+        "make-pdf-searchable",
+        "extract-specific-pages-from-pdf-free",
+        "remove-metadata-from-pdf"
+      ]
+    },
+    {
+      "slug": "extract-invoice-data-from-pdf-to-excel",
+      "cluster": "from-pdf",
+      "title": "How to extract invoice data from PDF to Excel",
+      "metaTitle": "How to extract invoice data from PDF to Excel",
+      "metaDescription": "How to extract invoice data from PDF to Excel free, no signup, no watermark, and private in-browser conversion for ordinary PDF files.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "extract invoice data from PDF to Excel",
+      "secondaryKeywords": [
+        "PDF to Excel free",
+        "convert PDF to XLSX",
+        "extract PDF table",
+        "PDF spreadsheet converter"
+      ],
+      "entities": [
+        "PDF",
+        "XLSX",
+        "Microsoft Excel",
+        "OCR",
+        "spreadsheet"
+      ],
+      "answer": "To extract invoice data from PDF to Excel, convert a clean text-based invoice, review each row against the original, and normalize dates and numbers before analysis. Do not rely on a converted workbook without checking supplier, amount, and tax fields.",
+      "body": [
+        {
+          "t": "p",
+          "x": "Invoice PDFs are common inputs for budgeting and reconciliation, but they need careful review after conversion."
+        },
+        {
+          "t": "h2",
+          "x": "How to convert a PDF to an Excel workbook"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Check whether the PDF has selectable text",
+              "x": "Try selecting a word. If it is a scan, run [OCR PDF](/tools/ocr-pdf) on a copy first."
+            },
+            {
+              "h": "Open PDF to Excel",
+              "x": "Add the PDF to [PDF to Excel](/tools/pdf-to-excel) in your browser. Standard conversion stays on your device."
+            },
+            {
+              "h": "Create the workbook",
+              "x": "Run the conversion. Each PDF page becomes a worksheet, each line becomes a row, and wide gaps split text into cells."
+            },
+            {
+              "h": "Download and inspect",
+              "x": "Open the XLSX in Excel, Sheets, or Numbers and check headings, dates, and figures."
+            },
+            {
+              "h": "Clean values for analysis",
+              "x": "Convert numeric-looking text to numbers and remove repeated page headers before sorting or totaling."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-excel",
+          "x": "Convert PDF text to an Excel workbook in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "What to expect from a PDF to Excel conversion"
+        },
+        {
+          "t": "table",
+          "head": [
+            "PDF content",
+            "Likely result",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Spaced text columns",
+              "Useful cells and rows",
+              "Check totals and headers."
+            ],
+            [
+              "Table with drawn borders",
+              "Rows based on text spacing",
+              "Repair tight or merged columns."
+            ],
+            [
+              "Scanned page image",
+              "Little or no text to convert",
+              "Run OCR on a working copy first."
+            ],
+            [
+              "Complex form or chart",
+              "Partial text extraction",
+              "Review manually against the PDF."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "PDF tables are not real spreadsheet tables"
+        },
+        {
+          "t": "p",
+          "x": "A PDF stores text at fixed positions. A drawn table line does not tell a converter which words belong in a cell, and a merged heading has no universal spreadsheet meaning. PrintxPDF splits text using wide gaps or tabs, which is transparent and useful for clean statements or reports. It also means that tight columns, wrapped lines, and irregular layouts need manual review."
+        },
+        {
+          "t": "h2",
+          "x": "Check numbers before making decisions"
+        },
+        {
+          "t": "p",
+          "x": "The workbook is a starting point, not an accounting result. Excel may treat values as text, dates may need local formatting, and a minus sign or decimal can move when the source layout is unusual. Compare totals, account numbers, dates, and high-value rows against the original PDF. For financial, tax, medical, or legal decisions, retain the source document and follow the required review process."
+        },
+        {
+          "t": "h2",
+          "x": "Why browser-local conversion helps"
+        },
+        {
+          "t": "p",
+          "x": "Statements, invoices, and payroll reports often contain personal or financial data. PDF to Excel reads the PDF and builds the XLSX in your browser, avoiding a routine upload to a third-party conversion server. You still decide where the file is saved and shared, so verify the output filename and worksheet contents before attaching it to an email or storing it in a shared drive."
+        },
+        {
+          "t": "h2",
+          "x": "Prepare the PDF when needed"
+        },
+        {
+          "t": "p",
+          "x": "For only a few relevant pages, use [Extract Pages](/tools/extract-pages) before conversion. For a scanned document, use OCR first and verify recognition. If the source has sensitive document properties, [Remove Metadata](/tools/remove-metadata) can create a cleaner sharing copy, but it does not replace access controls or a review of the visible data."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert a PDF table to Excel for free?",
+          "a": "Yes. The converter makes one worksheet per PDF page and splits text into cells at wide gaps. Review the workbook because drawn table borders are not semantic data."
+        },
+        {
+          "q": "Why are values text in my converted Excel file?",
+          "a": "PDF text has no dependable spreadsheet data type. Use Excel’s Convert to Number or Text to Columns, then check totals and date formats."
+        },
+        {
+          "q": "Can I convert scanned PDFs to Excel?",
+          "a": "Run OCR on a working copy first. OCR creates selectable text, but recognition errors and complex tables still require review."
+        },
+        {
+          "q": "Is PDF to Excel private?",
+          "a": "For standard conversion, PrintxPDF processes the text and creates the workbook inside the browser tab, so the file is not routinely uploaded."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-excel",
+        "ocr-pdf",
+        "extract-pages",
+        "remove-metadata"
+      ],
+      "relatedPosts": [
+        "pdf-to-excel",
+        "make-pdf-searchable",
+        "extract-specific-pages-from-pdf-free",
+        "remove-metadata-from-pdf"
+      ]
+    },
+    {
+      "slug": "why-pdf-to-excel-numbers-are-text",
+      "cluster": "from-pdf",
+      "title": "Why PDF to Excel numbers are text",
+      "metaTitle": "Why PDF to Excel numbers are text",
+      "metaDescription": "Why PDF to Excel numbers are text free, no signup, no watermark, and private in-browser conversion for ordinary PDF files.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "why are PDF to Excel numbers text",
+      "secondaryKeywords": [
+        "PDF to Excel free",
+        "convert PDF to XLSX",
+        "extract PDF table",
+        "PDF spreadsheet converter"
+      ],
+      "entities": [
+        "PDF",
+        "XLSX",
+        "Microsoft Excel",
+        "OCR",
+        "spreadsheet"
+      ],
+      "answer": "PDF to Excel numbers often arrive as text because a PDF does not store spreadsheet cell types. Convert the relevant columns to numbers in Excel, then check decimals, dates, negative signs, and totals against the original document.",
+      "body": [
+        {
+          "t": "p",
+          "x": "A spreadsheet needs to know whether a value is a number, date, or label. A PDF frequently does not carry that information."
+        },
+        {
+          "t": "h2",
+          "x": "How to convert a PDF to an Excel workbook"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Check whether the PDF has selectable text",
+              "x": "Try selecting a word. If it is a scan, run [OCR PDF](/tools/ocr-pdf) on a copy first."
+            },
+            {
+              "h": "Open PDF to Excel",
+              "x": "Add the PDF to [PDF to Excel](/tools/pdf-to-excel) in your browser. Standard conversion stays on your device."
+            },
+            {
+              "h": "Create the workbook",
+              "x": "Run the conversion. Each PDF page becomes a worksheet, each line becomes a row, and wide gaps split text into cells."
+            },
+            {
+              "h": "Download and inspect",
+              "x": "Open the XLSX in Excel, Sheets, or Numbers and check headings, dates, and figures."
+            },
+            {
+              "h": "Clean values for analysis",
+              "x": "Convert numeric-looking text to numbers and remove repeated page headers before sorting or totaling."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-excel",
+          "x": "Convert PDF text to an Excel workbook in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "What to expect from a PDF to Excel conversion"
+        },
+        {
+          "t": "table",
+          "head": [
+            "PDF content",
+            "Likely result",
+            "Next step"
+          ],
+          "rows": [
+            [
+              "Spaced text columns",
+              "Useful cells and rows",
+              "Check totals and headers."
+            ],
+            [
+              "Table with drawn borders",
+              "Rows based on text spacing",
+              "Repair tight or merged columns."
+            ],
+            [
+              "Scanned page image",
+              "Little or no text to convert",
+              "Run OCR on a working copy first."
+            ],
+            [
+              "Complex form or chart",
+              "Partial text extraction",
+              "Review manually against the PDF."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "PDF tables are not real spreadsheet tables"
+        },
+        {
+          "t": "p",
+          "x": "A PDF stores text at fixed positions. A drawn table line does not tell a converter which words belong in a cell, and a merged heading has no universal spreadsheet meaning. PrintxPDF splits text using wide gaps or tabs, which is transparent and useful for clean statements or reports. It also means that tight columns, wrapped lines, and irregular layouts need manual review."
+        },
+        {
+          "t": "h2",
+          "x": "Check numbers before making decisions"
+        },
+        {
+          "t": "p",
+          "x": "The workbook is a starting point, not an accounting result. Excel may treat values as text, dates may need local formatting, and a minus sign or decimal can move when the source layout is unusual. Compare totals, account numbers, dates, and high-value rows against the original PDF. For financial, tax, medical, or legal decisions, retain the source document and follow the required review process."
+        },
+        {
+          "t": "h2",
+          "x": "Why browser-local conversion helps"
+        },
+        {
+          "t": "p",
+          "x": "Statements, invoices, and payroll reports often contain personal or financial data. PDF to Excel reads the PDF and builds the XLSX in your browser, avoiding a routine upload to a third-party conversion server. You still decide where the file is saved and shared, so verify the output filename and worksheet contents before attaching it to an email or storing it in a shared drive."
+        },
+        {
+          "t": "h2",
+          "x": "Prepare the PDF when needed"
+        },
+        {
+          "t": "p",
+          "x": "For only a few relevant pages, use [Extract Pages](/tools/extract-pages) before conversion. For a scanned document, use OCR first and verify recognition. If the source has sensitive document properties, [Remove Metadata](/tools/remove-metadata) can create a cleaner sharing copy, but it does not replace access controls or a review of the visible data."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert a PDF table to Excel for free?",
+          "a": "Yes. The converter makes one worksheet per PDF page and splits text into cells at wide gaps. Review the workbook because drawn table borders are not semantic data."
+        },
+        {
+          "q": "Why are values text in my converted Excel file?",
+          "a": "PDF text has no dependable spreadsheet data type. Use Excel’s Convert to Number or Text to Columns, then check totals and date formats."
+        },
+        {
+          "q": "Can I convert scanned PDFs to Excel?",
+          "a": "Run OCR on a working copy first. OCR creates selectable text, but recognition errors and complex tables still require review."
+        },
+        {
+          "q": "Is PDF to Excel private?",
+          "a": "For standard conversion, PrintxPDF processes the text and creates the workbook inside the browser tab, so the file is not routinely uploaded."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-excel",
+        "ocr-pdf",
+        "extract-pages",
+        "remove-metadata"
+      ],
+      "relatedPosts": [
+        "pdf-to-excel",
+        "make-pdf-searchable",
+        "extract-specific-pages-from-pdf-free",
+        "remove-metadata-from-pdf"
+      ]
+    },
+    {
+      "slug": "convert-pdf-to-markdown-for-notes",
+      "cluster": "from-pdf",
+      "title": "How to convert a PDF to Markdown for notes",
+      "metaTitle": "How to convert a PDF to Markdown for notes",
+      "metaDescription": "How to convert a PDF to Markdown for notes free, no signup, no watermark, with private in-browser extraction from text-based PDF documents.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "convert PDF to Markdown for notes",
+      "secondaryKeywords": [
+        "PDF to Markdown free",
+        "convert PDF to MD",
+        "extract PDF text",
+        "PDF notes conversion"
+      ],
+      "entities": [
+        "PDF",
+        "Markdown",
+        "OCR",
+        "plain text",
+        "browser privacy"
+      ],
+      "answer": "To turn a text-based PDF into notes, convert it to Markdown, review its headings and lists, then edit the text in your notes app. Keep the PDF when page layout or visual evidence matters.",
+      "body": [
+        {
+          "t": "p",
+          "x": "Markdown is useful when a PDF needs to become editable notes rather than remain a fixed page."
+        },
+        {
+          "t": "h2",
+          "x": "How to convert a text PDF to Markdown"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Check whether text can be selected",
+              "x": "Try selecting a sentence in the PDF. If it is a scan, OCR a working copy first."
+            },
+            {
+              "h": "Open PDF to Markdown",
+              "x": "Add the file to [PDF to Markdown](/tools/pdf-to-markdown) in your browser."
+            },
+            {
+              "h": "Create the Markdown file",
+              "x": "Run the conversion. Larger text becomes headings, bullets become lists, and lines are joined into paragraphs."
+            },
+            {
+              "h": "Read the output",
+              "x": "Open the MD file in a text editor, notes app, or Markdown viewer and check headings, lists, and key terms."
+            },
+            {
+              "h": "Keep the PDF source",
+              "x": "Retain the original when layout, signatures, charts, or visual evidence matters."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-markdown",
+          "x": "Turn a text PDF into Markdown in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "PDF versus Markdown for different jobs"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Format",
+            "Best for",
+            "Main trade-off"
+          ],
+          "rows": [
+            [
+              "PDF",
+              "Fixed layout and printing",
+              "Harder to revise or compare as text."
+            ],
+            [
+              "Markdown",
+              "Notes, docs, and version history",
+              "Does not preserve page layout."
+            ],
+            [
+              "Plain text",
+              "Simple extraction",
+              "Loses heading and list structure."
+            ],
+            [
+              "OCR PDF",
+              "Searchable scans",
+              "Recognition still needs checking."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "Markdown preserves structure, not page design"
+        },
+        {
+          "t": "p",
+          "x": "A PDF records positions on a page, not semantic sections in the way a source document does. PDF to Markdown uses practical layout clues: larger lines become headings, bullets become lists, and ordinary lines become paragraphs. This is useful for notes and documentation, but it cannot reproduce complex columns, charts, footnotes, precise typography, or visual placement. Treat the Markdown output as a reusable text copy, not a visual replacement for the PDF."
+        },
+        {
+          "t": "h2",
+          "x": "Review important text before using it"
+        },
+        {
+          "t": "p",
+          "x": "Check names, dates, numbers, links, headings, and lists against the PDF before publishing, summarizing, or feeding the content into another system. A line break can change meaning, and a table may need manual reformatting. For scanned pages, OCR recognition can introduce errors. Keep the original PDF available so each material detail can be checked in its visual context."
+        },
+        {
+          "t": "h2",
+          "x": "Local extraction for private documents"
+        },
+        {
+          "t": "p",
+          "x": "Internal reports, research notes, and unpublished drafts may contain private material. The standard conversion reads the PDF in your browser tab, avoiding a routine upload to an extraction service. You still choose where the Markdown file is stored or pasted. Review the output before sharing it because text that is easy to copy is also easy to redistribute."
+        },
+        {
+          "t": "h2",
+          "x": "Use the source format when layout matters"
+        },
+        {
+          "t": "p",
+          "x": "Use Markdown when you need editable text, documentation, or a clean input for a notes system. Use the original PDF for print design, signatures, official records, and page references. If a scan needs text recognition first, use [OCR PDF](/tools/ocr-pdf). If you need a simple searchable text file rather than headings and lists, [PDF to Text](/tools/pdf-to-text) is a better fit."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert PDF to Markdown for free?",
+          "a": "Yes. Text-based PDFs can be converted to Markdown in the browser without signup or a watermark. Review the structure before using the result."
+        },
+        {
+          "q": "Can scanned PDFs convert to Markdown?",
+          "a": "Not directly. Run OCR on a working copy first, then convert the recognized text and check it against the scanned page."
+        },
+        {
+          "q": "Does Markdown keep PDF page layout?",
+          "a": "No. Markdown preserves useful headings, lists, and paragraphs, but not fixed pages, typography, or complex visual layout."
+        },
+        {
+          "q": "Is PDF to Markdown private?",
+          "a": "The standard workflow reads the file in your browser tab, so it is not routinely uploaded for conversion."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-markdown",
+        "ocr-pdf",
+        "pdf-to-text",
+        "remove-metadata"
+      ],
+      "relatedPosts": [
+        "pdf-to-excel",
+        "make-pdf-searchable",
+        "remove-metadata-from-pdf",
+        "convert-pdf-pages-to-images-for-print-and-web"
+      ]
+    },
+    {
+      "slug": "convert-scanned-pdf-to-markdown",
+      "cluster": "from-pdf",
+      "title": "How to convert a scanned PDF to Markdown",
+      "metaTitle": "How to convert a scanned PDF to Markdown",
+      "metaDescription": "How to convert a scanned PDF to Markdown free, no signup, no watermark, with private in-browser extraction from text-based PDF documents.",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "readMinutes": 5,
+      "intent": "howto",
+      "localize": false,
+      "primaryKeyword": "convert scanned PDF to Markdown",
+      "secondaryKeywords": [
+        "PDF to Markdown free",
+        "convert PDF to MD",
+        "extract PDF text",
+        "PDF notes conversion"
+      ],
+      "entities": [
+        "PDF",
+        "Markdown",
+        "OCR",
+        "plain text",
+        "browser privacy"
+      ],
+      "answer": "To convert a scanned PDF to Markdown, OCR a working copy first, then extract the recognized text and review it against the scan. OCR errors and page layout still need manual checking.",
+      "body": [
+        {
+          "t": "p",
+          "x": "A scan is a picture of a page, so it needs text recognition before a Markdown converter can identify paragraphs and headings."
+        },
+        {
+          "t": "h2",
+          "x": "How to convert a text PDF to Markdown"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Check whether text can be selected",
+              "x": "Try selecting a sentence in the PDF. If it is a scan, OCR a working copy first."
+            },
+            {
+              "h": "Open PDF to Markdown",
+              "x": "Add the file to [PDF to Markdown](/tools/pdf-to-markdown) in your browser."
+            },
+            {
+              "h": "Create the Markdown file",
+              "x": "Run the conversion. Larger text becomes headings, bullets become lists, and lines are joined into paragraphs."
+            },
+            {
+              "h": "Read the output",
+              "x": "Open the MD file in a text editor, notes app, or Markdown viewer and check headings, lists, and key terms."
+            },
+            {
+              "h": "Keep the PDF source",
+              "x": "Retain the original when layout, signatures, charts, or visual evidence matters."
+            }
+          ]
+        },
+        {
+          "t": "cta",
+          "tool": "pdf-to-markdown",
+          "x": "Turn a text PDF into Markdown in your tab. Free, no signup, no watermark."
+        },
+        {
+          "t": "h2",
+          "x": "PDF versus Markdown for different jobs"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Format",
+            "Best for",
+            "Main trade-off"
+          ],
+          "rows": [
+            [
+              "PDF",
+              "Fixed layout and printing",
+              "Harder to revise or compare as text."
+            ],
+            [
+              "Markdown",
+              "Notes, docs, and version history",
+              "Does not preserve page layout."
+            ],
+            [
+              "Plain text",
+              "Simple extraction",
+              "Loses heading and list structure."
+            ],
+            [
+              "OCR PDF",
+              "Searchable scans",
+              "Recognition still needs checking."
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "Markdown preserves structure, not page design"
+        },
+        {
+          "t": "p",
+          "x": "A PDF records positions on a page, not semantic sections in the way a source document does. PDF to Markdown uses practical layout clues: larger lines become headings, bullets become lists, and ordinary lines become paragraphs. This is useful for notes and documentation, but it cannot reproduce complex columns, charts, footnotes, precise typography, or visual placement. Treat the Markdown output as a reusable text copy, not a visual replacement for the PDF."
+        },
+        {
+          "t": "h2",
+          "x": "Review important text before using it"
+        },
+        {
+          "t": "p",
+          "x": "Check names, dates, numbers, links, headings, and lists against the PDF before publishing, summarizing, or feeding the content into another system. A line break can change meaning, and a table may need manual reformatting. For scanned pages, OCR recognition can introduce errors. Keep the original PDF available so each material detail can be checked in its visual context."
+        },
+        {
+          "t": "h2",
+          "x": "Local extraction for private documents"
+        },
+        {
+          "t": "p",
+          "x": "Internal reports, research notes, and unpublished drafts may contain private material. The standard conversion reads the PDF in your browser tab, avoiding a routine upload to an extraction service. You still choose where the Markdown file is stored or pasted. Review the output before sharing it because text that is easy to copy is also easy to redistribute."
+        },
+        {
+          "t": "h2",
+          "x": "Use the source format when layout matters"
+        },
+        {
+          "t": "p",
+          "x": "Use Markdown when you need editable text, documentation, or a clean input for a notes system. Use the original PDF for print design, signatures, official records, and page references. If a scan needs text recognition first, use [OCR PDF](/tools/ocr-pdf). If you need a simple searchable text file rather than headings and lists, [PDF to Text](/tools/pdf-to-text) is a better fit."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I convert PDF to Markdown for free?",
+          "a": "Yes. Text-based PDFs can be converted to Markdown in the browser without signup or a watermark. Review the structure before using the result."
+        },
+        {
+          "q": "Can scanned PDFs convert to Markdown?",
+          "a": "Not directly. Run OCR on a working copy first, then convert the recognized text and check it against the scanned page."
+        },
+        {
+          "q": "Does Markdown keep PDF page layout?",
+          "a": "No. Markdown preserves useful headings, lists, and paragraphs, but not fixed pages, typography, or complex visual layout."
+        },
+        {
+          "q": "Is PDF to Markdown private?",
+          "a": "The standard workflow reads the file in your browser tab, so it is not routinely uploaded for conversion."
+        }
+      ],
+      "relatedTools": [
+        "pdf-to-markdown",
+        "ocr-pdf",
+        "pdf-to-text",
+        "remove-metadata"
+      ],
+      "relatedPosts": [
+        "pdf-to-excel",
+        "make-pdf-searchable",
+        "remove-metadata-from-pdf",
+        "convert-pdf-pages-to-images-for-print-and-web"
       ]
     }
   ]

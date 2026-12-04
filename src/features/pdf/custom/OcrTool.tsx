@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Dropzone, FileList } from '../../../components/ui/Dropzone'
-import { useToast } from '../../../components/ui/Toast'
+import { useToast } from '../../../components/ui/toastContext'
 import { ProgressBar, ResultList } from '../../../components/ui/ResultList'
 import type { Output } from '../engines'
 
@@ -37,8 +37,8 @@ export default function OcrTool() {
     try {
       const { ocr } = await import('../engines')
       const r = await ocr(files[0], lang, (f, msg) => setProgress({ f, msg }), 200)
-      setText(r.text)
       setOutputs(r.outputs)
+      setText(r.text)
       toast(r.note ? `Text recognised. ${r.note}` : 'Text recognised')
     } catch (e) {
       toast(`Could not read the text: ${(e as Error).message}`, 'error')

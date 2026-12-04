@@ -114,19 +114,29 @@ export default function Home() {
             </form>
           </div>
 
-          {/* The three objections a first-time visitor actually has, answered before they scroll.
-              Billing conduct is the wedge: it is where this category is weakest. */}
+          {/* The three objections a first-time visitor actually has, answered before they scroll. */}
           <ul className="promise-row">
             <li>
-              <strong>Free tools stay free.</strong> No account, no card, no watermark on anything you make.
+              <strong>Every tool is free.</strong> No account, no card, no watermark, no download limit.
             </li>
             <li>
-              <strong>No trial that turns into a charge.</strong> There is no trial. Paid plans start only when you pick one.
+              <strong>Nothing to subscribe to.</strong> There are no plans and no trials, so nothing can turn into a charge.
             </li>
             <li>
-              <strong>Cancel in one click.</strong> No email to send, nobody talking you out of it, full refund inside 14 days, 30 on Lifetime.
+              <strong>Kept running by donations.</strong> If a tool saved you time, you can chip in once. It unlocks nothing.
             </li>
           </ul>
+
+          <div className="card card-ink" style={{ maxWidth: 980, margin: '1.5rem auto 0', textAlign: 'left', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '1.5rem', alignItems: 'center' }}>
+            <div>
+              <span className="eyebrow" style={{ color: 'var(--acid-dim)' }}>How it stays free</span>
+              <h2 style={{ color: 'white', margin: '0.4rem 0 0.45rem' }}>{tools.length} tools, no limits. Funded by people who chip in.</h2>
+              <p style={{ color: 'rgba(255,255,255,.78)', margin: 0, maxWidth: '62ch' }}>
+                Browser tools run on your device and have no limit at all. PowerPoint, ebook, PDF/A and password conversions run on our server, free, with a fair-use ceiling of 60 a month per connection. A one-off donation covers that server.
+              </p>
+            </div>
+            <Link to="/donate" className="btn btn-acid">♥ Donate →</Link>
+          </div>
         </div>
       </section>
 
@@ -241,7 +251,7 @@ export default function Home() {
             {[
               ['PDF tools', 'Everything a document needs: create, edit, fill in, organize, protect, black out private details, compare, convert. Browser tools never upload your file.', '/tools', 'Open the tools'],
               ['Chrome extension', 'One click on any page opens it in the page cleaner. Right-click a link or some highlighted text to send just that. It reads nothing until you click.', '/extensions/chrome', 'Get the extension'],
-              ['WordPress plugin', 'Print, PDF and Email buttons on every post from one small free add-on. No account, no key, and it never contacts anyone.', '/wordpress', 'See the plugin'],
+              ['WordPress plugin', 'Install the free plugin from WordPress.org. Add Print, Save as PDF and Email buttons, with no plugin account or API key.', '/wordpress', 'Get the plugin'],
               ['Signatures', 'Draw or type a signature, place it on any page, add the date, download. Save it for next time.', '/tools/sign-pdf', 'Sign a PDF'],
             ].map(([h, p, to, cta]) => (
               <div key={h} className="card">

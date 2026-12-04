@@ -68,6 +68,19 @@ import zhBatch8 from './localized-posts/zh-CN-chatgpt-8.json'
 import zhBatch9 from './localized-posts/zh-CN-chatgpt-9.json'
 import zhBatch10 from './localized-posts/zh-CN-chatgpt-10.json'
 import zhBatch11 from './localized-posts/zh-CN-chatgpt-11.json'
+import rolling40 from './localized-posts/rolling-40.json'
+import rolling41 from './localized-posts/rolling-41.json'
+import rolling42 from './localized-posts/rolling-42.json'
+import rolling43 from './localized-posts/rolling-43.json'
+import rolling44 from './localized-posts/rolling-44.json'
+import rolling45 from './localized-posts/rolling-45.json'
+import rolling46 from './localized-posts/rolling-46.json'
+import rolling47 from './localized-posts/rolling-47.json'
+import rolling48 from './localized-posts/rolling-48.json'
+import rolling49 from './localized-posts/rolling-49.json'
+import rolling50 from './localized-posts/rolling-50.json'
+import rolling51 from './localized-posts/rolling-51.json'
+import rolling52 from './localized-posts/rolling-52.json'
 import { LANGUAGE_PACKS as basePacks, guidePath, normalizeLocalizedGuides } from './localizedGuides'
 import type { LanguagePack, LocalizedGuide } from './localizedGuides'
 export { guidePath } from './localizedGuides'
@@ -97,6 +110,19 @@ translations.push({ locale: 'zh-CN', guides: normalizeLocalizedGuides(zhBatch8.g
 translations.push({ locale: 'zh-CN', guides: normalizeLocalizedGuides(zhBatch9.guides as (Partial<LocalizedGuide> & { description?: string })[]) })
 translations.push({ locale: 'zh-CN', guides: normalizeLocalizedGuides(zhBatch10.guides as (Partial<LocalizedGuide> & { description?: string })[]) })
 translations.push({ locale: 'zh-CN', guides: normalizeLocalizedGuides(zhBatch11.guides as (Partial<LocalizedGuide> & { description?: string })[]) })
+translations.push(...rolling40.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling41.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling42.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling43.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling44.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling45.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling46.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling47.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling48.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling49.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling50.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling51.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
+translations.push(...rolling52.map((entry) => ({ locale: entry.locale, guides: normalizeLocalizedGuides(entry.guides as (Partial<LocalizedGuide> & { description?: string })[]) })))
 
 export const LANGUAGE_PACKS: LanguagePack[] = basePacks.map((pack) => {
   const guides = new Map(pack.guides.map((guide) => [guide.topic, guide]))

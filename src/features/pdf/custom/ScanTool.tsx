@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Dropzone } from '../../../components/ui/Dropzone'
 import { ProgressBar } from '../../../components/ui/ResultList'
 import { Seg } from '../../../components/ui/Seg'
-import { useToast } from '../../../components/ui/Toast'
-import { downloadBlob } from '../../../lib/download'
+import { useToast } from '../../../components/ui/toastContext'
+import { downloadAll } from '../../../lib/download'
 import { canvasToBlob } from '../../../lib/pdfjs'
 import { uid } from '../../../lib/store'
 import { capCanvas } from './pdfGeom'
@@ -233,7 +233,7 @@ export default function ScanTool() {
       }
       setProgress({ v: 1, msg: 'Saving…' })
       const bytes = await doc.save()
-      downloadBlob(new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'scan.pdf')
+      downloadAll([{ blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name: 'scan.pdf' }])
       toast(`Saved ${pages.length} page(s)`)
     } catch (e) {
       toast(`Could not build the PDF: ${(e as Error).message}`, 'error')

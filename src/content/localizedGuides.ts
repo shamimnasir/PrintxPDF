@@ -1,4 +1,5 @@
 import data from './localized-guides.json'
+import { ENGLISH_GUIDE_ROUTES, LANGUAGE_ROUTES, localizedGuidePath } from './localizedGuideRoutes'
 
 export type LocalizedGuide = {
   topic: string
@@ -54,20 +55,33 @@ export const LANGUAGE_DIRECTORY = LANGUAGE_PACKS.map((pack) => ({
   active: true,
 }))
 
-export const guidePath = (pack: LanguagePack, slug?: string) =>
-  `/${pack.locale.toLowerCase()}/${pack.hub}${slug ? `/${slug}` : ''}`
+export const guidePath = (pack: Pick<LanguagePack, 'locale' | 'hub'>, slug?: string) =>
+  localizedGuidePath(pack, slug)
 
 export function languagePack(locale: string, hub: string): LanguagePack | undefined {
   return LANGUAGE_PACKS.find((p) => p.locale.toLowerCase() === locale.toLowerCase() && p.hub === hub)
 }
 
-export function guideAlternates(topic: string, site = 'https://printxpdf.com'): { lang: string; url: string }[] {
-  return LANGUAGE_PACKS.map((pack) => {
+export function guideAlternates(topic: string, site = 'https://printxpdf.com', packs = LANGUAGE_ROUTES): { lang: string; url: string }[] {
+  const base = site.replace(/\/$/, '')
+  const english = ENGLISH_GUIDE_ROUTES.find((post) => post.slug === topic)
+  // Do not advertise a locale route until its translation exists. A guessed fallback URL creates
+  // broken hreflang targets for newly published English guides.
+  const alternates = packs.flatMap((pack) => {
     const guide = pack.guides.find((item) => item.topic === topic)
-    return { lang: pack.locale, url: `${site.replace(/\/$/, '')}${guidePath(pack, guide?.slug || topic)}` }
+    return guide ? [{ lang: pack.locale, url: `${base}${localizedGuidePath(pack, guide.slug)}` }] : []
   })
+  if (!english) return alternates
+  const englishUrl = `${base}/blog/${english.cluster}/${english.slug}`
+  return [{ lang: 'en', url: englishUrl }, ...alternates, { lang: 'x-default', url: englishUrl }]
 }
 
 export function hubAlternates(site = 'https://printxpdf.com'): { lang: string; url: string }[] {
-  return LANGUAGE_PACKS.map((pack) => ({ lang: pack.locale, url: `${site.replace(/\/$/, '')}${guidePath(pack)}` }))
+  const base = site.replace(/\/$/, '')
+  const englishUrl = `${base}/blog`
+  return [
+    { lang: 'en', url: englishUrl },
+    ...LANGUAGE_ROUTES.map((pack) => ({ lang: pack.locale, url: `${base}${localizedGuidePath(pack)}` })),
+    { lang: 'x-default', url: englishUrl },
+  ]
 }

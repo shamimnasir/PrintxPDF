@@ -253,7 +253,8 @@
         "print-selected-text-only",
         "save-webpage-as-pdf-chrome",
         "print-recipe-without-ads"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "print-selected-text-only",
@@ -364,6 +365,40 @@
         {
           "t": "p",
           "x": "The same trick works for PDFs: choose **Save as PDF** as your printer destination instead of a physical printer. You get a one-page PDF containing only the selection, which is ideal for filing receipts or quoting a source in a report. See [saving a web page as a PDF](/blog/save-pdf/save-webpage-as-pdf-chrome) for the full walkthrough."
+        },
+        {
+          "t": "h2",
+          "x": "Print selection, reader view, or clean page?"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Method",
+            "Best for",
+            "Limitation"
+          ],
+          "rows": [
+            [
+              "Print selected text",
+              "A short passage from one page",
+              "May lose surrounding context or source details."
+            ],
+            [
+              "Reader view",
+              "A simple article",
+              "Can omit layout or interactive content."
+            ],
+            [
+              "PrintxPDF Web Page Cleaner",
+              "A clean page or PDF copy",
+              "Review the cleaned result before printing."
+            ],
+            [
+              "Screenshot",
+              "A visual reference",
+              "Text is not cleanly searchable or selectable."
+            ]
+          ]
         }
       ],
       "faqs": [
@@ -392,7 +427,8 @@
         "print-web-page-without-ads",
         "fix-web-page-printing-problems",
         "save-webpage-as-pdf-chrome"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "fix-web-page-printing-problems",
@@ -532,6 +568,65 @@
           "t": "cta",
           "tool": "pdf-reader",
           "x": "Got a PDF that prints badly? Open it in the reader and check the page size first."
+        },
+        {
+          "t": "h2",
+          "x": "Diagnose a web printing problem before retrying"
+        },
+        {
+          "t": "steps",
+          "items": [
+            {
+              "h": "Preview before printing",
+              "x": "Use print preview or save a PDF to identify where the layout breaks."
+            },
+            {
+              "h": "Check scale and margins",
+              "x": "Reset browser scaling, choose sensible margins, and verify paper size."
+            },
+            {
+              "h": "Remove page clutter",
+              "x": "Use [Print any web page](/) when ads, menus, or pop-ups create unwanted breaks."
+            },
+            {
+              "h": "Inspect the final PDF",
+              "x": "Check the first, middle, and final page before using paper or sharing the file."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "Print settings versus clean-page tools"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Issue",
+            "First option",
+            "When to use another approach"
+          ],
+          "rows": [
+            [
+              "Content clipped",
+              "Scale and margin adjustment",
+              "Use a clean-page tool if page clutter causes overflow."
+            ],
+            [
+              "Ads or navigation print",
+              "Clean-page workflow",
+              "Use print CSS if you control the site."
+            ],
+            [
+              "Incorrect paper layout",
+              "Change orientation and paper size",
+              "Save PDF to review before printing."
+            ],
+            [
+              "Dynamic content missing",
+              "Wait for page load and save PDF",
+              "Use a supported capture workflow for complex pages."
+            ]
+          ]
         }
       ],
       "faqs": [
@@ -560,7 +655,8 @@
         "print-web-page-without-ads",
         "print-selected-text-only",
         "save-ink-when-printing"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "print-web-page-to-pdf-vs-printer",
@@ -744,7 +840,8 @@
         "save-webpage-as-pdf-chrome",
         "print-web-page-without-ads",
         "reduce-pdf-file-size-for-email"
-      ]
+      ],
+      "localize": false
     },
     {
       "slug": "print-website-page-cut-off",
@@ -843,6 +940,40 @@
         {
           "t": "p",
           "x": "The browser preview helps separate a layout problem from a printer problem. If the saved PDF already has clipped text, adjust page scale, orientation, margins or the site content before printing. If the PDF looks correct but paper output is clipped, check the printer driver paper size, tray setting and non-printable margins. A4 and Letter differ in both dimensions, so a mismatch can shift a page even when the preview seems close. For a long article, remove repeated navigation and sidebars before printing, then inspect the first and last page plus every page where a table crosses a break."
+        },
+        {
+          "t": "h2",
+          "x": "Fix cut-off printing or save a clean PDF?"
+        },
+        {
+          "t": "table",
+          "head": [
+            "Problem",
+            "Best first step",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Content clipped at edge",
+              "Adjust print scale and margins",
+              "The page may fit without changing content."
+            ],
+            [
+              "Ads and navigation waste space",
+              "Use Web Page Cleaner",
+              "A clean layout removes nonessential elements."
+            ],
+            [
+              "Complex page breaks",
+              "Save PDF and review pages",
+              "You can inspect the final print layout before paper is used."
+            ],
+            [
+              "Site control is available",
+              "Add print CSS",
+              "A site owner can define a durable print layout."
+            ]
+          ]
         }
       ],
       "faqs": [
@@ -872,7 +1003,8 @@
         "fix-web-page-printing-problems",
         "print-web-page-without-ads",
         "print-web-page-to-pdf-vs-printer"
-      ]
+      ],
+      "localize": false
     }
   ]
 }

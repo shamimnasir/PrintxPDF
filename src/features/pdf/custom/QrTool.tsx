@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useToast } from '../../../components/ui/Toast'
-import { downloadBlob } from '../../../lib/download'
+import { useToast } from '../../../components/ui/toastContext'
+import { downloadAll } from '../../../lib/download'
 import { qrPdf, qrPng, qrSvg } from '../engines'
 
 type Kind = 'url' | 'text' | 'wifi' | 'email' | 'sms' | 'phone' | 'vcard'
@@ -25,8 +25,8 @@ export default function QrTool({ initialKind = 'url' }: { initialKind?: Kind } =
   const [light, setLight] = useState('#ffffff')
   const [size, setSize] = useState(512)
   const [margin, setMargin] = useState(2)
-  const [preview, setPreview] = useState('')
-  const [tooLong, setTooLong] = useState(false)
+  const [previewResult, setPreviewResult] = useState<{ payload: string; url: string } | null>(null)
+  const [tooLongFor, setTooLongFor] = useState<string | null>(null)
 
   const set = (k: string, v: string) => setF((o) => ({ ...o, [k]: v }))
 
@@ -48,22 +48,21 @@ export default function QrTool({ initialKind = 'url' }: { initialKind?: Kind } =
         return `BEGIN:VCARD\nVERSION:3.0\nN:${f.name}\nFN:${f.name}\nORG:${f.org}\nTEL:${f.tel}\nEMAIL:${f.vmail}\nURL:${f.site}\nEND:VCARD`
     }
   })()
+  const preview = payload && payload !== 'https://' && previewResult?.payload === payload ? previewResult.url : ''
+  const tooLong = tooLongFor === payload
 
   useEffect(() => {
-    if (!payload || payload === 'https://') {
-      setPreview('')
-      return
-    }
+    if (!payload || payload === 'https://') return
     let alive = true
     let url = ''
     qrPng(payload, { size: 320, dark, light, margin })
       .then((b) => {
         if (!alive) return
         url = URL.createObjectURL(b)
-        setPreview(url)
-        setTooLong(false)
+        setPreviewResult({ payload, url })
+        setTooLongFor(null)
       })
-      .catch(() => alive && setTooLong(true)) // payload exceeds QR capacity (~2.9k chars)
+      .catch(() => alive && setTooLongFor(payload)) // payload exceeds QR capacity (~2.9k chars)
     return () => {
       alive = false
       if (url) URL.revokeObjectURL(url)
@@ -73,9 +72,9 @@ export default function QrTool({ initialKind = 'url' }: { initialKind?: Kind } =
   const dl = async (fmt: 'png' | 'svg' | 'pdf') => {
     if (!payload) return toast('Fill in the details first', 'error')
     try {
-      if (fmt === 'png') downloadBlob(await qrPng(payload, { size, dark, light, margin }), 'qr-code.png')
-      if (fmt === 'svg') downloadBlob(new Blob([await qrSvg(payload, { dark, light, margin })], { type: 'image/svg+xml' }), 'qr-code.svg')
-      if (fmt === 'pdf') downloadBlob(await qrPdf(payload, kind === 'url' ? f.url : kind), 'qr-code.pdf')
+      if (fmt === 'png') downloadAll([{ blob: await qrPng(payload, { size, dark, light, margin }), name: 'qr-code.png' }])
+      if (fmt === 'svg') downloadAll([{ blob: new Blob([await qrSvg(payload, { dark, light, margin })], { type: 'image/svg+xml' }), name: 'qr-code.svg' }])
+      if (fmt === 'pdf') downloadAll([{ blob: await qrPdf(payload, kind === 'url' ? f.url : kind), name: 'qr-code.pdf' }])
     } catch (e) {
       toast((e as Error).message, 'error')
     }

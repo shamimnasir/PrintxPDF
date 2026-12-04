@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
-import { useToast } from '../../components/ui/Toast'
+import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList, type Output } from '../../components/ui/ResultList'
-import { downloadBlob, formatBytes } from '../../lib/download'
+import { downloadAll, formatBytes } from '../../lib/download'
 import { FORMAT_LABEL, convertImage, formatDelta, isHeic, isImageFile, isSvg, outName, supportsWebpEncode, type OutFormat } from './engines'
 import './files.css'
 
@@ -86,7 +86,7 @@ export default function ImageConvertTool({ initialFormat = 'jpg' }: { initialFor
       setOutputs(outs)
       const failed = results.filter((r) => r.error).length
       if (outs.length === 1 && files.length === 1) {
-        downloadBlob(outs[0].blob, outs[0].name)
+        downloadAll(outs)
         toast(`Converted to ${FORMAT_LABEL[format]}. Download started.`)
       } else if (outs.length) {
         toast(`Converted ${outs.length} of ${files.length} image${files.length > 1 ? 's' : ''}${failed ? `, ${failed} failed` : ''}`, failed ? 'error' : 'ok')

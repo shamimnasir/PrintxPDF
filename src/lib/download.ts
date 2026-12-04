@@ -1,3 +1,8 @@
+// Every tool is free and unlimited. The ten-files-per-tool allowance that briefly lived here was
+// retired with the paid plans; the site is funded by donations instead.
+
+export const DOWNLOADED_EVENT = 'pxp:downloaded'
+
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
@@ -11,7 +16,10 @@ export function downloadBlob(blob: Blob, filename: string) {
   window.dispatchEvent(new Event(DOWNLOADED_EVENT))
 }
 
-export const DOWNLOADED_EVENT = 'pxp:downloaded'
+/** Saves several files one after another; browsers drop simultaneous downloads. */
+export function downloadAll(items: { blob: Blob; name: string }[]) {
+  items.forEach((item, i) => (i ? setTimeout(() => downloadBlob(item.blob, item.name), i * 250) : downloadBlob(item.blob, item.name)))
+}
 
 export function downloadBytes(bytes: Uint8Array, filename: string, type = 'application/pdf') {
   downloadBlob(new Blob([bytes as BlobPart], { type }), filename)
