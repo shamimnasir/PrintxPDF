@@ -81,7 +81,7 @@ export default function ToolsIndex() {
         </span>
       </div>
 
-      <nav className="cat-chips" aria-label="Tool categories">
+      <nav className="cat-chips is-sticky" aria-label="Tool categories">
         <Link to="/tools" className={`cat-chip${!category ? ' is-active' : ''}`}>
           All <span>{all.length}</span>
         </Link>
@@ -133,20 +133,20 @@ export default function ToolsIndex() {
             const list = scope.filter((t) => t.category === c)
             if (!list.length) return null
             return (
-              <section key={c} id={c} style={{ marginBottom: '3rem' }}>
+              <section key={c} id={c} className="drawer">
                 <div className="cat-head">
-                  <h2 style={{ fontSize: '1.8rem', margin: 0 }}>{CATEGORY_LABEL[c]}</h2>
+                  <h2 style={{ fontSize: '1.4rem', margin: 0 }}>{CATEGORY_LABEL[c]}</h2>
                   {!category && (
-                    <Link to={`/tools/category/${c}`} className="muted">
-                      {list.length} tools →
-                    </Link>
+                    <Link to={`/tools/category/${c}`}>{list.length} tools →</Link>
                   )}
                 </div>
-                {!category && <p className="muted">{CATEGORY_BLURB[c]}</p>}
-                <div className="grid grid-3">
-                  {list.map((t) => (
-                    <ToolCard key={t.slug} tool={t} showStatus />
-                  ))}
+                <div className="drawer-body">
+                  {!category && <p className="muted" style={{ marginTop: 0 }}>{CATEGORY_BLURB[c]}</p>}
+                  <div className="grid grid-3">
+                    {list.map((t) => (
+                      <ToolCard key={t.slug} tool={t} showStatus />
+                    ))}
+                  </div>
                 </div>
               </section>
             )

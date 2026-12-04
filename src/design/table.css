@@ -202,7 +202,7 @@
 .cat-chips.is-sticky { position: sticky; top: var(--header-h); z-index: 20; background: var(--bg); padding-block: .6rem; flex-wrap: nowrap; overflow-x: auto; }
 .cat-chips.is-sticky .cat-chip { white-space: nowrap; }
 .drawer { scroll-margin-top: calc(var(--header-h) + 64px); margin-bottom: 2.5rem; }
-.drawer > .cat-head { display: inline-flex; gap: 1rem; align-items: baseline; padding: .7rem 1.2rem; border-radius: 10px 10px 0 0; background: var(--sheet, var(--card)); color: var(--sheet-ink, var(--fg)); }
+.drawer > .cat-head { display: inline-flex; gap: 1rem; align-items: baseline; margin-bottom: 0; padding: .7rem 1.2rem; border-radius: 10px 10px 0 0; background: var(--sheet, var(--card)); color: var(--sheet-ink, var(--fg)); }
 .drawer > .cat-head a { color: var(--sheet-soft, var(--fg-muted)); }
 .drawer-body { padding: 1.25rem; border-radius: 0 10px 10px 10px; background: var(--desk-2, var(--bg-2)); }
 
