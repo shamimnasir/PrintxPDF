@@ -8,6 +8,8 @@ import { useToast } from '../../components/ui/toastContext'
 import { downloadBlob } from '../../lib/download'
 import { useSeo } from '../../lib/seo'
 import { Seg } from '../../components/ui/Seg'
+// the account grid and the segmented control are styled there; a direct visit loads nothing else
+import '../pdf/tools.css'
 
 const escapeHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
