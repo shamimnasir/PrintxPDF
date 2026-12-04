@@ -9,7 +9,8 @@
   --desk-link: #ff9a70;
   --sheet: #fffdf8;
   --sheet-ink: #1c1b18;
-  --sheet-soft: #6b675d;
+  --sheet-soft: #656157;
+  --sheet-2: #f6f2e8;
   --sheet-rule: #e6e1d5;
   --sheet-link: #a63f15;
   --acid: #ff7a45;
@@ -23,7 +24,7 @@
   --fg: var(--on);
   --fg-muted: var(--dim);
   --line: var(--desk-line);
-  --card: var(--sheet);
+  --card: var(--desk-2); /* a desk surface; only the paper scope below turns it into paper */
   --link: var(--desk-link);
   --grid: rgba(244, 241, 234, 0.045);
 
@@ -72,6 +73,7 @@
   --on: #18201d;
   --dim: #45524d;
   --desk-link: #8f3510;
+  --focus-ring: 0 0 0 3px var(--desk-link); /* the orange is only 2:1 on the daylight desk */
   --grid: rgba(24, 32, 29, 0.06);
   color-scheme: light;
 }
@@ -89,22 +91,27 @@
   --line: var(--sheet-rule);
   --link: var(--sheet-link);
   --bg: var(--sheet);
-  --bg-2: #f6f2e8;
+  --bg-2: var(--sheet-2);
   --bg-3: var(--sheet-rule);
   --card: var(--sheet);
   --mark-fg: var(--sheet-link);
+  --focus-ring: 0 0 0 3px var(--sheet-link);
   background-color: var(--sheet);
   color: var(--sheet-ink);
   color-scheme: light;
 }
-[data-design='table'] .card-ink { background: var(--desk-2); color: var(--on); border-color: var(--desk-line); }
-[data-design='table'] .card-acid { --fg: var(--acid-fg); --fg-muted: var(--acid-fg); --link: var(--acid-fg); background: var(--acid); color: var(--acid-fg); }
+/* these two may sit on either surface, so they say what everything inside them is painted with */
+[data-design='table'] .card-ink { --fg: var(--on); --fg-muted: var(--dim); --line: var(--desk-line); --link: var(--desk-link); --mark-fg: var(--desk-link); --bg: var(--desk); --bg-2: var(--desk-2); --bg-3: var(--desk-line); --card: var(--desk); background: var(--desk-2); color: var(--on); border-color: var(--desk-line); }
+[data-design='table'] .card-acid { --fg: var(--acid-fg); --fg-muted: var(--acid-fg); --line: var(--acid-fg); --link: var(--acid-fg); --mark-fg: var(--acid-fg); --card: var(--sheet); --focus-ring: 0 0 0 3px var(--acid-fg); background: var(--acid); color: var(--acid-fg); }
 
 [data-design='table'] .header { background: color-mix(in srgb, var(--desk) 92%, transparent); border-bottom: 1px solid var(--desk-line); backdrop-filter: blur(8px); }
 [data-design='table'] :is(.btn, .nav-btn, .tab, .badge, .search-trigger, .cat-chip) { border-radius: var(--radius-pill); }
 [data-design='table'] .btn-acid { background: var(--acid); color: var(--acid-fg); border-color: var(--acid); font-weight: 700; }
+[data-design='table'] .btn-alarm { --btn-fg: var(--acid-fg); } /* white on the alarm red is 3.6:1 */
+/* the dark theme's navy row would put cream text on the row's paper icon */
+[data-design='table'] .cmdk .cmdk-item.is-active { background: var(--bg-3); color: var(--sheet-ink); }
 [data-design='table'] .footer { border-top: 1px solid var(--desk-line); }
-[data-design='table'] .acid-mark, [data-design='table'] h1 em { color: var(--desk-link); font-style: italic; background: none; }
+[data-design='table'] .acid-mark, [data-design='table'] h1 em { color: var(--mark-fg); font-style: italic; background: none; }
 [data-design='table'] :is(.dropzone:hover, .dropzone.over) { outline: 2px dashed var(--acid); outline-offset: -10px; }
 
 /* ---------- home ---------- */

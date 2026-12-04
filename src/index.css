@@ -1,4 +1,5 @@
 @import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource-variable/inter-tight';
 /* ============================================================
    PrintxPDF — Electric Brutalist design system
@@ -1190,9 +1191,11 @@ code.inline {
 }
 
 /* ============================================================
-   Design presets — <html data-design="blocks|paper|studio">
-   No attribute (or "blocks") = the Electric Brutalist defaults above.
-   Dark mode stacks on top: [data-design='…'][data-theme='dark'].
+   Design presets: <html data-design="table|blocks|paper|studio">
+   "table" is the published default; its tokens live in src/design/table.css.
+   "blocks" (or no attribute) = the Electric Brutalist defaults above.
+   Dark mode stacks on top: [data-design='...'][data-theme='dark']. "table" is
+   the other way round: dark desk by default, [data-theme='light'] for daylight.
    The runtime also writes --acid / --acid-fg / --alarm / --bw / --radius /
    --ink inline from the admin theme; the values here are each preset's
    defaults so prerendered pages and previews look right without it.

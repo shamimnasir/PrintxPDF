@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
-import { applyTheme, store, type SavedDoc, type Settings, type Signature } from '../../lib/store'
+import { applyTheme, effectiveTheme, store, type SavedDoc, type Settings, type Signature } from '../../lib/store'
 import { ApiError, billing, decodeToken, describeError, PLAN_LABEL, type Me, type PaidPlan, type Plan } from '../../lib/api'
 import { useSiteConfig } from '../../admin/useSiteConfig'
 import { useUser } from './useUser'
@@ -265,28 +265,31 @@ function ApiKey() {
 function SettingsPage() {
   const { toast } = useToast()
   const [s, setS] = useState<Settings>(store.getSettings())
-  useEffect(() => {
-    store.setSettings(s)
-    applyTheme(s.theme)
-  }, [s])
+  const { defaultMode } = useSiteConfig().theme
+  // writes only what the visitor touched: opening this page, or changing paper size, picks no theme
+  const change = (patch: Partial<Settings>) => {
+    store.setSettings(patch)
+    setS({ ...s, ...patch })
+    if (patch.theme) applyTheme(patch.theme)
+  }
   return (
     <div className="stack" style={{ maxWidth: 520 }}>
       <h2 style={{ fontSize: '2rem' }}>Settings</h2>
       <div>
         <label className="label">Theme</label>
-        <Seg label="Theme" value={s.theme} options={[['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]} onChange={(theme) => setS({ ...s, theme })} />
+        <Seg label="Theme" value={s.theme ?? defaultMode} options={[['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]} onChange={(theme) => change({ theme })} />
       </div>
       <div>
         <label className="label">Default text size</label>
-        <Seg label="Default text size" value={s.defaultTextSize} options={[['S', 'S'], ['M', 'M'], ['L', 'L'], ['XL', 'XL']]} onChange={(defaultTextSize) => setS({ ...s, defaultTextSize })} />
+        <Seg label="Default text size" value={s.defaultTextSize} options={[['S', 'S'], ['M', 'M'], ['L', 'L'], ['XL', 'XL']]} onChange={(defaultTextSize) => change({ defaultTextSize })} />
       </div>
       <div>
         <label className="label">Default image size</label>
-        <Seg label="Default image size" value={s.defaultImageSize} options={[['full', 'Full'], ['large', 'Large'], ['small', 'Small'], ['none', 'None']]} onChange={(defaultImageSize) => setS({ ...s, defaultImageSize })} />
+        <Seg label="Default image size" value={s.defaultImageSize} options={[['full', 'Full'], ['large', 'Large'], ['small', 'Small'], ['none', 'None']]} onChange={(defaultImageSize) => change({ defaultImageSize })} />
       </div>
       <div>
         <label className="label">Default paper</label>
-        <Seg label="Default paper" value={s.defaultPageSize} options={[['A4', 'A4'], ['Letter', 'Letter']]} onChange={(defaultPageSize) => setS({ ...s, defaultPageSize })} />
+        <Seg label="Default paper" value={s.defaultPageSize} options={[['A4', 'A4'], ['Letter', 'Letter']]} onChange={(defaultPageSize) => change({ defaultPageSize })} />
       </div>
       <button
         className="btn btn-sm btn-alarm"
@@ -294,6 +297,8 @@ function SettingsPage() {
           if (!confirm('Delete everything saved in this browser (account, documents, signatures)?')) return
           localStorage.clear()
           store.signOut()
+          setS(store.getSettings())
+          applyTheme(effectiveTheme(defaultMode))
           toast('Everything deleted')
         }}
       >
