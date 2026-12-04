@@ -415,3 +415,12 @@ They have NO OCR, NO PDF to Word/Excel/PowerPoint, NO PDF/A, NO ebooks, nothing 
 - Not run: audit:tools and audit:layout. Playwright 1.63 needs chromium build 1243 and only
   1255 is installed; needs `npx playwright install chromium` (user approval for the download).
 - Not pushed, Worker not deployed.
+
+### Audit results, 2026-12-04
+- audit:tools 44/44, audit:site clean on 2171 pages, 435 unit tests pass, tsc and lint pass.
+- audit:layout loaded all 2168 sitemap routes at 1280px and 390px. Found 13 Spanish guides whose
+  long CTA button ran off a phone screen; fixed with `.btn-wrap` and rechecked on those 13.
+- Also fixed on the way: the prerender `$&` replacement bug (React #418 on /tools/curl-to-fetch).
+- Merged `fix-web-print-guides-content` (also open as PR 1 against main).
+- Not pushed or deployed. Donations need `wrangler deploy`; existing Stripe subscriptions must be
+  cancelled in Stripe.

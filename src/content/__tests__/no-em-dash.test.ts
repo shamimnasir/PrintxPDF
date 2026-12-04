@@ -4,7 +4,7 @@ import { globSync } from 'node:fs'
 
 /** House style: no em dashes anywhere a visitor or a crawler can read. */
 const files = [
-  ...globSync('src/content/**/*.ts'), ...globSync('src/pages/**/*.tsx'), ...globSync('src/features/**/*.{ts,tsx}'), ...globSync('src/admin/**/*.{ts,tsx}'),
+  ...globSync('src/content/**/*.{ts,json}'), ...globSync('src/pages/**/*.tsx'), ...globSync('src/features/**/*.{ts,tsx}'), ...globSync('src/admin/**/*.{ts,tsx}'),
   ...globSync('src/components/**/*.tsx'), ...globSync('src/lib/**/*.ts'), ...globSync('scripts/*.mjs'), 'public/site-config.json', 'index.html',
 ].filter((f) => !f.includes('__tests__'))
 

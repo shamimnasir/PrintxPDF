@@ -229,6 +229,12 @@ p {
   user-select: none;
   white-space: nowrap;
 }
+/* for calls to action whose label is a sentence, which would otherwise run off a phone */
+.btn.btn-wrap {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
 .btn:hover {
   transform: var(--press-hover);
   box-shadow: var(--shadow-hover);

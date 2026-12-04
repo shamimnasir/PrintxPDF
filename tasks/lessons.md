@@ -189,3 +189,7 @@
 - One reused Playwright tab for thousands of page loads will eventually crash, and then every
   later route reports load-failed. The layout audit now opens a fresh tab every 200 routes and
   retries once after a crash.
+- `npx serve` leaks a file handle for each download the browser abandons, so a long audit kills it
+  with EMFILE and every later page reads as a failure. The layout audit now serves `dist/` itself.
+- A style test only protects the files it globs. The em dash test skipped `src/content/**/*.json`,
+  where the translated guides live.
