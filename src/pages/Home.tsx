@@ -4,24 +4,28 @@ import { ToolCard } from '../features/pdf/ToolCard'
 import { useVisibleTools } from '../features/pdf/useTools'
 import { CATEGORY_BLURB, CATEGORY_LABEL, type ToolCategory } from '../features/pdf/toolsMeta'
 import { useSiteConfig } from '../admin/useSiteConfig'
-import { ToolShot } from '../components/ui/ToolShot'
+import { CleanDemo } from '../components/home/CleanDemo'
+import { DeskDrop } from '../components/home/DeskDrop'
+import { PLAN_QUOTA } from '../lib/api'
 import { breadcrumbSchema, softwareSchema, useSeo } from '../lib/seo'
 import '../features/pdf/tools.css'
 
-/** Splits a headline like "Print only what matters." into "Print only what " + "matters." so only the last word is emphasised. */
-function lastWord(text: string): [string, string] {
-  const t = text.trim()
-  if (!t) return ['', '']
-  const i = t.lastIndexOf(' ')
-  return i === -1 ? ['', t] : [t.slice(0, i + 1), t.slice(i + 1)]
-}
+const JOBS: [string, string, string][] = [
+  ['compress-pdf', 'Make it smaller', 'Shrink a PDF that is too big to send.'],
+  ['merge-pdf', 'Put them together', 'Several files, one PDF, in your order.'],
+  ['redact-pdf', 'Black it out', 'Remove private details for good.'],
+  ['sign-pdf', 'Sign it', 'Draw or type, place it, download.'],
+  ['split-pdf', 'Take pages out', 'Split by range or every few pages.'],
+  ['pdf-to-word', 'Get the words back', 'Turn a PDF into a Word document.'],
+  ['ocr-pdf', 'Read a scan', 'Make scanned pages searchable.'],
+  ['jpg-to-pdf', 'Photos to PDF', 'Pictures in, one tidy document out.'],
+]
 
 export default function Home() {
   const nav = useNavigate()
   const cfg = useSiteConfig()
   const tools = useVisibleTools()
-  const [h1Lead, h1Last] = lastWord(cfg.home.headline1)
-  const [h2Lead, h2Last] = lastWord(cfg.home.headline2)
+  const serverCount = tools.filter((t) => t.status === 'server').length
   useSeo({
     title: `${cfg.site.name} | ${cfg.site.tagline}`,
     description: cfg.site.description,
@@ -42,101 +46,68 @@ export default function Home() {
     ],
   })
   const [url, setUrl] = useState('')
-  const [drag, setDrag] = useState(false)
 
   const go = (e: FormEvent) => {
     e.preventDefault()
     nav(url.trim() ? `/print?url=${encodeURIComponent(url.trim())}` : '/print')
   }
-  const onFile = (files: FileList | null) => {
-    if (!files?.[0]) return
-    const f = files[0]
-    const ext = f.name.split('.').pop()?.toLowerCase()
-    const target = ext === 'pdf' ? 'organize-pdf' : ext === 'docx' ? 'word-to-pdf' : ext === 'xlsx' || ext === 'csv' ? 'excel-to-pdf' : ext === 'html' ? 'html-to-pdf' : 'jpg-to-pdf'
-    nav(`/tools/${target}`)
-  }
-
   return (
     <>
-      <section className="section" style={{ paddingBottom: '2rem' }}>
-        <div className="container center">
+      <section className="container desk-hero">
+        <div>
           <span className="eyebrow">{cfg.home.eyebrow.replace('{count}', String(tools.length))}</span>
-          <h1 style={{ maxWidth: '14ch', margin: '0 auto 1rem' }}>
-            {h1Lead}
-            {h1Last && <span className="acid-mark">{h1Last}</span>}
-            <br />
-            {h2Lead}
-            {h2Last && <span className="alarm">{h2Last}</span>}
+          <h1>
+            {cfg.home.headline1} <em>{cfg.home.headline2}</em>
           </h1>
-          <p className="lead" style={{ margin: '0 auto 2.5rem' }}>{cfg.home.lead}</p>
+          <p className="lead">{cfg.home.lead}</p>
+          {/* a plain GET form, so it works before the JavaScript has loaded */}
+          <form className="desk-link-form" action="/print" method="get" onSubmit={go}>
+            <input type="text" name="url" inputMode="url" placeholder="Paste a link to any article or recipe" value={url} onChange={(e) => setUrl(e.target.value)} aria-label={cfg.home.urlCardTitle} />
+            <button type="submit" className="btn btn-acid">Clean it</button>
+          </form>
+          <DeskDrop />
+          <p className="muted" style={{ fontSize: '0.85rem' }}>
+            Or try a <Link to="/print?sample=sourdough">sample page</Link>, or the <Link to="/extensions/chrome">extension</Link>.
+          </p>
+        </div>
+        <CleanDemo />
+      </section>
 
-          <div className="grid grid-2" style={{ maxWidth: 980, margin: '0 auto', textAlign: 'left' }}>
-            <label
-              className={`card ${drag ? 'card-acid' : ''}`}
-              style={{ cursor: 'pointer', minHeight: 230, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
-              onDragOver={(e) => {
-                e.preventDefault()
-                setDrag(true)
-              }}
-              onDragLeave={() => setDrag(false)}
-              onDrop={(e) => {
-                e.preventDefault()
-                setDrag(false)
-                onFile(e.dataTransfer.files)
-              }}
-            >
-              <div style={{ fontSize: '2.2rem' }}>⬆</div>
-              <h2 className="home-action-title" style={{ margin: '0.5rem 0 0.25rem' }}>{cfg.home.fileCardTitle}</h2>
-              <p className="muted" style={{ margin: '0 0 0.75rem' }}>{cfg.home.fileCardText.replace('{count}', String(tools.length))}</p>
-              <span className="btn btn-sm btn-ink" style={{ alignSelf: 'flex-start' }}>
-                Drop a file or click to browse
-              </span>
-              <input type="file" hidden onChange={(e) => onFile(e.target.files)} />
-              <div className="mono muted" style={{ fontSize: '0.7rem', marginTop: '0.75rem' }}>
-                PDF · WORD · EXCEL · IMAGES · HTML
-              </div>
-            </label>
-
-            {/* action/method/name make this a working GET form on its own, so a visitor who hits
-                Go before the JavaScript has loaded still lands on /print?url=… instead of nothing */}
-            <form className="card" style={{ minHeight: 230, display: 'flex', flexDirection: 'column', justifyContent: 'center' }} action="/print" method="get" onSubmit={go}>
-              <div style={{ fontSize: '2.2rem' }}>⌘</div>
-              <h2 className="home-action-title" style={{ margin: '0.5rem 0 0.25rem' }}>{cfg.home.urlCardTitle}</h2>
-              <p className="muted" style={{ margin: '0 0 0.75rem' }}>{cfg.home.urlCardText}</p>
-              <div className="clip-input" style={{ boxShadow: 'none' }}>
-                <input type="text" name="url" inputMode="url" placeholder="https://example.com/article" value={url} onChange={(e) => setUrl(e.target.value)} aria-label="URL" />
-                <button type="submit">Go</button>
-              </div>
-              <div className="mono muted" style={{ fontSize: '0.7rem', marginTop: '0.75rem' }}>
-                Or try a <Link to="/print?sample=sourdough">sample page</Link> · even faster with the{' '}
-                <Link to="/extensions/chrome">extension</Link>
-              </div>
-            </form>
+      <section className="section-tight">
+        <div className="container">
+          <h2>Pick up a sheet</h2>
+          <div className="job-grid">
+            {JOBS.filter(([s]) => tools.some((t) => t.slug === s)).map(([slug, title, text]) => (
+              <Link key={slug} to={`/tools/${slug}`} className="card card-hover job">
+                <span className="job-art" aria-hidden="true" style={{ display: 'block' }} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </Link>
+            ))}
           </div>
+        </div>
+      </section>
 
-          {/* The three objections a first-time visitor actually has, answered before they scroll. */}
-          <ul className="promise-row">
-            <li>
-              <strong>Every tool is free.</strong> No account, no card, no watermark, no download limit.
-            </li>
-            <li>
-              <strong>Nothing to subscribe to.</strong> There are no plans and no trials, so nothing can turn into a charge.
-            </li>
-            <li>
-              <strong>Kept running by donations.</strong> If a tool saved you time, you can chip in once. It unlocks nothing.
-            </li>
-          </ul>
-
-          <div className="card card-ink" style={{ maxWidth: 980, margin: '1.5rem auto 0', textAlign: 'left', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '1.5rem', alignItems: 'center' }}>
-            <div>
-              <span className="eyebrow" style={{ color: 'var(--acid-dim)' }}>How it stays free</span>
-              <h2 style={{ color: 'white', margin: '0.4rem 0 0.45rem' }}>{tools.length} tools, no limits. Funded by people who chip in.</h2>
-              <p style={{ color: 'rgba(255,255,255,.78)', margin: 0, maxWidth: '62ch' }}>
-                Browser tools run on your device and have no limit at all. PowerPoint, ebook, PDF/A and password conversions run on our server, free, with a fair-use ceiling of 60 a month per connection. A one-off donation covers that server.
-              </p>
-            </div>
-            <Link to="/donate" className="btn btn-acid">♥ Donate →</Link>
+      <section className="section-tight">
+        <div className="container grid grid-2">
+          <div className="card">
+            <h3>{tools.length - serverCount} tools run in this tab</h3>
+            <p>Your file stays on your computer. Close the tab and it is gone.</p>
           </div>
+          <div className="card">
+            <h3>{serverCount} tools use our server</h3>
+            <p>They say so before you start. The file is sent securely, converted and deleted, with a fair-use limit of {PLAN_QUOTA.free} conversions a month.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container card card-ink row between" style={{ gap: '1.5rem', flexWrap: 'wrap' }}>
+          <div>
+            <h2 style={{ margin: 0 }}>Free because people chip in.</h2>
+            <p style={{ margin: '0.4rem 0 0' }}>No plans, no trials, no watermark. A donation unlocks nothing and pays for the server.</p>
+          </div>
+          <Link to="/donate" className="btn btn-acid">♥ Donate</Link>
         </div>
       </section>
 
@@ -152,35 +123,11 @@ export default function Home() {
       </div>
       )}
 
-      <section className="section" style={{ paddingBottom: '1rem' }}>
-        <div className="container">
-          <div className="card card-acid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.1fr) minmax(280px, 0.9fr)', gap: '2rem', alignItems: 'center' }}>
-            <div>
-              <span className="eyebrow">New · Privacy-first PDF Editor</span>
-              <h2 style={{ margin: '0.5rem 0 0.75rem' }}>Edit, sign and prepare PDFs without uploading them.</h2>
-              <p style={{ fontWeight: 600, maxWidth: '54ch' }}>
-                Add text, highlights, comments, signatures and fillable fields, reorder pages, delete pages, then download the result. Your original file stays unchanged in your browser.
-              </p>
-              <div className="row" style={{ gap: '0.6rem', flexWrap: 'wrap' }}>
-                <Link to="/tools/edit-pdf" className="btn btn-ink">Open the PDF editor</Link>
-                <Link to="/blog/edit/how-to-edit-a-pdf" className="btn">See how it works</Link>
-              </div>
-            </div>
-            <ToolShot slug="edit-pdf" compact caption="One local editor for annotations, fields, signatures and page work." />
-          </div>
-        </div>
-      </section>
-
       <section className="section">
         <div className="container">
           <div className="row between" style={{ alignItems: 'flex-end', marginBottom: '2rem' }}>
             <div>
-              <span className="eyebrow">Popular PDF tools</span>
-              <h2 style={{ margin: 0 }}>
-                {tools.length} tools.
-                <br />
-                One tab. No account.
-              </h2>
+              <h2 style={{ margin: 0 }}>Popular tools</h2>
             </div>
             <Link to="/tools" className="btn">
               All {tools.length} tools →
@@ -249,6 +196,7 @@ export default function Home() {
           <h2>Take it wherever you work.</h2>
           <div className="grid grid-2" style={{ marginTop: '2rem' }}>
             {[
+              ['PDF editor', 'Add text, highlights, signatures and fields, and reorder pages. Your file stays in your browser.', '/tools/edit-pdf', 'Open the PDF editor'],
               ['PDF tools', 'Everything a document needs: create, edit, fill in, organize, protect, black out private details, compare, convert. Browser tools never upload your file.', '/tools', 'Open the tools'],
               ['Chrome extension', 'One click on any page opens it in the page cleaner. Right-click a link or some highlighted text to send just that. It reads nothing until you click.', '/extensions/chrome', 'Get the extension'],
               ['WordPress plugin', 'Install the free plugin from WordPress.org. Add Print, Save as PDF and Email buttons, with no plugin account or API key.', '/wordpress', 'Get the plugin'],
@@ -260,6 +208,11 @@ export default function Home() {
                 <Link to={to} className="btn btn-sm btn-acid">
                   {cta}
                 </Link>
+                {to === '/tools/edit-pdf' && (
+                  <p style={{ margin: '0.75rem 0 0' }}>
+                    <Link to="/blog/edit/how-to-edit-a-pdf">How to edit a PDF</Link>
+                  </p>
+                )}
               </div>
             ))}
           </div>
