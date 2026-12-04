@@ -9,8 +9,9 @@
     <script>
       (function () {
         try {
-          var t = JSON.parse(localStorage.getItem('pxp:settings') || 'null');
-          t = t && t.theme;
+          // THEME_EPOCH in src/lib/store.ts: a choice saved before the dark default does not count
+          var s = JSON.parse(localStorage.getItem('pxp:settings') || 'null');
+          var t = s && s.themeEpoch === 2 ? s.theme : null;
           if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
         } catch (e) {}

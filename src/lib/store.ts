@@ -11,6 +11,8 @@ export type ThemeChoice = 'light' | 'dark' | 'system'
 export type Settings = {
   /** absent until the visitor picks one: the published default applies until then */
   theme?: ThemeChoice
+  /** which theme epoch the choice was made in; choices from an older epoch are ignored */
+  themeEpoch?: number
   defaultTextSize: 'S' | 'M' | 'L' | 'XL'
   defaultImageSize: 'full' | 'large' | 'small' | 'none'
   defaultPageSize: 'A4' | 'Letter'
@@ -47,10 +49,18 @@ const DEFAULT_SETTINGS: Settings = { defaultTextSize: 'M', defaultImageSize: 'la
 
 const isThemeChoice = (v: unknown): v is ThemeChoice => v === 'light' || v === 'dark' || v === 'system'
 
+/**
+ * Raise this to give every visitor the published default again. The dark desk became the default
+ * in epoch 2; light and system values saved before it (often by merely opening Settings) no longer count.
+ * index.html reads the same number before first paint, so keep the two in step.
+ */
+export const THEME_EPOCH = 2
+
 /** The theme this visitor picked, if any. Blocked or damaged storage means nothing was picked. */
 export const chosenTheme = (): ThemeChoice | undefined => {
-  const theme: unknown = read<Partial<Settings> | null>(KEYS.settings, null)?.theme
-  return isThemeChoice(theme) ? theme : undefined
+  const saved = read<Partial<Settings> | null>(KEYS.settings, null)
+  const theme: unknown = saved?.theme
+  return isThemeChoice(theme) && saved?.themeEpoch === THEME_EPOCH ? theme : undefined
 }
 
 export const effectiveTheme = (publishedDefault: ThemeChoice): ThemeChoice => chosenTheme() ?? publishedDefault
@@ -121,9 +131,13 @@ export const store = {
     )
   },
 
-  getSettings: (): Settings => ({ ...DEFAULT_SETTINGS, ...read<Partial<Settings> | null>(KEYS.settings, null), theme: chosenTheme() }),
+  getSettings: (): Settings => {
+    const theme = chosenTheme()
+    return { ...DEFAULT_SETTINGS, ...read<Partial<Settings> | null>(KEYS.settings, null), theme, themeEpoch: theme ? THEME_EPOCH : undefined }
+  },
   setSettings(patch: Partial<Settings>) {
-    const next = { ...store.getSettings(), ...patch }
+    const next: Settings = { ...store.getSettings(), ...patch }
+    if (next.theme) next.themeEpoch = THEME_EPOCH
     write(KEYS.settings, next)
     return next
   },
