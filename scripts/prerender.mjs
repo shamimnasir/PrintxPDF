@@ -32,7 +32,7 @@ const GUIDE_ART_FILES = {
 }
 const GUIDE_ART_TOOLS = {
   documents: ['edit-pdf', 'pdf-forms', 'pdf-reader', 'sign-pdf', 'merge-pdf', 'split-pdf', 'organize-pdf', 'rotate-pdf', 'delete-pages', 'extract-pages', 'crop-pdf', 'page-numbers', 'add-watermark', 'compare-pdf', 'repair-pdf'],
-  print: ['html-to-pdf', 'website-to-pdf'],
+  print: ['html-to-pdf'],
   conversion: ['image-converter', 'jpg-to-pdf', 'pdf-to-jpg', 'pdf-to-word', 'word-to-pdf', 'pdf-to-excel', 'excel-to-pdf', 'pdf-to-ppt', 'ppt-to-pdf', 'ebook-converter', 'epub-to-pdf', 'mobi-to-pdf', 'create-zip', 'extract-zip', 'pdf-to-pdfa', 'compress-pdf', 'compress-image', 'pdf-to-markdown', 'pdf-to-text'],
   scan: ['ocr-pdf', 'scan-to-pdf'], privacy: ['redact-pdf', 'protect-pdf', 'unlock-pdf', 'remove-metadata'], qr: ['qr-code'],
 }
