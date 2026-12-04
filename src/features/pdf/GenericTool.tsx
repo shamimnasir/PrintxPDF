@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
+import { PageStrip } from '../../components/ui/PageStrip'
 import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList } from '../../components/ui/ResultList'
 import { downloadBlob } from '../../lib/download'
@@ -370,6 +371,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
         )}
         <Dropzone accept={tool.accept} multiple={!!tool.multiple} onFiles={addFiles} label={tool.multiple ? 'Drop files here' : 'Drop a file here'} />
         <FileList files={files} onRemove={(i) => setFiles(files.filter((_, k) => k !== i))} onMove={tool.multiple ? move : undefined} />
+        {files[0] && <PageStrip file={files[0]} max={tool.multiple ? 1 : 3} />}
 
         {progress && busy && <ProgressBar value={progress.f} msg={progress.msg} />}
         {error && (
@@ -402,8 +404,25 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
               {fd.label}
               {fd.type === 'range' && <span className="mono"> · {opts[fd.key]}</span>}
             </label>
+            {tool.slug === 'compress-pdf' && fd.key === 'level' && fd.type === 'select' && (
+              <div className="choice-cards" role="radiogroup" aria-label={fd.label}>
+                {fd.options.map(([v, l]) => {
+                  const [title, detail] = l.split(' · ')
+                  return (
+                    <label key={v}>
+                      <input type="radio" name="level-card" checked={opts.level === v} onChange={() => setOpts({ ...opts, level: v })} />
+                      <span><strong>{title}</strong><small>{detail}</small></span>
+                    </label>
+                  )
+                })}
+              </div>
+            )}
             {fd.type === 'select' && (
-              <select id={fd.key} className="select" value={String(opts[fd.key])} onChange={(e) => setOpts({ ...opts, [fd.key]: e.target.value })}>
+              <select
+                id={fd.key}
+                className={tool.slug === 'compress-pdf' && fd.key === 'level' ? 'select sr-only' : 'select'}
+                tabIndex={tool.slug === 'compress-pdf' && fd.key === 'level' ? -1 : undefined}
+                value={String(opts[fd.key])} onChange={(e) => setOpts({ ...opts, [fd.key]: e.target.value })}>
                 {fd.options.map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
