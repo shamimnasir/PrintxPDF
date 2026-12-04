@@ -1,31 +1,118 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { PLAN_LABEL } from '../../lib/api'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { TOOLS, CATEGORY_LABEL, MENUS } from '../../features/pdf/toolsMeta'
+import { TOOLS, MENUS } from '../../features/pdf/toolsMeta'
 import { TOOL_ALIASES } from '../../content/toolAliases'
 import { useUser } from '../../features/account/useUser'
 import { applyTheme, store } from '../../lib/store'
 import { dismissAnnouncement, getAnnouncementSnapshot, getThemeSnapshot, subscribeAnnouncement, subscribeTheme } from './headerState'
 import { Logo } from './Logo'
+import { MegaMenu } from './MegaMenu'
 import { useSiteConfig } from '../../admin/useSiteConfig'
 import { LANGUAGE_DIRECTORY, LANGUAGE_ROUTES, localizedGuidePath } from '../../content/localizedGuideRoutes'
 import { CommandPalette, openToolSearch } from '../ui/CommandPalette'
 
-/** Menus list the first few tools of each category; the category page lists the rest. */
-const MENU_PER_CATEGORY = 6
+/** Above this width the menus open on hover as panels; at or below it they live in the burger sheet. */
+const DESKTOP = '(min-width: 1101px)'
+const isDesktop = () => typeof window !== 'undefined' && window.matchMedia(DESKTOP).matches
 
-function NavMenu({ label, children, id, open, setOpen, wide }: { label: string; id: string; children: React.ReactNode; open: string | null; setOpen: (v: string | null) => void; wide?: boolean }) {
+type MenuControl = {
+  open: string | null
+  setOpen: (id: string | null) => void
+  closeIf: (id: string) => void
+  onNavigate: () => void
+  /** true while a pointer is pressed on a menu button, so the menu losing focus to it stays put until the click swaps them */
+  pressing: () => boolean
+  setPressing: (on: boolean) => void
+}
+
+function Caret() {
+  return (
+    <svg className="nav-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+      <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/**
+ * One header menu. A mouse opens it by hovering; a tap, a click without a mouse, Enter or Space
+ * toggle it. Pointer events carry the pointer type, so a tap is never read as a hover followed by
+ * a click that closes it again. Escape returns focus to the button, and focus leaving closes it.
+ */
+function NavMenu({ label, id, children, panel, className = '', control }: { label: string; id: string; children: React.ReactNode; panel?: boolean; className?: string; control: MenuControl }) {
+  const { open, setOpen, closeIf, onNavigate, pressing, setPressing } = control
   const isOpen = open === id
+  const btn = useRef<HTMLButtonElement>(null)
+  const pointer = useRef('')
+  const leave = useRef<number | undefined>(undefined)
+  const hover = (e: React.PointerEvent) => e.pointerType === 'mouse' && isDesktop()
+  useEffect(() => () => window.clearTimeout(leave.current), [])
   return (
     <div
-      className={`nav-item ${isOpen ? 'open' : ''}`}
-      onMouseEnter={() => setOpen(id)}
-      onMouseLeave={() => setOpen(null)}
+      className={`nav-item${panel ? ' has-panel' : ''}${isOpen ? ' open' : ''}${className ? ` ${className}` : ''}`}
+      onPointerEnter={(e) => {
+        if (!hover(e)) return
+        window.clearTimeout(leave.current)
+        setOpen(id)
+      }}
+      onPointerLeave={(e) => {
+        if (!hover(e)) return
+        window.clearTimeout(leave.current)
+        leave.current = window.setTimeout(() => closeIf(id), 140)
+      }}
+      onBlur={(e) => {
+        // closing here when another menu's button is being pressed would move that button out
+        // from under the finger before its click lands; the click swaps the two instead
+        if (pressing() || e.currentTarget.contains(e.relatedTarget as Node | null)) return
+        closeIf(id)
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !isOpen) return
+        e.stopPropagation()
+        setOpen(null)
+        btn.current?.focus()
+      }}
     >
-      <button className="nav-btn" onClick={() => setOpen(isOpen ? null : id)} aria-expanded={isOpen}>
-        {label} <span aria-hidden>▾</span>
+      <button
+        ref={btn}
+        type="button"
+        className="nav-btn"
+        aria-expanded={isOpen}
+        aria-controls={`menu-${id}`}
+        onPointerDown={(e) => {
+          pointer.current = e.pointerType
+          setPressing(true)
+          // a press that never becomes a click (a scroll, a drag away) must not leave this set;
+          // after a tap the browser moves focus just after the finger lifts, hence the delay
+          const done = new AbortController()
+          const release = () => {
+            done.abort()
+            window.setTimeout(() => setPressing(false), e.pointerType === 'mouse' ? 0 : 400)
+          }
+          window.addEventListener('pointerup', release, { signal: done.signal })
+          window.addEventListener('pointercancel', release, { signal: done.signal })
+        }}
+        onClick={() => {
+          // a mouse click on a menu that hovering already opened must not close it
+          const mouse = pointer.current === 'mouse' && isDesktop()
+          pointer.current = ''
+          setPressing(false)
+          const opening = mouse || !isOpen
+          setOpen(opening ? id : null)
+          // in the sheet, closing the section above can carry this button off the top
+          if (opening && !isDesktop()) requestAnimationFrame(() => btn.current?.scrollIntoView({ block: 'nearest' }))
+        }}
+      >
+        {label} <Caret />
       </button>
-      <div className={`nav-menu ${wide ? 'wide' : ''}`}>
+      <div
+        id={`menu-${id}`}
+        className={`nav-menu${panel ? ' mega' : ''}`}
+        tabIndex={-1}
+        onClick={(e) => {
+          if ((e.target as Element).closest('a')) onNavigate()
+        }}
+      >
         {children}
       </div>
     </div>
@@ -34,14 +121,46 @@ function NavMenu({ label, children, id, open, setOpen, wide }: { label: string; 
 
 export function Header() {
   const loc = useLocation()
-  const [openState, setOpenState] = useState<{ id: string | null; path: string }>({ id: null, path: loc.pathname })
+  // both are tied to the path they were opened on, so a route change closes them
+  const [openState, setOpenState] = useState<{ id: string | null; path: string; swap: boolean }>({ id: null, path: loc.pathname, swap: false })
   const open = openState.path === loc.pathname ? openState.id : null
-  const setOpen = (id: string | null) => setOpenState({ id, path: loc.pathname })
+  // moving from one open menu straight to another swaps the panel without replaying the entrance
+  const setOpen = (id: string | null) => setOpenState({ id, path: loc.pathname, swap: Boolean(id && open && id !== open) })
+  const closeIf = (id: string) => setOpenState((s) => (s.id === id ? { ...s, id: null, swap: false } : s))
   const [menuState, setMenuState] = useState<{ open: boolean; path: string }>({ open: false, path: loc.pathname })
   const menu = menuState.path === loc.pathname && menuState.open
   const setMenu = (value: boolean) => setMenuState({ open: value, path: loc.pathname })
+  const pressing = useRef(false)
+  const control: MenuControl = {
+    open,
+    setOpen,
+    closeIf,
+    pressing: () => pressing.current,
+    setPressing: (on) => {
+      pressing.current = on
+    },
+    onNavigate: () => {
+      setOpen(null)
+      setMenu(false)
+    },
+  }
   const user = useUser()
   const ref = useRef<HTMLDivElement>(null)
+  const burger = useRef<HTMLButtonElement>(null)
+
+  // a tap or click anywhere outside the header closes an open menu and the burger sheet
+  const anyOpen = Boolean(open) || menu
+  useEffect(() => {
+    if (!anyOpen) return
+    const away = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpenState((s) => ({ ...s, id: null, swap: false }))
+        setMenuState((s) => ({ ...s, open: false }))
+      }
+    }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [anyOpen])
   const dark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => false)
   const cfg = useSiteConfig()
   const annOpen = useSyncExternalStore(subscribeAnnouncement, getAnnouncementSnapshot, () => true)
@@ -106,68 +225,41 @@ export function Header() {
           </div>
         </div>
       )}
-      <header className={`header ${menu ? 'menu-open' : ''}`}>
+      <header
+        className={`header ${menu ? 'menu-open' : ''}`}
+        onKeyDown={(e) => {
+          // a menu handles its own Escape first; this one closes the burger sheet
+          if (e.key !== 'Escape' || !menu) return
+          setMenu(false)
+          burger.current?.focus()
+        }}
+      >
       <div className="container header-inner">
         <Link to="/" className="logo" aria-label={`${cfg.site.name} home`}>
           <Logo name={cfg.site.name} />
         </Link>
 
-        <nav id="main-nav" className="nav" aria-label="Main">
+        <nav id="main-nav" className={`nav${openState.swap ? ' is-swapping' : ''}`} aria-label="Main">
           {MENUS.map((m) => (
-            <NavMenu key={m.id} label={m.label} id={m.id} open={open} setOpen={setOpen} wide>
-              {m.categories.map((c) => {
-                const inCat = visible.filter((t) => t.category === c)
-                if (!inCat.length) return null
-                return (
-                  <div key={c} style={{ breakInside: 'avoid' }}>
-                    <div className="menu-title">{CATEGORY_LABEL[c]}</div>
-                    {inCat.slice(0, MENU_PER_CATEGORY).map((t) => (
-                      <Link key={t.slug} to={`/tools/${t.slug}`}>
-                        {t.name}
-                      </Link>
-                    ))}
-                    {inCat.length > MENU_PER_CATEGORY && (
-                      <Link to={`/tools/category/${c}`} className="menu-more">
-                        All {inCat.length} →
-                      </Link>
-                    )}
-                  </div>
-                )
-              })}
-              {(() => {
-                const aliases = TOOL_ALIASES.filter((alias) => {
+            <NavMenu key={m.id} label={m.label} id={m.id} control={control} panel>
+              <MegaMenu
+                categories={m.categories}
+                tools={visible}
+                aliases={TOOL_ALIASES.filter((alias) => {
                   const base = toolBySlug.get(alias.baseSlug)
                   return Boolean(base && !cfg.tools.hidden.includes(base.slug) && m.categories.includes(base.category))
-                })
-                if (!aliases.length) return null
-                return (
-                  <div style={{ breakInside: 'avoid' }}>
-                    <div className="menu-title">Popular searches</div>
-                    {aliases.map((alias) => (
-                      <Link key={alias.slug} to={`/tools/${alias.slug}`}>
-                        {alias.name}
-                      </Link>
-                    ))}
-                  </div>
-                )
-              })()}
-              {m.id === 'pdf' && (
-                <div style={{ breakInside: 'avoid' }}>
-                  <div className="menu-title">Learn</div>
-                  <Link to="/blog">Guides</Link>
-                  <Link to="/tools">All tools →</Link>
-                </div>
-              )}
+                })}
+              />
             </NavMenu>
           ))}
-          <NavMenu label="Website Tools" id="site" open={open} setOpen={setOpen}>
+          <NavMenu label="Website Tools" id="site" control={control}>
             <Link to="/print">Print any web page</Link>
             <Link to="/extensions/chrome">Chrome extension</Link>
             <Link to="/website-button">Print & PDF button for your site</Link>
             <Link to="/wordpress">WordPress plugin</Link>
             <Link to="/api">PDF API</Link>
           </NavMenu>
-          <NavMenu label={currentLanguage?.shortName || 'En'} id="language" open={open} setOpen={setOpen}>
+          <NavMenu label={currentLanguage?.shortName || 'En'} id="language" control={control} className="nav-lang">
             <div className="menu-title">Browse guides</div>
             <Link to="/" lang="en" aria-label="English guides">En</Link>
             {LANGUAGE_DIRECTORY.map((language) => language.active ? (
@@ -189,20 +281,27 @@ export function Header() {
               </span>
             ))}
           </NavMenu>
-          <NavLink to="/donate" className="nav-btn nav-donate">
-            ♥ Donate
+          {/* the bar's Donate link is hidden behind the burger, so the sheet carries its own */}
+          <NavLink to="/donate" className="nav-btn nav-sheet-link">
+            <span className="heart" aria-hidden="true">♥</span> Donate
           </NavLink>
         </nav>
 
         <div className="header-right">
           <button className="search-trigger" onClick={openToolSearch} aria-label="Search tools" title="Search tools (Ctrl+K)">
-            <span aria-hidden="true">⌕</span>
-            <span className="search-label">Search tools</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              <path d="m10.5 10.5 3.25 3.25" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+            <span className="search-label">Search</span>
             <kbd>⌘K</kbd>
           </button>
           <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle theme">
             {dark ? '☀' : '☾'}
           </button>
+          <NavLink to="/donate" className="nav-donate">
+            <span className="heart" aria-hidden="true">♥</span> Donate
+          </NavLink>
           {user ? (
             <>
               <Link to="/account" className="btn btn-sm hide-mobile">
@@ -230,8 +329,14 @@ export function Header() {
               </Link>
             </>
           )}
-          <button className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu} aria-controls="main-nav">
-            ≡
+          <button ref={burger} className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu} aria-controls="main-nav">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+              {menu ? (
+                <path d="m4.5 4.5 9 9m0-9-9 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              ) : (
+                <path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+              )}
+            </svg>
           </button>
         </div>
       </div>
