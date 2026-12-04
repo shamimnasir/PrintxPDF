@@ -422,5 +422,6 @@ They have NO OCR, NO PDF to Word/Excel/PowerPoint, NO PDF/A, NO ebooks, nothing 
   long CTA button ran off a phone screen; fixed with `.btn-wrap` and rechecked on those 13.
 - Also fixed on the way: the prerender `$&` replacement bug (React #418 on /tools/curl-to-fetch).
 - Merged `fix-web-print-guides-content` (also open as PR 1 against main).
-- Not pushed or deployed. Donations need `wrangler deploy`; existing Stripe subscriptions must be
-  cancelled in Stripe.
+- Released: PRs 2 and 3 merged into main (da38e14), Vercel deployed it, Worker deployed as
+  version fad5c83b. Live /donate hands off to Stripe Checkout (checked without paying).
+- Still open: existing Stripe subscriptions must be cancelled in Stripe.
