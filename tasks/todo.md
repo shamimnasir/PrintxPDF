@@ -440,3 +440,4 @@ Steps: `docs/superpowers/plans/2026-12-04-light-table.md`.
 - [ ] 7. Tools index as drawers
 - [ ] 8. Full verification, record, ask before release
 - [ ] Organized header menu (added 2026-12-04: keep every link for SEO, less clutter; runs after the theme task)
+- [ ] New PX logo everywhere (added 2026-12-05; runs before the menu task)

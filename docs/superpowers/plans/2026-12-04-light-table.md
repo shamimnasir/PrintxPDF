@@ -1043,3 +1043,30 @@ Owner's request, 2026-12-04: keep the menus because removing them might harm SEO
 - In a real browser (a Playwright script in a temporary directory is fine) at 1101, 1280, 1440 and 390: open each menu, screenshot it, confirm the panel is inside the window and nothing scrolls sideways; press Tab, Enter, Escape.
 - `npm test`, `npx tsc --noEmit -p tsconfig.app.json`, `npm run lint`.
 - Commit: `git commit -m "Organize the header menus into panels"`
+
+---
+
+### Task 10: New logo everywhere (runs after Task 2, before Task 9)
+
+Owner, 2026-12-05: "the current logo looks amature. Use the new logo attached everywhere on the site."
+
+Source art supplied by the owner (copy both into docs/design/logo/ and commit them):
+- docs/design/logo/logo-lockup.webp : horizontal lockup, "PX" monogram with an orange slash, then the word "PrintXPDF", dark on white.
+- docs/design/logo/logo-appicon.webp : app icon, white PX with the orange slash on a near-black rounded square.
+
+**Vectorize faithfully.** Redraw both as SVG paths that match the art, do not substitute a font or "improve" the design. No <text> elements in any logo file. Verify by rendering your SVG at the source size in a real browser (Playwright) and comparing against the source: produce an overlay or difference image, look at it, and refine until edges agree to within a few pixels. Sample the exact dark and orange colours from the art. You may use a tracing library from a temporary directory outside the repo only if it is already available; install nothing into the project.
+
+**Where it goes**
+- Site header and footer: the full lockup as inline SVG, letters in currentColor (light on the dark desk, dark in daylight and on paper), the slash always the logo orange. Replaces src/components/layout/BrandMark.tsx and Wordmark.tsx output. The admin panel can change site.name: when the name is not PrintxPDF (compare case-insensitively), show the mark followed by the name as text. Keep the link's aria-label and every link. Must fit the header at 390px and 1101px.
+- public/favicon.svg (app icon), public/favicon.ico (16, 32, 48), public/favicon-48.png, public/apple-touch-icon.png (180, full-bleed background, since the OS rounds it), plus 192 and 512 PNG icons listed in public/site.webmanifest, whose theme and background colours should suit the new design. The JSON-LD logo URL in scripts/prerender.mjs stays the same URL.
+- Chrome extension: extension/icons (16, 32, 48, 128), the popup header, promo tiles (scripts/build-promo-tiles.mjs), then rebuild public/downloads/printxpdf-chrome-extension.zip with the repo's build script.
+- WordPress plugin: wordpress-plugin/assets icons and banners, any icon inside wordpress-plugin/printxpdf/assets that shows the old mark, then rebuild public/downloads/printxpdf-wordpress-plugin.zip.
+- Anywhere else the old mark or old wordmark appears: search for BrandMark, Wordmark, the old colours #2b5bff and #ff3b1f used as logo parts, inline copies of the old mark's path "M18 10h22l10 10v34H18z" (also in worker/, extension/, wordpress-plugin/, src/admin, print or PDF output, the website button). List in your report anything you decided to leave and why. Store screenshots that need a live capture may be left, but list them.
+
+**Do not change** the text name "PrintxPDF" in copy, titles, descriptions, schema or alt text. Remove CSS that only served the old mark.
+
+**Check:** npm test, npx tsc --noEmit -p tsconfig.app.json, npm run lint, npm run build, then
+node scripts/seo-snapshot.mjs write audit/seo-after.json && node scripts/seo-snapshot.mjs diff audit/seo-before.json audit/seo-after.json
+(expect no differences). Screenshot header and footer, desk and daylight, at 1280 and 390, and the favicon at 16 and 32; save them under docs/design/logo/logo-shots/ and name them in the report.
+
+**Commit:** "Use the new PX logo everywhere"
