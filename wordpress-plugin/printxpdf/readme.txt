@@ -4,7 +4,7 @@ Tags: print, pdf, print button, printer friendly, email
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,11 @@ Yes. Every public post type appears as a checkbox on the settings screen.
 
 == Changelog ==
 
+= 1.0.1 =
+* New PrintxPDF logo on the plugin directory icon and banners.
+* The printxpdf.com page that "Save as PDF" opens has a new look. That change lives on the website, not in this plugin.
+* No change to the buttons, the settings screen or what the plugin does. The buttons keep their neutral black-and-white styling so they suit any theme.
+
 = 1.0.0 =
 * First release.
 * Print, Save as PDF and Email buttons.
@@ -119,6 +124,9 @@ Yes. Every public post type appears as a checkbox on the settings screen.
 * Uninstall removes the plugin's single option.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+New logo and directory artwork. No functional changes, and your settings are kept.
 
 = 1.0.0 =
 First release.

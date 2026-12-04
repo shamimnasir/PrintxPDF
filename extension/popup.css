@@ -1,18 +1,28 @@
-/* PrintxPDF popup — mirrors the site's "Studio" tokens (src/index.css). */
+/* PrintxPDF popup: the site's "Light table" (src/design/table.css), a paper sheet on a dark desk.
+   No web fonts: an extension page must not fetch anything, so the faces below are used only
+   when installed locally, and the system stacks carry the same feel otherwise. */
 :root {
-  --bg: #f6f8fb;
-  --card: #ffffff;
-  --ink: #0f172a;
-  --line: #e3e8ef;
-  --muted: #64748b;
-  --acid: #2b5bff;
-  --acid-2: #1f48d6;
-  --radius: 12px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
-  --shadow-acid: 0 8px 24px rgba(43, 91, 255, 0.25);
-  --focus-ring: 0 0 0 4px rgba(43, 91, 255, 0.25);
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --desk: #101c19;
+  --desk-grid: rgba(244, 241, 234, 0.045);
+  --sheet: #fffdf8;
+  --sheet-2: #f6f2e8;
+  --ink: #1c1b18;
+  --soft: #656157;
+  --rule: #e6e1d5;
+  --link: #a63f15;
+  --acid: #ff7a45;
+  --acid-2: #ff6a2e;
+  --acid-fg: #231007;
+  --alarm: #b3261e;
+  --alarm-bg: #fdf0ee;
+  --alarm-line: #f3c9c3;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-acid: 0 10px 22px -12px rgba(255, 122, 69, 0.7);
+  --focus-ring: 0 0 0 3px var(--link);
+  --font: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   color-scheme: light;
 }
 
@@ -20,11 +30,20 @@
   box-sizing: border-box;
 }
 
+/* .btn sets display:flex, which would otherwise beat the hidden attribute popup.js toggles */
+[hidden] {
+  display: none !important;
+}
+
 body {
   width: 300px;
   margin: 0;
   padding: 12px;
-  background: var(--bg);
+  background-color: var(--desk);
+  background-image:
+    linear-gradient(var(--desk-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--font);
   font-size: 13px;
@@ -32,9 +51,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* the sheet of paper everything sits on */
 .card {
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--sheet);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 14px;
@@ -48,31 +67,34 @@ body {
 }
 .logo {
   display: block;
+  color: var(--ink);
 }
 
 .tagline {
-  margin: 8px 0 12px;
-  color: var(--muted);
-  font-size: 12px;
+  margin: 9px 0 12px;
+  color: var(--soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 /* ---------- current tab ---------- */
 .target {
   margin: 0 0 10px;
   padding: 7px 9px;
-  background: #f6f8fb;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--muted);
+  background: var(--sheet-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  color: var(--soft);
   font-size: 11.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .target.blocked {
-  color: #b42318;
-  background: #fef3f2;
-  border-color: #fecdc9;
+  color: var(--alarm);
+  background: var(--alarm-bg);
+  border-color: var(--alarm-line);
   /* the "why this tab is off limits" sentence has to be readable, not clipped */
   white-space: normal;
   overflow: visible;
@@ -87,9 +109,9 @@ body {
   gap: 7px;
   width: 100%;
   padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--rule);
+  background: var(--sheet);
   color: var(--ink);
   font: inherit;
   font-weight: 600;
@@ -101,6 +123,7 @@ body {
 }
 .btn:hover:not(:disabled) {
   transform: translateY(-1px);
+  background: var(--sheet-2);
   box-shadow: var(--shadow-sm);
 }
 .btn:active:not(:disabled) {
@@ -115,21 +138,28 @@ body {
   cursor: not-allowed;
 }
 
+/* the one orange thing on the sheet */
 .btn-primary {
   background: var(--acid);
   border-color: var(--acid);
-  color: #ffffff;
+  color: var(--acid-fg);
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--acid-2);
   border-color: var(--acid-2);
   box-shadow: var(--shadow-acid);
 }
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--acid-fg);
+}
 
 .row {
   display: flex;
   gap: 8px;
   margin-top: 8px;
+}
+.row .btn + .btn {
+  margin-top: 0;
 }
 .row .btn {
   padding: 8px 5px;
@@ -144,14 +174,16 @@ body {
   margin: 10px 0 0;
   overflow-wrap: anywhere;
   padding: 8px 10px;
-  border-radius: 8px;
-  background: rgba(43, 91, 255, 0.08);
-  color: var(--acid-2);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--acid);
+  background: var(--sheet-2);
+  color: var(--ink);
   font-size: 11.5px;
 }
 .status.error {
-  background: #fef3f2;
-  color: #b42318;
+  border-left-color: var(--alarm);
+  background: var(--alarm-bg);
+  color: var(--alarm);
 }
 
 /* ---------- preference ---------- */
@@ -160,7 +192,7 @@ body {
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  color: var(--muted);
+  color: var(--soft);
   font-size: 12px;
   cursor: pointer;
 }
@@ -171,7 +203,7 @@ body {
   width: 14px;
   height: 14px;
   margin: 0;
-  accent-color: var(--acid);
+  accent-color: var(--link);
   cursor: pointer;
 }
 
@@ -183,17 +215,22 @@ body {
   gap: 8px;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
   font-size: 11px;
-  color: var(--muted);
+  color: var(--soft);
 }
 .foot a {
-  color: var(--acid);
+  color: var(--link);
   font-weight: 600;
   text-decoration: none;
 }
 .foot a:hover {
   text-decoration: underline;
+}
+.foot a:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--focus-ring);
 }
 .shortcut {
   padding: 0;
@@ -211,6 +248,6 @@ body {
 }
 
 .shortcut:hover {
-  color: var(--acid);
+  color: var(--link);
   text-decoration: underline;
 }

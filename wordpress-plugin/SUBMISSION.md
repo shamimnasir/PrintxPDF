@@ -6,8 +6,50 @@ https://wordpress.org/plugins/printxpdf/. SVN trunk was committed as revision 37
 and version 1.0.0 was tagged as revision 3728877. The listing currently serves version
 1.0.0 and reports fewer than 10 active installations.
 
-`node scripts/build-wp-plugin.mjs` builds the review package at
-`dist-wp/printxpdf-wordpress-plugin-v1.0.0.zip` and copies the website download.
+`node scripts/build-wp-plugin.mjs` builds the package at
+`dist-wp/printxpdf-wordpress-plugin-v<version>.zip` and copies the website download.
+
+## Release 1.0.1: ready, not yet published
+
+Version 1.0.1 is prepared in this repository and has **not** been committed to SVN.
+`Version: 1.0.1` in `printxpdf/printxpdf.php`, the `PRINTXPDF_VERSION` constant,
+`Stable tag: 1.0.1` in `printxpdf/readme.txt` and the POT header all agree, and
+`readme.txt` carries a 1.0.1 changelog and upgrade notice.
+
+What changed: the new PX logo on the directory icon and banners. The plugin's PHP, CSS and
+JS are unchanged; the front-end buttons keep their neutral black-and-white styling, and the
+settings screen keeps WordPress's own admin blue, which is WordPress's colour, not ours.
+
+What goes where:
+
+| Destination | Source in this repository |
+| --- | --- |
+| SVN `trunk/` | `wordpress-plugin/printxpdf/` (the contents, not the folder) |
+| SVN `tags/1.0.1/` | a copy of `trunk/`, made by `svn copy` after trunk is committed |
+| SVN `assets/` | `wordpress-plugin/assets/`: `icon-128x128.png`, `icon-256x256.png`, `banner-772x250.png`, `banner-1544x500.png`, `screenshot-1.png`, `screenshot-2.png`, `screenshot-3.png` |
+
+The three screenshots show WordPress itself (Twenty Twenty-Five and wp-admin), not the
+printxpdf.com design, so they did not need refreshing. The icon and banners already carry
+the new logo.
+
+To publish, run this on your own Mac from the repository root:
+
+```sh
+bash wordpress-plugin/release-1.0.1.sh
+```
+
+It checks that `svn` is installed (and prints `brew install subversion` if not), validates
+the plugin with `scripts/build-wp-plugin.mjs`, checks out the SVN repository into a temporary
+folder, rsyncs `trunk/` and `assets/`, adds new files and removes deleted ones, sets
+`svn:mime-type image/png` on every PNG in `assets/`, shows `svn status`, and waits for you to
+type `yes`. Then it commits trunk and assets, runs `svn copy trunk tags/1.0.1`, and commits
+the tag. svn asks for the username `affglad` and the SVN password itself; the script never
+handles the password and passes `--no-auth-cache`, so you are asked once per commit. It
+refuses to run if `tags/1.0.1` already exists.
+
+The ZIP `dist-wp/printxpdf-wordpress-plugin-v1.0.1.zip` is not uploaded anywhere for a
+release: WordPress.org builds its own download from the SVN tag. The same file is copied to
+`public/downloads/printxpdf-wordpress-plugin.zip` for the website's manual-download link.
 
 ---
 
@@ -97,11 +139,11 @@ node scripts/build-wp-plugin.mjs        # must exit 0, with no --draft
 
 Produces:
 
-- `dist-wp/printxpdf-wordpress-plugin-v1.0.0.zip` — the file you upload
+- `dist-wp/printxpdf-wordpress-plugin-v1.0.1.zip`: the reviewable package (1.0.0 was the file uploaded for review)
 - `public/downloads/printxpdf-wordpress-plugin.zip` — copy for the website
 
 The archive contains exactly one top-level directory, `printxpdf/`. Confirm with
-`unzip -l dist-wp/printxpdf-wordpress-plugin-v1.0.0.zip`.
+`unzip -l dist-wp/printxpdf-wordpress-plugin-v1.0.1.zip`.
 
 Do **not** put icons, banners or screenshots in this ZIP. They go in SVN `assets/`.
 
@@ -198,6 +240,8 @@ initial-release commit or tag; use the later-version process below for future up
 2. Add a `== Changelog ==` entry and an `== Upgrade Notice ==` entry.
 3. `node scripts/build-wp-plugin.mjs` — it fails if the two versions disagree.
 4. `rsync` into `trunk/`, commit, then `svn copy trunk tags/<version>` and commit.
+   `wordpress-plugin/release-1.0.1.sh` does this step for 1.0.1; copy it and change
+   `VERSION` for the next release.
 
 Commit releases, not work in progress: Guideline 14 asks you not to use SVN as a
 development repository. Readme-only and artwork-only changes do not need a version bump.
