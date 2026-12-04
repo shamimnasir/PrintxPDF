@@ -126,8 +126,9 @@ the address of one tab, only after you click, and only until you navigate away.
 That is why Chrome never warns you that this extension can "read and change all
 your data on all websites". It cannot.
 
-The cleaning itself happens on printxpdf.com, in your own browser. No document is
-uploaded to a server.
+The cleaning itself happens on printxpdf.com, in your own browser. To read the article,
+the page's web address is fetched through a proxy (ours first, a public one as a fallback),
+so the proxy sees that address. Your edits and screenshots are never uploaded.
 
 Privacy policy: https://printxpdf.com/extension-privacy
 ```
