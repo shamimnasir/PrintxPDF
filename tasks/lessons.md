@@ -182,3 +182,10 @@
 - Run `git status -sb` (and `git fetch`) before a large change, not after. This session built a
   whole phase on a checkout 197 commits behind origin/main, which only surfaced when the bundle
   size did not match the live site.
+- `String.replace(str, template)` reads `$&`, `$'` and `` $` `` in the replacement as patterns.
+  The prerender spliced page HTML in with a template string, so the curl-to-fetch page text
+  `$'...'` (escaped to `$&#x27;`) became a copy of `<div id="root"></div>` and React threw #418 on
+  hydration. Splice untrusted text with a function replacer: `.replace(x, () => html)`.
+- One reused Playwright tab for thousands of page loads will eventually crash, and then every
+  later route reports load-failed. The layout audit now opens a fresh tab every 200 routes and
+  retries once after a crash.

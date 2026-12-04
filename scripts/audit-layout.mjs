@@ -88,9 +88,18 @@ for (const view of VIEWS) {
     colorScheme: 'light',
     ...(view.name === 'phone' ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}),
   })
-  const page = await ctx.newPage()
+  // One tab for thousands of navigations eventually runs out of memory and crashes, and a crashed
+  // tab fails every route after it. Start a fresh tab every so often and after any crash.
+  let page = await ctx.newPage()
+  let sinceFresh = 0
+  const freshPage = async () => {
+    await page.close().catch(() => {})
+    page = await ctx.newPage()
+    sinceFresh = 0
+  }
 
   for (const route of routes) {
+    if (++sinceFresh > 200) await freshPage()
     const errors = []
     const failed = []
     const onError = (e) => errors.push(e.message)
@@ -111,9 +120,24 @@ for (const view of VIEWS) {
       // Do not wait for load or networkidle: third-party ads and analytics can delay both long
       // after the initial document is usable. Deferred app scripts have run by DOMContentLoaded;
       // the short settling window lets hydration update the server-rendered page before inspection.
-      await page.goto(`${BASE}${route}`, { waitUntil: 'domcontentloaded', timeout: 20000 })
-      await page.waitForTimeout(100)
-      const r = await page.evaluate(inspect)
+      const visit = async () => {
+        await page.goto(`${BASE}${route}`, { waitUntil: 'domcontentloaded', timeout: 20000 })
+        await page.waitForTimeout(100)
+        return page.evaluate(inspect)
+      }
+      let r
+      try {
+        r = await visit()
+      } catch (e) {
+        if (!/crash/i.test(e.message)) throw e
+        // a crash can be the tab's, not the page's: retry once in a new tab before reporting it
+        await freshPage()
+        page.on('pageerror', onError)
+        page.on('console', onConsole)
+        page.on('response', onResponse)
+        page.on('requestfailed', onRequestFailed)
+        r = await visit()
+      }
 
       if (r.overflow) {
         const w = r.overflow.worst

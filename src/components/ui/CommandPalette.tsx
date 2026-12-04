@@ -21,6 +21,13 @@ export function CommandPalette() {
   const list = useRef<HTMLUListElement>(null)
   const navigate = useNavigate()
   const tools = useVisibleTools()
+  const show = (next: boolean) => {
+    if (next) {
+      setQ('')
+      setActive(0)
+    }
+    setOpen(next)
+  }
   const favs = useFavourites()
   const recent = useRecentTools()
 
@@ -29,13 +36,13 @@ export function CommandPalette() {
       const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
       if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpen((o) => !o)
+        show(!open)
       } else if (e.key === '/' && !typing && !open) {
         e.preventDefault()
-        setOpen(true)
+        show(true)
       }
     }
-    const onOpen = () => setOpen(true)
+    const onOpen = () => show(true)
     window.addEventListener('keydown', onKey)
     window.addEventListener(OPEN_EVENT, onOpen)
     return () => {
@@ -46,8 +53,6 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (!open) return
-    setQ('')
-    setActive(0)
     const t = setTimeout(() => input.current?.focus(), 0)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -70,7 +75,6 @@ export function CommandPalette() {
   }, [q, tools, favs, recent, bySlug])
   const flat = sections.flatMap((s) => s.items)
 
-  useEffect(() => setActive(0), [q])
   useEffect(() => {
     list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' })
   }, [active])
@@ -102,7 +106,10 @@ export function CommandPalette() {
           <input
             ref={input}
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setQ(e.target.value)
+              setActive(0)
+            }}
             onKeyDown={onKeyDown}
             placeholder={`Search ${tools.length} tools…`}
             aria-label="Search tools"

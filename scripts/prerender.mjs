@@ -184,8 +184,9 @@ function pageHtml(shell, { route, title, description, canonical, keywords, schem
     .replace(/<html([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\s*data-design="[^"]*"/, '').replace(/\s*lang="[^"]*"/, '').replace(/\s*dir="[^"]*"/, '')} lang="${esc(lang)}"${dir === 'rtl' ? ' dir="rtl"' : ''} data-design="${DESIGN}">`)
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
-    .replace('</head>', `  ${fontLink}${configScript}${head}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`)
+    // function replacers: a "$&" or "$'" in page text must not be read as a replacement pattern
+    .replace('</head>', () => `  ${fontLink}${configScript}${head}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${bodyHtml}</div>`)
 }
 
 async function writeRoute(route, html) {
