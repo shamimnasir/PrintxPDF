@@ -7,24 +7,34 @@ is; this file explains how to change it without breaking things that have broken
 
 ```bash
 npm run dev            # vite, port 5179
-npm run build          # gen-seo -> tsc -> vite -> ssr build -> prerender. 238 static pages.
-npm test               # 137 tests
+npm run build          # gen-seo -> tsc -> vite -> ssr build -> prerender. 2,171 static pages.
+npm test               # 480 tests
 npm run lint           # oxlint
 npx tsc --noEmit -p tsconfig.app.json
 
-cd worker && npm test  # 67 tests, Worker only
+cd worker && npm test  # 71 tests, Worker only
 cd worker && npx tsc --noEmit
 ```
 
 Audits need a built `dist/`. `audit:layout` serves it itself; the others need a server on 4175
-(`npx serve dist -l 4175`):
+(`npx serve dist -l 4175`, or `npx vite preview --port 4175`). Neither copies Vercel's
+`cleanUrls`: `vite preview` answers `/tools/x` without a trailing slash with the home page's
+HTML, so a page that looks wrong only there is not a bug in the site.
 
 ```bash
 npm run audit:site     # static: links, assets, sitemap, schema. Fast.
 npm run audit:layout   # every route in a real browser, desktop and phone. A few minutes.
 npm run audit:tools    # all 44 tools with real files, output verified. ~6 min.
-npm run audit:features # 21 end-to-end journeys. Runs against production by default.
+npm run audit:features # 22 end-to-end journeys. Runs against production by default;
+                       # AUDIT_BASE=http://localhost:4175 for a local build.
+node scripts/audit-contrast.mjs   # text against its real background, desk and daylight.
+node scripts/seo-snapshot.mjs write audit/seo-before.json   # before a redesign, then after:
+node scripts/seo-snapshot.mjs diff audit/seo-before.json audit/seo-after.json
 ```
+
+`seo-snapshot.mjs` records title, description, canonical, h1, schema and internal links of every
+built page; the diff must say `No SEO differences`. It refuses to write or compare a snapshot
+with no pages, so an unbuilt `dist/` cannot pass.
 
 Run `tsc`, `npm test` and `npm run build` before claiming anything works. Run the browser audits
 before a release or after touching layout, CSS or tool code.
