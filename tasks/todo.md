@@ -399,3 +399,19 @@ They have NO OCR, NO PDF to Word/Excel/PowerPoint, NO PDF/A, NO ebooks, nothing 
   The main JS chunk is 6.3 MB here because Header imports every localized guide; origin/main
   already dropped that import. Nothing is committed; integrating needs a merge and the user's
   call on the quota question.
+
+## Phase 12 merge (2026-12-04)
+- Work committed on branch `phase-12-donations-and-tools` and merged with origin/main (197
+  commits). Upstream's ten-files-per-tool browser allowance, its banner and its /pricing
+  redirects are removed; downloadBlob is plain again, downloadAll saves files in sequence.
+  Home promise row and server card rewritten for donations.
+- After merge: tsc clean, lint clean, Worker 71 tests pass, app 430 of 435 tests pass. The 5
+  failures (content.test, localized-guides.test) are identical on origin/main itself: upstream's
+  web-print guides link a `website-to-pdf` tool that does not exist and six are under 450 words.
+- Build passes, 2171 pages, main JS 507 KB (live 437 KB). audit:site clean after fixing two
+  long category descriptions and a stray link in Markdown to HTML copy.
+- Browser-checked: Open Graph image, social resizer, profile picture, placeholder image,
+  gradient CSS, search, category pages.
+- Not run: audit:tools and audit:layout. Playwright 1.63 needs chromium build 1243 and only
+  1255 is installed; needs `npx playwright install chromium` (user approval for the download).
+- Not pushed, Worker not deployed.

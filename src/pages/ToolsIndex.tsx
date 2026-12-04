@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { CATEGORY_BLURB, CATEGORY_LABEL, type ToolCategory } from '../features/pdf/toolsMeta'
+import { CATEGORY_BLURB, CATEGORY_LABEL, categoryDescription, type ToolCategory } from '../features/pdf/toolsMeta'
 import { useVisibleTools } from '../features/pdf/useTools'
 import { searchTools } from '../features/pdf/toolSearch'
 import { breadcrumbSchema, SITE_URL, useSeo } from '../lib/seo'
@@ -33,7 +33,7 @@ export default function ToolsIndex() {
   useSeo({
     title: category ? `${label} Tools: ${scope.length} Free Online Tools | PrintxPDF` : `All ${all.length} Free Online Tools: PDF, Image, Text and More`,
     description: category
-      ? `${CATEGORY_BLURB[category]} ${scope.length} free tools, no sign-up and no watermark. Each one says whether it runs in your browser or on our server.`
+      ? categoryDescription(category, scope.length)
       : `${all.length} free tools for PDFs, images, text, data, code and everyday jobs. ${all.filter((t) => t.status !== 'server').length} run entirely in your browser; every server tool is labelled.`,
     path,
     keywords: category ? [`${label.toLowerCase()} tools`, `free ${label.toLowerCase()} tools`, `online ${label.toLowerCase()}`] : ['free online tools', 'free pdf tools', 'image tools', 'text tools', 'developer tools'],

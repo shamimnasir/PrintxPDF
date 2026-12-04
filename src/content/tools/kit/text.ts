@@ -510,7 +510,7 @@ export const CONTENT: ToolContent[] = [
       {
         term: 'Markdown',
         definition:
-          'A plain-text way of writing formatted documents: # for a heading, **bold**, *italic*, - for a list item and [text](link) for a link. It is used by GitHub, many note apps, forums and static site generators, which turn it into HTML.',
+          'A plain-text way of writing formatted documents: # for a heading, **bold**, *italic*, - for a list item, and square brackets followed by an address in round brackets for a link. It is used by GitHub, many note apps, forums and static site generators, which turn it into HTML.',
       },
     ],
     why: [

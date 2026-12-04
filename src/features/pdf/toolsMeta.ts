@@ -154,3 +154,10 @@ export const TOOLS: ToolMeta[] = [
 
 export const toolBySlug = (slug: string) => TOOLS.find((t) => t.slug === slug)
 export const STATUS_LABEL: Record<ToolStatus, string> = { real: 'Runs in your browser', 'best-effort': 'Works on most files', server: 'Converted on our server' }
+
+/** Meta description for a category page, kept within the 100 to 160 characters search results show. */
+export function categoryDescription(cat: ToolCategory, count: number): string {
+  const base = `${CATEGORY_BLURB[cat]} ${count} free tools, no sign-up and no watermark.`
+  const tails = [' Each one says whether it runs in your browser or on our server.', ' Each one says where your file goes.', ' Each one is labelled.', '']
+  return base + tails.find((t) => (base + t).length <= 160)
+}

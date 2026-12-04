@@ -131,7 +131,7 @@ async function loadData() {
   await writeFile(
     entry,
     `export { CLUSTERS, ALL_POSTS } from ${JSON.stringify(path.join(ROOT, 'src/content/index.ts'))}
-     export { TOOLS, CATEGORY_LABEL, CATEGORY_BLURB } from ${JSON.stringify(path.join(ROOT, 'src/features/pdf/toolsMeta.ts'))}
+     export { TOOLS, CATEGORY_LABEL, CATEGORY_BLURB, categoryDescription } from ${JSON.stringify(path.join(ROOT, 'src/features/pdf/toolsMeta.ts'))}
      export { TOOL_CONTENT } from ${JSON.stringify(path.join(ROOT, 'src/content/tools/index.ts'))}
      export { TOOL_ALIASES } from ${JSON.stringify(path.join(ROOT, 'src/content/toolAliases.ts'))}
      export { LANGUAGE_PACKS, guidePath } from ${JSON.stringify(path.join(ROOT, 'src/content/localizedGuidesFull.ts'))}
@@ -195,7 +195,7 @@ async function writeRoute(route, html) {
 }
 
 async function main() {
-  const { CLUSTERS, ALL_POSTS, TOOLS, CATEGORY_LABEL, CATEGORY_BLURB, TOOL_CONTENT, TOOL_ALIASES, toolAliasContent, LANGUAGE_PACKS, guidePath, guideAlternates, hubAlternates, fontHref, isDesignId } = await loadData()
+  const { CLUSTERS, ALL_POSTS, TOOLS, CATEGORY_LABEL, CATEGORY_BLURB, categoryDescription, TOOL_CONTENT, TOOL_ALIASES, toolAliasContent, LANGUAGE_PACKS, guidePath, guideAlternates, hubAlternates, fontHref, isDesignId } = await loadData()
   let cfg = {}
   try {
     cfg = JSON.parse(await readFile(path.join(ROOT, 'public/site-config.json'), 'utf8'))
@@ -503,7 +503,7 @@ async function main() {
       pageHtml(shell, { route,
         noindex: noindexAll,
         title: `${label} Tools: ${list.length} Free Online Tools | PrintxPDF`,
-        description: `${CATEGORY_BLURB[cat]} ${list.length} free tools, no sign-up and no watermark. Each one says whether it runs in your browser or on our server.`,
+        description: categoryDescription(cat, list.length),
         canonical: `${SITE}${route}`,
         schema: [
           crumbs([
