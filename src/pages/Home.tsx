@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ToolCard } from '../features/pdf/ToolCard'
 import { useVisibleTools } from '../features/pdf/useTools'
+import { CATEGORY_BLURB, CATEGORY_LABEL, type ToolCategory } from '../features/pdf/toolsMeta'
 import { useSiteConfig } from '../admin/useSiteConfig'
 import { ToolShot } from '../components/ui/ToolShot'
 import { breadcrumbSchema, softwareSchema, useSeo } from '../lib/seo'
@@ -181,6 +182,26 @@ export default function Home() {
               .map((t) => (
                 <ToolCard key={t.slug} tool={t} />
               ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="container">
+          <span className="eyebrow">Browse by category</span>
+          <h2>Far more than PDFs.</h2>
+          <div className="grid grid-3 cat-grid" style={{ marginTop: '1.5rem' }}>
+            {(Object.keys(CATEGORY_LABEL) as ToolCategory[]).map((c) => {
+              const n = tools.filter((t) => t.category === c).length
+              if (!n) return null
+              return (
+                <Link key={c} to={`/tools/category/${c}`} className="card card-hover cat-card">
+                  <strong>{CATEGORY_LABEL[c]}</strong>
+                  <span className="cat-count">{n} tools</span>
+                  <p className="muted">{CATEGORY_BLURB[c]}</p>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>

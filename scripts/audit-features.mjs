@@ -1,4 +1,4 @@
-// Feature audit beyond the tools: the web-page cleaner, account, pricing checkout hand-off,
+// Feature audit beyond the tools: the web-page cleaner, account, donation checkout hand-off,
 // extension page, guides, theme, admin, 404. Runs against the live site by default because the
 // cleaner's fetch proxy only answers the real origin.
 //   node scripts/audit-features.mjs            (AUDIT_BASE=https://printxpdf.com)
@@ -148,17 +148,24 @@ await step('sign out returns to guest', async () => {
   return 'guest again'
 })
 
-await step('pricing: Pro button hands off to Stripe Checkout', async () => {
-  await page.goto(`${BASE}/pricing`)
+await step('donate: amount button hands off to Stripe Checkout', async () => {
+  await page.goto(`${BASE}/donate`)
   // Ask the API directly first, so a billing misconfiguration reports its own reason instead of
   // surfacing as an unexplained navigation timeout.
-  const probe = await page.request.post(`${API}/billing/checkout`, { data: { plan: 'pro' }, headers: { origin: BASE } })
+  const probe = await page.request.post(`${API}/donate/checkout`, { data: { amount: 5 }, headers: { origin: BASE } })
   const body = await probe.json().catch(() => ({}))
-  if (!probe.ok()) throw new Error(`${API}/billing/checkout -> ${probe.status()} ${body.code || ''} ${body.error || ''}`)
-  const btn = page.locator('button, a').filter({ hasText: /Pro/ }).filter({ hasText: /Go|Get|Start|Upgrade/ }).first()
-  await btn.click()
+  if (!probe.ok()) throw new Error(`${API}/donate/checkout -> ${probe.status()} ${body.code || ''} ${body.error || ''}`)
+  await page.getByRole('button', { name: /^Donate \$/ }).first().click()
   await page.waitForURL(/checkout\.stripe\.com/, { timeout: 30000 })
   return 'checkout.stripe.com reached'
+})
+
+await step('pricing: old address redirects to donate', async () => {
+  await page.goto(`${BASE}/pricing`)
+  await sleep(800)
+  const h1 = await page.locator('h1').first().innerText()
+  if (!/donat|free/i.test(h1)) throw new Error(`pricing shows "${h1}"`)
+  return 'donate page shown'
 })
 
 await step('extensions: bookmarklet and download link', async () => {

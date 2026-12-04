@@ -7,7 +7,11 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
+  // lets tools without a result list show the thank-you card once something was saved
+  window.dispatchEvent(new Event(DOWNLOADED_EVENT))
 }
+
+export const DOWNLOADED_EVENT = 'pxp:downloaded'
 
 export function downloadBytes(bytes: Uint8Array, filename: string, type = 'application/pdf') {
   downloadBlob(new Blob([bytes as BlobPart], { type }), filename)

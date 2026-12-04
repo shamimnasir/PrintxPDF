@@ -74,7 +74,7 @@ export const pdfToPpt: ToolContent = {
     },
     {
       q: 'How many PDFs can I convert, and how large?',
-      a: 'Files up to 100 MB, with 2 minutes of conversion time each. The free plan covers 5 server conversions a month, Pro 300 and the API plan 5,000. See [pricing](/pricing) for details.',
+      a: 'Files up to 100 MB, with 2 minutes of conversion time each. It is free, with a fair-use ceiling of 60 server conversions a month per connection.',
     },
   ],
   entities: ['PDF', 'PPTX', 'Microsoft PowerPoint', 'Google Slides', 'Apple Keynote', 'Presentation slides'],
@@ -88,5 +88,5 @@ export const pdfToPpt: ToolContent = {
   ],
   metaTitle: 'PDF to PowerPoint: Convert PDF to Editable PPTX Slides',
   metaDescription:
-    'Convert PDF to PowerPoint with our converter. Each page becomes an editable PPTX slide and your file is deleted right after download. Free for 5 files a month.',
+    'Convert PDF to PowerPoint with our converter. Each page becomes an editable PPTX slide and your file is deleted right after download. Free.',
 }

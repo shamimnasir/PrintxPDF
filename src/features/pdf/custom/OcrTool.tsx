@@ -3,7 +3,6 @@ import { Dropzone, FileList } from '../../../components/ui/Dropzone'
 import { useToast } from '../../../components/ui/Toast'
 import { ProgressBar, ResultList } from '../../../components/ui/ResultList'
 import type { Output } from '../engines'
-import { useUser } from '../../account/useUser'
 
 const LANGS: [string, string][] = [
   ['eng', 'English'],
@@ -22,7 +21,6 @@ const LANGS: [string, string][] = [
 
 export default function OcrTool() {
   const { toast } = useToast()
-  const user = useUser()
   const [files, setFiles] = useState<File[]>([])
   const [lang, setLang] = useState('eng')
   const [busy, setBusy] = useState(false)
@@ -38,7 +36,7 @@ export default function OcrTool() {
     setProgress({ f: 0, msg: 'Loading the language pack (about 10 MB the first time)…' })
     try {
       const { ocr } = await import('../engines')
-      const r = await ocr(files[0], lang, (f, msg) => setProgress({ f, msg }), user && user.plan !== 'free' ? 200 : 30)
+      const r = await ocr(files[0], lang, (f, msg) => setProgress({ f, msg }), 200)
       setText(r.text)
       setOutputs(r.outputs)
       toast(r.note ? `Text recognised. ${r.note}` : 'Text recognised')
@@ -87,7 +85,7 @@ export default function OcrTool() {
           {busy ? 'Reading the text…' : 'Run OCR'}
         </button>
         <p className="muted" style={{ fontSize: '0.8rem', margin: 0 }}>
-          OCR (turning a picture of text into real, searchable text) runs in your browser, so nothing is uploaded. Each language pack downloads once and is kept for next time. Free plan: up to 30 pages per PDF. Pro: up to 200. You get a plain text file plus a copy of your PDF that you can search, with the text laid invisibly over the scan.
+          OCR (turning a picture of text into real, searchable text) runs in your browser, so nothing is uploaded. Each language pack downloads once and is kept for next time. Up to 200 pages per PDF, free. You get a plain text file plus a copy of your PDF that you can search, with the text laid invisibly over the scan.
         </p>
       </div>
     </div>

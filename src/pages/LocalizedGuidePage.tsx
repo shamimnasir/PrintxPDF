@@ -71,7 +71,7 @@ function contentLinkTarget(href: string): string {
   if (href.startsWith('/एक्सटेंशन/')) return '/extensions/chrome'
   if (href === '/प्रिंट' || href === '/print') return '/print'
   if (href === '/वेबसाइट-बटन' || href === '/botão do site') return '/website-button'
-  if (href.startsWith('/मूल्य')) return '/pricing'
+  if (href.startsWith('/मूल्य')) return '/donate'
   if (href.startsWith('/गोपनीयता')) return '/privacy'
   if (href.trim().startsWith('/ ')) return '/privacy'
   return href

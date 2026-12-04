@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTool, useVisibleTools } from './useTools'
 import { postsForTool } from '../../content'
@@ -11,6 +11,9 @@ import { ToolContentSections, stepAnchor } from './ToolContent'
 import { StatusBadge, ToolCard } from './ToolCard'
 import { GenericTool } from './GenericTool'
 import { ClientOnly } from '../../components/ClientOnly'
+import { toolPrefs, useFavourites } from '../../lib/toolPrefs'
+import { DonateAfterDownload } from '../../components/ui/DonateBox'
+import { CATEGORY_LABEL } from './toolsMeta'
 import './tools.css'
 
 const SignTool = lazy(() => import('./custom/SignTool'))
@@ -28,6 +31,7 @@ const ImageConvertTool = lazy(() => import('../files/ImageConvertTool'))
 const CompressImageTool = lazy(() => import('../files/CompressImageTool'))
 const ZipTool = lazy(() => import('../files/ZipTool'))
 const UnzipTool = lazy(() => import('../files/UnzipTool'))
+const KitTool = lazy(() => import('../kit/KitTool'))
 
 export default function ToolPage() {
   const { slug = '' } = useParams()
@@ -39,10 +43,15 @@ export default function ToolPage() {
   const guides = postsForTool(baseSlug).slice(0, 4)
   const content = alias ? toolAliasContent(alias) : toolContent(slug)
   const c = isFilled(content) ? content : undefined
+  const favs = useFavourites()
+  const isFav = !!tool && favs.includes(tool.slug)
+  useEffect(() => {
+    if (tool) toolPrefs.visit(tool.slug)
+  }, [tool])
 
   useSeo({
     title: tool ? c?.metaTitle || `${tool.name} | ${tool.status === 'server' ? 'Free Online Converter' : 'Free, In Your Browser'}` : 'Tool not found',
-    description: tool ? c?.metaDescription || `${tool.description} ${tool.status === 'server' ? 'Free for 5 files a month, no sign-up.' : 'No upload, no sign-up: it runs entirely in your browser.'}`.slice(0, 158) : '',
+    description: tool ? c?.metaDescription || `${tool.description} ${tool.status === 'server' ? 'Free with no sign-up and no watermark.' : 'No upload, no sign-up: it runs entirely in your browser.'}`.slice(0, 158) : '',
     path: `/tools/${slug}`,
     keywords: tool ? [...(c?.keywords || []), (alias?.name || tool.name).toLowerCase(), `${(alias?.name || tool.name).toLowerCase()} free`, `${(alias?.name || tool.name).toLowerCase()} online`] : [],
     noindex: !tool,
@@ -79,6 +88,12 @@ export default function ToolPage() {
         <div className="row" style={{ gap: '0.5rem', marginBottom: '0.75rem' }}>
           <StatusBadge status={tool.status} />
           <span className="badge">{tool.status === 'server' ? 'Sent securely · converted · deleted' : 'Nothing is uploaded'}</span>
+          <Link to={`/tools/category/${tool.category}`} className="badge" style={{ textDecoration: 'none' }}>
+            {CATEGORY_LABEL[tool.category]}
+          </Link>
+          <button type="button" className="fav-btn" aria-pressed={isFav} onClick={() => toolPrefs.toggleFavourite(tool.slug)} title={isFav ? 'Remove from favourites' : 'Save to favourites in this browser'}>
+            {isFav ? '★ Saved' : '☆ Favourite'}
+          </button>
         </div>
         <h1>{alias?.name || tool.name}</h1>
         <p className="lead">{alias?.answer || tool.description}</p>
@@ -102,8 +117,10 @@ export default function ToolPage() {
         {tool.custom === 'compress-image' && <CompressImageTool key={key} />}
         {tool.custom === 'zip' && <ZipTool key={key} />}
         {tool.custom === 'unzip' && <UnzipTool key={key} />}
+        {tool.custom === 'kit' && <KitTool key={key} tool={tool} />}
         {!tool.custom && <GenericTool key={key} tool={tool} initialOptions={alias?.defaultOption ? { [alias.defaultOption.key]: alias.defaultOption.value } : undefined} />}
       </Suspense>
+        {tool.custom && ['sign', 'edit', 'organize', 'forms', 'qr'].includes(tool.custom) && <DonateAfterDownload key={key} />}
       </ClientOnly>
 
       {c && <ToolContentSections tool={tool} c={c} related={related} />}

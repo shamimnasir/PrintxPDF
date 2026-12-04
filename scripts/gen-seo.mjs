@@ -21,7 +21,7 @@ async function loadData() {
   await writeFile(
     entry,
     `export { CLUSTERS, ALL_POSTS } from ${JSON.stringify(path.join(ROOT, 'src/content/index.ts'))}
-     export { TOOLS } from ${JSON.stringify(path.join(ROOT, 'src/features/pdf/toolsMeta.ts'))}
+     export { TOOLS, CATEGORY_LABEL } from ${JSON.stringify(path.join(ROOT, 'src/features/pdf/toolsMeta.ts'))}
      export { TOOL_CONTENT } from ${JSON.stringify(path.join(ROOT, 'src/content/tools/index.ts'))}
      export { TOOL_ALIASES } from ${JSON.stringify(path.join(ROOT, 'src/content/toolAliases.ts'))}
      export { LANGUAGE_PACKS, guidePath } from ${JSON.stringify(path.join(ROOT, 'src/content/localizedGuidesFull.ts'))}`,
@@ -45,7 +45,7 @@ async function siteConfig() {
 const iso = (d) => new Date(d).toISOString().slice(0, 10)
 
 async function main() {
-  const { CLUSTERS, ALL_POSTS, TOOLS, TOOL_CONTENT, TOOL_ALIASES, LANGUAGE_PACKS, guidePath } = await loadData()
+  const { CLUSTERS, ALL_POSTS, TOOLS, CATEGORY_LABEL, TOOL_CONTENT, TOOL_ALIASES, LANGUAGE_PACKS, guidePath } = await loadData()
   const cfg = await siteConfig()
   const SITE = (process.env.VITE_SITE_URL || cfg?.site?.url || 'https://printxpdf.com').replace(/\/$/, '')
   const hiddenTools = new Set(cfg?.tools?.hidden || [])
@@ -59,8 +59,9 @@ async function main() {
     { loc: '/', pri: '1.0', freq: 'weekly', mod: today },
     { loc: '/print', pri: '0.9', freq: 'monthly', mod: today },
     { loc: '/tools', pri: '0.9', freq: 'weekly', mod: today },
+    ...Object.keys(CATEGORY_LABEL).filter((c) => TOOLS.some((t) => t.category === c)).map((c) => ({ loc: `/tools/category/${c}`, pri: '0.8', freq: 'weekly', mod: today })),
     { loc: '/blog', pri: '0.8', freq: 'weekly', mod: today },
-    { loc: '/pricing', pri: '0.6', freq: 'monthly', mod: today },
+    { loc: '/donate', pri: '0.6', freq: 'monthly', mod: today },
     { loc: '/about', pri: '0.5', freq: 'yearly', mod: today },
     { loc: '/support', pri: '0.6', freq: 'monthly', mod: today },
     { loc: '/contact', pri: '0.5', freq: 'yearly', mod: today },
@@ -132,7 +133,7 @@ Sitemap: ${SITE}/sitemap.xml
 
 > Free browser-based tools for printing web pages without ads and for working with PDF files. Every browser tool runs client-side using pdf-lib, pdf.js and Tesseract.js, so files stay on the visitor's machine; a few server jobs (PowerPoint ↔ PDF, EPUB and MOBI → PDF, password protect/unlock, PDF/A) run on PrintxPDF's own server at api.printxpdf.com and delete the file the moment they finish.
 
-PrintxPDF has two halves: a web-page cleaner that extracts an article with Mozilla Readability and lets you delete anything left before printing or saving as PDF, and ${TOOLS.length} PDF tools covering merge, split, organise, compress, OCR, sign, watermark, convert and QR generation. A few jobs that need a real engine (PowerPoint ↔ PDF, EPUB and MOBI → PDF, password protect/unlock, PDF/A) run on PrintxPDF's own server at api.printxpdf.com: the file is uploaded over HTTPS, converted and deleted immediately. Free for 5 files a month; more on the Pro ($3.99/month), API ($19.99/month) and Lifetime ($119 once) plans.
+PrintxPDF has two halves: a web-page cleaner that extracts an article with Mozilla Readability and lets you delete anything left before printing or saving as PDF, and ${TOOLS.length} free tools: PDF jobs (merge, split, organise, compress, OCR, sign, watermark, convert, print layouts) plus image, text, data, developer, design, calculator, business, privacy, social and media tools. A few jobs that need a real engine (PowerPoint ↔ PDF, EPUB and MOBI → PDF, password protect/unlock, PDF/A) run on PrintxPDF's own server at api.printxpdf.com: the file is uploaded over HTTPS, converted and deleted immediately. Every tool is free, with no account and no watermark; the server jobs have a fair-use ceiling of 60 a month per connection. The site is funded by optional donations at ${SITE}/donate.
 
 Written and maintained by ${authorName}, founder of PrintxPDF: ${SITE}${authorRoute}
 

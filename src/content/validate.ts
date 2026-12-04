@@ -14,7 +14,7 @@ export type Issue = {
 
 /** Routes that exist outside the content model and are therefore valid link targets. */
 export const STATIC_ROUTES = [
-  '/', '/print', '/tools', '/blog', '/pricing', '/about', '/api', '/wordpress', '/website-button',
+  '/', '/print', '/tools', '/blog', '/pricing', '/donate', '/about', '/api', '/wordpress', '/website-button',
   '/privacy', '/terms', '/signin', '/signup', '/account', '/extensions', '/support',
 ]
 

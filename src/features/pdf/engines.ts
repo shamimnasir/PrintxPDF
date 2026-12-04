@@ -34,24 +34,56 @@ async function open(file: File) {
 }
 
 // ---------- organize ----------
-export async function merge(files: File[], onProgress?: Progress): Promise<Output[]> {
+/**
+ * Joins files in order. `ranges` holds one page list per file, separated by semicolons
+ * ("1-3; ; 2-"), blank meaning every page. `gap` adds a blank page after each file, or only after
+ * files that end on an odd page, so every file starts on the front of a sheet when printed
+ * double-sided.
+ */
+export async function merge(files: File[], opts: { ranges?: string; gap?: 'none' | 'blank' | 'odd' } | Progress = {}, onProgress?: Progress): Promise<Output[]> {
+  if (typeof opts === 'function') {
+    onProgress = opts
+    opts = {}
+  }
+  const specs = (opts.ranges || '').split(';').map((x) => x.trim())
+  if (specs.filter(Boolean).length && specs.length > files.length) throw new Error(`You typed page lists for ${specs.length} files but added ${files.length}. Use one entry per file, separated by semicolons.`)
   const out = await PDFDocument.create()
+  let total = 0
   for (let i = 0; i < files.length; i++) {
     const src = await open(files[i])
-    const pages = await out.copyPages(src, src.getPageIndices())
+    const spec = specs[i] || ''
+    const idx = spec && !/^all$/i.test(spec) ? parseRanges(spec, src.getPageCount()) : src.getPageIndices()
+    if (!idx.length) throw new Error(`"${spec}" matches no page in ${files[i].name}, which has ${src.getPageCount()} pages.`)
+    const pages = await out.copyPages(src, idx)
     pages.forEach((p) => out.addPage(p))
+    total += pages.length
+    const last = pages[pages.length - 1].getSize()
+    const isLast = i === files.length - 1
+    if (!isLast && (opts.gap === 'blank' || (opts.gap === 'odd' && pages.length % 2 === 1))) {
+      out.addPage([last.width, last.height])
+      total++
+    }
     onProgress?.((i + 1) / files.length, `Merged ${files[i].name}`)
   }
   out.setProducer('PrintxPDF')
-  return [{ name: 'merged.pdf', blob: pdfBlob(await out.save()) }]
+  return [{ name: 'merged.pdf', blob: pdfBlob(await out.save()), note: `${files.length} files, ${total} pages.` }]
 }
 
-export async function split(file: File, opts: { mode: 'ranges' | 'every' | 'single'; ranges?: string; every?: number }, onProgress?: Progress): Promise<Output[]> {
+export async function split(file: File, opts: { mode: 'ranges' | 'every' | 'single' | 'odd-even' | 'half'; ranges?: string; every?: number }, onProgress?: Progress): Promise<Output[]> {
   const src = await open(file)
   const total = src.getPageCount()
   const groups: number[][] = []
+  const names: string[] = []
   if (opts.mode === 'single') for (let i = 0; i < total; i++) groups.push([i])
-  else if (opts.mode === 'every') {
+  else if (opts.mode === 'odd-even') {
+    if (total < 2) throw new Error('This file has one page, so there is nothing to separate.')
+    groups.push(Array.from({ length: Math.ceil(total / 2) }, (_, k) => k * 2), Array.from({ length: Math.floor(total / 2) }, (_, k) => k * 2 + 1))
+    names.push('odd', 'even')
+  } else if (opts.mode === 'half') {
+    if (total < 2) throw new Error('This file has one page, so it cannot be split in half.')
+    const h = Math.ceil(total / 2)
+    groups.push(Array.from({ length: h }, (_, k) => k), Array.from({ length: total - h }, (_, k) => h + k))
+  } else if (opts.mode === 'every') {
     const n = Math.max(1, opts.every || 1)
     for (let i = 0; i < total; i += n) groups.push(Array.from({ length: Math.min(n, total - i) }, (_, k) => i + k))
   } else {
@@ -66,7 +98,7 @@ export async function split(file: File, opts: { mode: 'ranges' | 'every' | 'sing
     const doc = await PDFDocument.create()
     const pages = await doc.copyPages(src, groups[g])
     pages.forEach((p) => doc.addPage(p))
-    const label = groups[g].length === 1 ? `p${groups[g][0] + 1}` : `p${groups[g][0] + 1}-${groups[g][groups[g].length - 1] + 1}`
+    const label = names[g] || (groups[g].length === 1 ? `p${groups[g][0] + 1}` : `p${groups[g][0] + 1}-${groups[g][groups[g].length - 1] + 1}`)
     outs.push({ name: `${stripExt(file.name)}-${label}.pdf`, blob: pdfBlob(await doc.save()) })
     onProgress?.((g + 1) / groups.length)
   }
@@ -117,7 +149,7 @@ export async function reorganize(file: File, pages: { index: number; rotation: n
 }
 
 // ---------- optimize ----------
-export async function compress(file: File, opts: { level: 'light' | 'medium' | 'strong' }, onProgress?: Progress): Promise<Output[]> {
+export async function compress(file: File, opts: { level: 'light' | 'medium' | 'strong' | 'custom'; dpi?: number; quality?: number; grayscale?: boolean }, onProgress?: Progress): Promise<Output[]> {
   const before = file.size
   const name = `${stripExt(file.name)}-compressed.pdf`
   // structural only: object streams + drop metadata. Lossless.
@@ -128,12 +160,14 @@ export async function compress(file: File, opts: { level: 'light' | 'medium' | '
   const light = await doc.save({ useObjectStreams: true })
   if (opts.level === 'light') return [{ name, blob: pdfBlob(light), note: sizeNote(before, light.length) }]
   // lossy: rasterise each page and re-embed as JPEG. Text becomes an image.
-  const scale = opts.level === 'medium' ? 1.4 : 1.0
-  const quality = opts.level === 'medium' ? 0.72 : 0.55
+  // 72 dpi is scale 1; custom lets the person trade sharpness for size directly
+  const scale = opts.level === 'custom' ? Math.min(300, Math.max(36, opts.dpi || 110)) / 72 : opts.level === 'medium' ? 1.4 : 1.0
+  const quality = opts.level === 'custom' ? Math.min(0.95, Math.max(0.2, (opts.quality || 70) / 100)) : opts.level === 'medium' ? 0.72 : 0.55
   const pdf = await loadPdf(await readAsArrayBuffer(file))
   const out = await PDFDocument.create()
   for (let i = 1; i <= pdf.numPages; i++) {
     const canvas = await renderPageToCanvas(pdf, i, scale)
+    if (opts.grayscale) toGray(canvas)
     const jpg = await canvasToBlob(canvas, 'image/jpeg', quality)
     const img = await out.embedJpg(await jpg.arrayBuffer())
     const page = await pdf.getPage(i)
@@ -149,6 +183,14 @@ export async function compress(file: File, opts: { level: 'light' | 'medium' | '
     return [{ name, blob: pdfBlob(light), note: sizeNote(before, light.length) + ' Turning the pages into pictures would have made this file bigger, so you got the lossless version instead.' }]
   }
   return [{ name, blob: pdfBlob(bytes), note: sizeNote(before, bytes.length) + ' Text is now an image; use Light for a lossless pass.' }]
+}
+function toGray(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const d = img.data
+  for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = Math.round(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114)
+  ctx.putImageData(img, 0, 0)
 }
 const sizeNote = (a: number, b: number) => `${(a / 1024).toFixed(0)} KB → ${(b / 1024).toFixed(0)} KB (${b < a ? '-' : '+'}${Math.abs(100 - (b / a) * 100).toFixed(0)}%).`
 
@@ -460,7 +502,7 @@ export async function pdfToMarkdown(file: File, opts: { headings: boolean; pageB
  * visual rectangle (top-left origin fractions) to unrotated draw params, including the counter-rotation
  * the content needs so it appears upright.
  */
-function visualRect(page: import('pdf-lib').PDFPage, fx: number, fy: number, fw: number, fh: number) {
+export function visualRect(page: import('pdf-lib').PDFPage, fx: number, fy: number, fw: number, fh: number) {
   const rot = ((page.getRotation().angle % 360) + 360) % 360
   const { width: W, height: H } = page.getSize()
   const [VW, VH] = rot % 180 ? [H, W] : [W, H]
@@ -666,12 +708,16 @@ export async function crop(
 // ---------- edit ----------
 export async function watermark(
   file: File,
-  opts: { text: string; size: number; opacity: number; rotation: number; color: 'grey' | 'red' | 'blue' | 'black'; position: 'center' | 'tile' | 'top' | 'bottom'; pages?: string },
+  opts: { text: string; size: number; opacity: number; rotation: number; color: string; position: 'center' | 'tile' | 'top' | 'bottom'; pages?: string; font?: 'sans' | 'serif' | 'mono' },
 ): Promise<Output[]> {
   const doc = await open(file)
-  const font = await doc.embedFont(StandardFonts.HelveticaBold)
-  const colors = { grey: rgb(0.5, 0.5, 0.5), red: rgb(1, 0.23, 0.12), blue: rgb(0.04, 0.24, 1), black: rgb(0, 0, 0) }
-  const text = opts.text || 'DRAFT'
+  const font = await doc.embedFont(opts.font === 'serif' ? StandardFonts.TimesRomanBold : opts.font === 'mono' ? StandardFonts.CourierBold : StandardFonts.HelveticaBold)
+  const named: Record<string, [number, number, number]> = { grey: [0.5, 0.5, 0.5], red: [1, 0.23, 0.12], blue: [0.04, 0.24, 1], black: [0, 0, 0], green: [0.05, 0.55, 0.25], orange: [0.95, 0.5, 0.05] }
+  const hex = /^#?([0-9a-f]{6})$/i.exec(opts.color)?.[1]
+  const [cr, cg, cb] = hex ? [0, 2, 4].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255) : named[opts.color] || named.grey
+  const colors = { pick: rgb(cr, cg, cb) }
+  // the built-in fonts only cover Western European characters; anything else would throw
+  const text = (opts.text || 'DRAFT').replace(/[^\x20-\x7e\u00a0-\u00ff]/g, '?')
   const targets = opts.pages?.trim() ? parseRanges(opts.pages, doc.getPageCount()) : doc.getPageIndices()
   if (!targets.length) throw new Error('That page range does not match any page in this file')
   for (const page of targets.map((i) => doc.getPage(i))) {
@@ -681,7 +727,7 @@ export async function watermark(
     // (vx, vy) = top-left of the text box in the visual frame, in points
     const draw = (vx: number, vy: number) => {
       const r = visualRect(page, vx / VW, vy / VH, tw / VW, th / VH)
-      page.drawText(text, { x: r.x, y: r.y, size: opts.size, font, color: colors[opts.color], opacity: opts.opacity, rotate: degrees(r.rotate.angle + opts.rotation) })
+      page.drawText(text, { x: r.x, y: r.y, size: opts.size, font, color: colors.pick, opacity: opts.opacity, rotate: degrees(r.rotate.angle + opts.rotation) })
     }
     if (opts.position === 'tile') {
       for (let y = 40; y < VH; y += opts.size * 4) for (let x = -tw / 2; x < VW; x += tw + 80) draw(x, y)

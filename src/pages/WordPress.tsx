@@ -84,15 +84,15 @@ export default function WordPress() {
             <span className="badge badge-acid">$0 forever</span>
           </div>
           <div className="card card-ink">
-            <h3 style={{ color: 'var(--acid-dim)' }}>Pro</h3>
+            <h3 style={{ color: 'var(--acid-dim)' }}>Also free</h3>
             <ul style={{ fontWeight: 600, paddingLeft: '1.2rem' }}>
-              <li>300 server conversions a month</li>
+              <li>Every PrintxPDF tool, with no plan to buy</li>
               <li>PowerPoint to PDF and back, EPUB and MOBI ebooks to PDF</li>
               <li>Scan to searchable text, up to 200 pages per file</li>
-              <li>Priority email support</li>
+              <li>Funded by donations, not by your visitors' data</li>
             </ul>
-            <Link to="/pricing" className="btn btn-acid btn-sm">
-              See pricing
+            <Link to="/donate" className="btn btn-acid btn-sm">
+              Support the project
             </Link>
           </div>
         </div>

@@ -56,10 +56,13 @@ describe('convertRemote', () => {
 })
 
 describe('describeError', () => {
-  it('maps free-tier quota exhaustion to an upgrade prompt', () => {
-    const d = describeError(new ApiError(402, 'quota_exceeded', 'x', { used: 5, limit: 5 }))
-    expect(d.upgrade).toBe(true)
-    expect(d.message).toContain('5')
+  it('explains the fair-use ceiling without selling a plan', () => {
+    const d = describeError(new ApiError(429, 'quota_exceeded', 'x', { used: 60, limit: 60 }))
+    expect(d.message).toContain('60')
+    expect(d.message).not.toMatch(/pro|\$|upgrade/i)
+  })
+  it('tells anyone hitting the retired checkout that everything is free', () => {
+    expect(describeError(new ApiError(410, 'plans_retired', 'x')).message).toMatch(/free/i)
   })
   it('points expired keys at the account page', () => {
     expect(describeError(new ApiError(401, 'invalid_token', 'x')).account).toBe(true)

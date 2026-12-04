@@ -51,7 +51,7 @@ export function Footer() {
           <Link to="/website-button">Print & PDF button</Link>
           <Link to="/wordpress">WordPress plugin</Link>
           <Link to="/api">For developers (API)</Link>
-          <Link to="/pricing">Pricing</Link>
+          <Link to="/donate">Donate</Link>
           <Link to="/extensions/chrome">Chrome extension</Link>
         </div>
         <div>

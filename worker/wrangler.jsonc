@@ -13,7 +13,9 @@
     "PRICE_PRO": "price_1UEE51CCxH1bzQKtC5tqnFRu",
     "PRICE_LIFETIME": "price_1UEE7rCCxH1bzQKta9NU90fr",
     "PRICE_API": "price_1UEE6qCCxH1bzQKtHgSMcE3X",
-    "QUOTA_FREE": "5",
+    // Everything is free and funded by donations. Server conversions keep a fair-use ceiling per IP
+    // because each one runs LibreOffice or Calibre in a paid container.
+    "QUOTA_FREE": "60",
     "QUOTA_PRO": "300",
     // lifetime buys a one-time payment, so this bound is what keeps it affordable to serve
     "QUOTA_LIFETIME": "300",

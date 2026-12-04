@@ -27,7 +27,7 @@ export const ocrPdf: ToolContent = {
   ],
   howHeading: 'How to OCR a PDF, step by step',
   how: [
-    { h: 'Open OCR PDF and drop your scan', x: 'Drop a PDF, PNG or JPG onto the page. One file at a time; PDFs are processed up to 30 pages on the free plan and 200 on Pro.' },
+    { h: 'Open OCR PDF and drop your scan', x: 'Drop a PDF, PNG or JPG onto the page. One file at a time; PDFs are processed up to 200 pages.' },
     { h: 'Pick the language', x: 'Choose the document\'s language from the list: English, Bengali, Hindi, Arabic, Spanish, French, German, Portuguese, Russian, Japanese, Chinese (simplified) or Korean. Matching the language matters more than anything else for accuracy.' },
     { h: 'Click Run OCR', x: 'The first run downloads a language pack of about 10 MB and keeps it for next time, so later runs start at once. A progress bar shows each page as it is recognised.' },
     { h: 'Check the recognised text', x: 'The text appears on the page with a Copy button. Skim it for misreads, which usually come from crooked scans or very small print.' },
@@ -40,7 +40,7 @@ export const ocrPdf: ToolContent = {
     },
     {
       q: 'How many pages can I OCR at once?',
-      a: 'Up to 30 pages per PDF on the free plan and 200 on Pro. Longer files are processed up to that limit and the result tells you how many pages were covered. Split a long scan first with [Split PDF](/tools/split-pdf) if you need every page.',
+      a: 'Up to 200 pages per PDF. Longer files are processed up to that limit and the result tells you how many pages were covered. Split a long scan first with [Split PDF](/tools/split-pdf) if you need every page.',
     },
     {
       q: 'Does OCR work on handwriting?',

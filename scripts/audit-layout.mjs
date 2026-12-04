@@ -4,7 +4,7 @@
 //
 //   npx serve dist -l 4175 && node scripts/audit-layout.mjs
 //   AUDIT_BASE=https://printxpdf.com node scripts/audit-layout.mjs
-//   AUDIT_ONLY=/pricing,/support node scripts/audit-layout.mjs
+//   AUDIT_ONLY=/donate,/support node scripts/audit-layout.mjs
 import { chromium } from 'playwright'
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'

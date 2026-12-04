@@ -3,7 +3,7 @@ import type { ToolContent } from './types'
 export const pdfToPdfa: ToolContent = {
   slug: 'pdf-to-pdfa',
   answer:
-    'PDF to PDF/A turns an ordinary PDF into PDF/A, a long-term archive version of PDF that courts and archives ask for. Fonts are packed inside and the file is marked as PDF/A-1b, 2b or 3b. Our converter rebuilds each page, so check the result. Free for 5 files a month.',
+    'PDF to PDF/A turns an ordinary PDF into PDF/A, a long-term archive version of PDF that courts and archives ask for. Fonts are packed inside and the file is marked as PDF/A-1b, 2b or 3b. Our converter rebuilds each page, so check the result. Free, with no sign-up.',
   whatHeading: 'What are PDF and PDF/A?',
   what: [
     {
@@ -35,11 +35,11 @@ export const pdfToPdfa: ToolContent = {
     { q: 'Will the PDF/A look exactly like my original?', a: 'Usually close, not always identical. Our converter opens the PDF and saves it again, so simple text documents come through cleanly, while files with unusual fonts, complex drawings, forms or see-through effects can show small shifts in spacing or layout. Always check the result before submitting it.' },
     { q: 'Is the output checked as valid PDF/A?', a: 'The file is marked with its version and carries its fonts and colour details, but we do not run a separate checker on it. If your archive or court requires a checking report, run the file through a PDF/A checking tool before you submit it.' },
     { q: 'Which version should I choose: 1b, 2b or 3b?', a: 'Choose 2b unless told otherwise; it is the modern default and accepts more kinds of content than 1b. Choose 1b only when a site asks for PDF/A-1 by name. Choose 3b when the PDF must carry an attachment, for example an electronic invoice inside a PDF.' },
-    { q: 'Is my file stored on the server?', a: 'No. It is sent over a secure connection, converted, sent back and deleted the moment the job finishes; nothing is logged or kept. The free plan allows 5 server conversions a month with no sign-up, files up to 100 MB. Pro raises that to 300.' },
+    { q: 'Is my file stored on the server?', a: 'No. It is sent over a secure connection, converted, sent back and deleted the moment the job finishes; nothing is logged or kept. It is free with no sign-up, for files up to 100 MB, with a fair-use ceiling of 60 server conversions a month per connection.' },
     { q: 'Why is a password-protected PDF rejected?', a: 'PDF/A does not allow passwords, and a locked file cannot be read for conversion anyway. Run it through [Unlock PDF](/tools/unlock-pdf) with the password you were given, then convert the unlocked copy.' },
   ],
   entities: ['PDF/A', 'PDF', 'Archive format', 'Long-term preservation', 'Court e-filing', 'PDF/A-2b'],
   keywords: ['pdf to pdf/a', 'convert pdf to pdf/a', 'pdf/a converter online', 'pdf/a-2b', 'pdf/a-1b', 'archive pdf format', 'pdf to pdfa free'],
   metaTitle: 'PDF to PDF/A: Convert to the Long-Term Archive Format',
-  metaDescription: 'Convert PDF to PDF/A-1b, 2b or 3b for courts and archives. Fonts packed inside, no sign-up needed. Free for 5 files a month, deleted right after the job.',
+  metaDescription: 'Convert PDF to PDF/A-1b, 2b or 3b for courts and archives. Fonts packed inside, no sign-up needed. Free, and deleted right after the job.',
 }

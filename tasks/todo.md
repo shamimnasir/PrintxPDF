@@ -328,3 +328,54 @@ one you can leave at the end of any month. Nobody in the category sells a lifeti
       lengths and refreshed dates for materially edited posts.
 - [x] Verified 138 app tests, typecheck, production build (268 prerendered pages) and static site
       audit (268 pages, 265 sitemap URLs, no issues). Lint exits cleanly with existing React advisories.
+
+# Phase 12 (2026-12-04): beat jellykit.site, retire plans for donations
+
+## What jellykit has (surveyed 2026-12-04)
+547 browser-only tools in 12 categories: Images 99, PDF 61, Data 38, Developer 134, Text 68,
+Design 45, Files 17, Utilities 91, Business 32, Social 33, Security 36, Media 41 (many listed in
+several categories). Money: Buy me a coffee plus sponsor slots. Site: Cmd+K search, favourites,
+recent files, universal drop zone, 15 languages, PWA.
+They have NO OCR, NO PDF to Word/Excel/PowerPoint, NO PDF/A, NO ebooks, nothing server-side.
+
+## Where we stood
+44 tools, 8 categories (6 of them PDF). Stripe Free/Pro/API/Lifetime plans, 5 free server jobs.
+
+## Plan
+- [x] Donations replace plans: Worker `/donate/checkout` (one-off Stripe Checkout, $1-$500),
+      `/billing/checkout` answers 410, free server quota is a 60/month fair-use ceiling, a
+      lapsed key falls back to free instead of a 402. Earlier subscribers keep portal and keys.
+- [x] DonateBox under every finished job (ResultList), `/donate` page, `/pricing` redirects,
+      header/footer/account/API/WordPress/Support/Terms copy, OCR cap 200 pages for everyone.
+- [x] Content sweep of old plan copy in guides and tool content (subagent).
+- [x] Kit framework: declarative tool specs (text, files, none) with live output, copy,
+      download, image previews; one lazy chunk per category.
+- [ ] New categories: Text, Developer, Data, Design, Calculators, Business, Media, plus wider
+      Images and Files. Target: well over 150 working tools, every one tested.
+- [x] New PDF tools (19): n-up, booklet, header/footer, Bates, reverse, odd/even, interleave,
+      insert blank pages, remove blank pages, resize, margins, text/Markdown to PDF, PDF info,
+      page counter, word counter, extract images, grayscale, add image.
+- [x] Better existing tools: merge takes pages per file and pads for duplex, split adds odd/even
+      and halves, compress adds custom dpi/quality and black and white, watermark adds own
+      colour and three letterings. (Live watermark preview not done.)
+- [x] Site: Cmd+K / "/" tool search, favourites and recent tools, category pages
+      (/tools/category/<cat>, prerendered, in the sitemap), chips with counts, header menus
+      capped at 6 per category, home category grid, donation card after custom-tool downloads.
+      (Universal drop zone on home not done.)
+- [ ] Verify: tsc, tests, build, audit:site, audit:tools, browser check of new tools.
+
+## Phase 12 review (2026-12-04)
+- Tools: 44 → 285 tool pages (plus aliases) in 18 categories. New kit tools: PDF 19, image 21,
+  text 21, social 9, developer 24, privacy 14, data 20, files 9, design 15, calc 23,
+  business 8, media 12. Every kit category has its own unit tests.
+- Checks on this working tree: app tsc clean, oxlint clean (warnings only, pre-existing),
+  432 app tests pass, Worker tsc clean and 71 Worker tests pass, `npm run build` passes and
+  prerenders 1244 pages. Search, category pages and header widths checked in the browser.
+- Not run: audit:site, audit:layout, audit:tools, audit:features. The social canvas tools and
+  the design tools' PNG output were not tried in a real browser.
+- BLOCKER found at the end: this checkout is 197 commits behind origin/main (last local commit
+  2026-10-04, origin/main 2026-11-16). Upstream touched 30 of the same files and added per-tool
+  browser quotas and a ten-download free allowance, which conflicts with the donation model.
+  The main JS chunk is 6.3 MB here because Header imports every localized guide; origin/main
+  already dropped that import. Nothing is committed; integrating needs a merge and the user's
+  call on the quota question.

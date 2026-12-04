@@ -167,3 +167,18 @@
   discarded the one FAIL line that said why, which cost a whole second run to recover.
 - One failure in a long suite deserves a second look before it is called a flake, and a second look
   means reproducing it, not re-reading it.
+
+## 2026-12-04: growing the catalogue
+- The header has a width budget. Adding one menu, a Donate link and a search button pushed it
+  100px past a 1024px window, which nothing in the unit tests can see. Measure
+  `document.documentElement.scrollWidth` at 1000, 1120 and 1280 after any header change.
+- Two classes on one element with equal specificity: the later rule wins, wherever it is in the
+  file. `.icon-btn { display: grid }` sat after `.burger { display: none }`, so the burger icon
+  showed on every desktop. Scope the override (`.icon-btn.burger`) instead of moving rules around.
+- Parallel agents must each own their files outright. Shared registries (catalog index, content
+  index, registry) were written once, up front, with stubs, so no two agents edit the same file.
+- A menu that lists every tool stops working past a few dozen. Cap each category in the menu and
+  link the category page, which is also a crawlable landing page of its own.
+- Run `git status -sb` (and `git fetch`) before a large change, not after. This session built a
+  whole phase on a checkout 197 commits behind origin/main, which only surfaced when the bundle
+  size did not match the live site.

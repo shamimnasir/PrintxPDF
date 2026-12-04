@@ -32,8 +32,10 @@ async function entitle(req: Request, env: Env): Promise<Entitlement> {
   if (!token) return { subject: await ipSubject(env, clientIp(req)), plan: 'free' }
   const claims = await authenticate(env, token)
   if (!claims) throw new ApiError(401, 'invalid_token', 'Token is invalid, expired or revoked')
+  // Plans are no longer sold. A key from an earlier subscription still earns its larger allowance
+  // while it is active; a lapsed one simply falls back to the free fair-use allowance by IP.
   const status = await subscriptionStatus(env, claims.sub)
-  if (!status.active || !status.plan) throw new ApiError(402, 'subscription_inactive', 'Your subscription is not active')
+  if (!status.active || !status.plan) return { subject: await ipSubject(env, clientIp(req)), plan: 'free' }
   return { subject: `c:${claims.sub}`, plan: status.plan }
 }
 
@@ -83,11 +85,9 @@ export async function handleConvert(req: Request, env: Env, ctx: ExecutionContex
   const used = await getUsage(env, subject)
   if (used >= limit) {
     throw new ApiError(
-      plan === 'free' ? 402 : 429,
+      429,
       'quota_exceeded',
-      plan === 'free'
-        ? `Free limit of ${limit} conversions this month reached`
-        : `Monthly limit of ${limit} conversions reached`,
+      `Fair-use limit of ${limit} server conversions this month reached`,
       { used, limit, plan },
     )
   }
