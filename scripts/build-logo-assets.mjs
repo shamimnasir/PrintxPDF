@@ -25,9 +25,12 @@ function lockupSvg({ letters = L.ink, height } = {}) {
 }
 
 /** The app icon. `bleed` fills the square edge to edge, for platforms that round it themselves. */
-function iconSvg({ bleed = false } = {}) {
+function iconSvg({ bleed = false, zoom = 1 } = {}) {
   const tile = bleed ? `<rect width="${I.size}" height="${I.size}" fill="${I.background}"/>` : `<path fill="${I.background}" d="${I.tile}"/>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${I.size} ${I.size}">${tile}<path fill="${I.letters}" d="${I.mark}"/><path fill="${I.orange}" d="${I.slash}"/></svg>`
+  // tab-sized icons enlarge the letters inside the tile, or the PX is a few grey pixels at 16 px
+  const c = I.size / 2
+  const t = zoom === 1 ? '' : ` transform="translate(${c} ${c}) scale(${zoom}) translate(${-c} ${-c})"`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${I.size} ${I.size}">${tile}<g${t}><path fill="${I.letters}" d="${I.mark}"/><path fill="${I.orange}" d="${I.slash}"/></g></svg>`
 }
 
 function markSvg() {
@@ -105,6 +108,7 @@ const write = (rel, data) => {
 }
 
 const rounded = iconSvg()
+const tab = iconSvg({ zoom: 1.32 })
 const bleed = iconSvg({ bleed: true })
 
 // reference copies of the vector logo
@@ -114,8 +118,8 @@ write('docs/design/logo/printxpdf-mark.svg', markSvg() + '\n')
 write('docs/design/logo/printxpdf-app-icon.svg', rounded + '\n')
 
 // the site
-write('public/favicon.svg', rounded + '\n')
-const [i16, i32, i48] = await Promise.all([16, 32, 48].map((s) => png(rounded, s)))
+write('public/favicon.svg', tab + '\n')
+const [i16, i32, i48] = await Promise.all([16, 32, 48].map((s) => png(tab, s)))
 write('public/favicon.ico', ico([{ size: 16, png: i16 }, { size: 32, png: i32 }, { size: 48, png: i48 }]))
 write('public/favicon-48.png', i48)
 write('public/apple-touch-icon.png', await png(bleed, 180))
@@ -134,7 +138,7 @@ const popup = readFileSync(at(POPUP), 'utf8')
 const popupSvg = /<svg class="logo"[\s\S]*?<\/svg>/
 if (!popupSvg.test(popup)) throw new Error(`${POPUP}: no <svg class="logo"> to replace`)
 write(POPUP, popup.replace(popupSvg, popupLogo))
-for (const s of [16, 32, 48, 128]) write(`extension/icons/icon-${s}.png`, await png(rounded, s))
+for (const s of [16, 32, 48, 128]) write(`extension/icons/icon-${s}.png`, await png(s <= 32 ? tab : rounded, s))
 
 // the WordPress plugin directory
 write('wordpress-plugin/assets/icon-128x128.png', await png(rounded, 128))
