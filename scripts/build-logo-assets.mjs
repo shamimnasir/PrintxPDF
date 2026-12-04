@@ -1,7 +1,7 @@
 // Every logo file outside the React components, drawn from one source: src/design/logo.json.
 //   node scripts/build-logo-assets.mjs
-// Writes the favicons, the web app icons, the Chrome extension icons, the WordPress plugin icons
-// and banners, and the reference SVGs in docs/design/logo. Rasters are drawn by Chromium from the
+// Writes the favicons, the web app icons, the Chrome extension icons and popup header logo, the
+// WordPress plugin icons and banners, and the reference SVGs in docs/design/logo. Rasters are drawn by Chromium from the
 // same SVG paths the site uses, so a 16 px favicon and the header can never disagree.
 import { chromium } from 'playwright'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -122,7 +122,18 @@ write('public/apple-touch-icon.png', await png(bleed, 180))
 write('public/icon-192.png', await png(rounded, 192))
 write('public/icon-512.png', await png(rounded, 512))
 
-// the Chrome extension
+// the Chrome extension: its icons, and the lockup inlined in the popup header
+const POPUP = 'extension/popup.html'
+const popupLogo = [
+  `<svg class="logo" viewBox="0 0 ${L.width} ${L.height}" width="${Math.round((22 * L.width) / L.height)}" height="22" role="img" aria-label="PrintxPDF">`,
+  `          <path fill="currentColor" d="${L.mark}${L.word}" />`,
+  `          <path fill="${L.orange}" d="${L.slash}" />`,
+  `        </svg>`,
+].join('\n')
+const popup = readFileSync(at(POPUP), 'utf8')
+const popupSvg = /<svg class="logo"[\s\S]*?<\/svg>/
+if (!popupSvg.test(popup)) throw new Error(`${POPUP}: no <svg class="logo"> to replace`)
+write(POPUP, popup.replace(popupSvg, popupLogo))
 for (const s of [16, 32, 48, 128]) write(`extension/icons/icon-${s}.png`, await png(rounded, s))
 
 // the WordPress plugin directory

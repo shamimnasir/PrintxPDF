@@ -545,6 +545,15 @@ p {
   text-transform: var(--tt-display);
   text-decoration: none;
   letter-spacing: calc(var(--ls-display) * 2 / 3);
+  min-width: 0;
+  max-width: 100%;
+}
+/* a renamed site: the name as text after the mark, on one line however long it is */
+.logo span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* the drawn logo: letters follow currentColor, the slash is always the logo orange */
 .logo :is(.logo-lockup, .logo-mark) {

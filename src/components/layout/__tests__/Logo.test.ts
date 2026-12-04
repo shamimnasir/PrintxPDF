@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -28,5 +29,12 @@ describe('Logo', () => {
     expect(out).toContain('fill="currentColor"')
     expect(out).toContain(`fill="${logo.lockup.orange}"`)
     expect(out).toContain('aria-label="PrintxPDF"')
+  })
+
+  it('is the same drawing in the Chrome extension popup, written there by build-logo-assets', () => {
+    const popup = readFileSync('extension/popup.html', 'utf8')
+    expect(popup).toContain(`viewBox="0 0 ${logo.lockup.width} ${logo.lockup.height}"`)
+    expect(popup).toContain(`d="${logo.lockup.mark}${logo.lockup.word}"`)
+    expect(popup).toContain(`d="${logo.lockup.slash}"`)
   })
 })
