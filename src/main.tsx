@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
+import './design/table.css'
 import App from './App'
 import { preloadRoute } from './routeRegistry'
 import { applyTheme, store } from './lib/store'
@@ -10,8 +11,17 @@ import { bootConfig, getConfig } from './admin/config'
 import { applyDesign, previewDesign } from './admin/runtimeUtils'
 import { isDesignId } from './design/presets'
 
-applyTheme(store.getSettings().theme)
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(store.getSettings().theme))
+// a visitor who never chose gets the published default at once, not the operating system's guess
+const hasChoice = () => {
+  try {
+    return localStorage.getItem('pxp:settings') !== null
+  } catch {
+    return false // storage blocked: nothing can have been chosen
+  }
+}
+const currentTheme = () => (hasChoice() ? store.getSettings().theme : getConfig().theme.defaultMode)
+applyTheme(currentTheme())
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(currentTheme()))
 
 // a ?design= preview must win before the first paint; otherwise the prerendered attribute stands until the config arrives
 const preview = previewDesign()
@@ -19,7 +29,7 @@ if (preview) applyDesign(preview)
 
 // published site config decides the default colour mode for first-time visitors, and the site-wide design
 bootConfig().then(() => {
-  if (!localStorage.getItem('pxp:settings')) applyTheme(getConfig().theme.defaultMode)
+  applyTheme(currentTheme())
   const d = getConfig().theme.design
   applyDesign(preview ?? (isDesignId(d) ? d : 'blocks'))
 })

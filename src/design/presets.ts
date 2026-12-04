@@ -1,12 +1,12 @@
 /**
  * Site-wide design presets.
  *
- * Pure data, no React. The CSS side lives in src/index.css under
- * "Design presets": each preset is a `[data-design='…']` token block, and
+ * Pure data, no React. The CSS side is one `[data-design='…']` token block per
+ * preset (src/design/table.css, and "Design presets" in src/index.css), and
  * the runtime sets `<html data-design>` (plus loads `fontHref()` for the
  * non-default fonts) when one is chosen.
  */
-export type DesignId = 'blocks' | 'paper' | 'studio'
+export type DesignId = 'table' | 'blocks' | 'paper' | 'studio'
 
 export type DesignPreset = {
   id: DesignId
@@ -20,6 +20,15 @@ export type DesignPreset = {
 }
 
 export const DESIGNS: Record<DesignId, DesignPreset> = {
+  table: {
+    id: 'table',
+    name: 'Light table',
+    tagline: 'A dark work desk, bright paper sheets, one orange.',
+    theme: { accent: '#ff7a45', accentFg: '#231007', ink: '#1c1b18', borderWidth: 1, radius: 6 },
+    // self-hosted through @fontsource-variable, so no font host is asked for anything
+    googleFamilies: [],
+    swatch: { bg: '#101c19', card: '#fffdf8', ink: '#1c1b18', accent: '#ff7a45', fontDisplay: "'Fraunces Variable', Georgia, serif" },
+  },
   blocks: {
     id: 'blocks',
     name: 'Blocks',
@@ -48,7 +57,7 @@ export const DESIGNS: Record<DesignId, DesignPreset> = {
   },
 }
 
-export const DESIGN_IDS: DesignId[] = ['blocks', 'paper', 'studio']
+export const DESIGN_IDS: DesignId[] = ['table', 'blocks', 'paper', 'studio']
 
 export const isDesignId = (s: unknown): s is DesignId => typeof s === 'string' && DESIGN_IDS.some((id) => id === s)
 

@@ -12,9 +12,9 @@
     <meta name="description" content="Print web pages without ads and do common PDF jobs free. Most tools run locally in your browser; server tools are clearly labelled. No account required." />
     <meta name="theme-color" content="#2B5BFF" />
     <title>PrintxPDF | Print only what matters. Fix any PDF.</title>
-    <!-- The default design uses the visitor's system fonts. This keeps text visible immediately,
-         avoids a render-blocking third-party request and still leaves the optional design presets
-         free to load their own face when an administrator explicitly selects one. -->
+    <!-- The default design serves its own fonts from this site (see src/index.css), so no font
+         host is asked for anything. Presets that need a hosted face load it only when an
+         administrator selects them. -->
     <!-- Google AdSense. It lives here rather than in the admin panel's Head HTML field because
          that field is injected after hydration, and the AdSense crawler reads the served HTML.
          prerender.mjs builds every page from this shell, so one line covers all of them.

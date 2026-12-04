@@ -158,7 +158,7 @@ export function Appearance({ cfg }: P) {
   const set = useSet()
   return (
     <>
-      <Card title="Design" desc="Three complete looks. Choosing one also sets its colours and shape below, which you can then adjust. To preview a design without publishing it, add ?design=paper (or studio, blocks) to any page URL.">
+      <Card title="Design" desc="Four looks. Choosing one also sets its colours and shape below, which you can then adjust. To preview a design without publishing it, add ?design=table (or studio, paper, blocks) to any page URL.">
         <div className="grid grid-3">
           {DESIGN_IDS.map((id) => {
             const d = DESIGNS[id]

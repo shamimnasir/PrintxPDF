@@ -22,6 +22,8 @@ let BASE = ''
 // the published design preset: crawlers and first paint should match what the runtime will apply
 let DESIGN = 'blocks'
 let DESIGN_FONT = null
+// the published lamp state, so the served page is already lit the way a first visit will be ('system' ships none)
+let THEME = null
 let CONFIG_JSON = '{}'
 let VERIFY_META = ''
 let MANIFEST = {}
@@ -181,7 +183,7 @@ function pageHtml(shell, { route, title, description, canonical, keywords, schem
   // the published config, inline, so the first client render matches this HTML (src/admin/config.ts reads it)
   const configScript = `<script id="pxp-config" type="application/json">${CONFIG_JSON.replace(/</g, '\\u003c')}</script>\n    `
   return shell
-    .replace(/<html([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\s*data-design="[^"]*"/, '').replace(/\s*lang="[^"]*"/, '').replace(/\s*dir="[^"]*"/, '')} lang="${esc(lang)}"${dir === 'rtl' ? ' dir="rtl"' : ''} data-design="${DESIGN}">`)
+    .replace(/<html([^>]*)>/, (_m, attrs) => `<html${attrs.replace(/\s*data-design="[^"]*"/, '').replace(/\s*data-theme="[^"]*"/, '').replace(/\s*lang="[^"]*"/, '').replace(/\s*dir="[^"]*"/, '')} lang="${esc(lang)}"${dir === 'rtl' ? ' dir="rtl"' : ''} data-design="${DESIGN}"${THEME ? ` data-theme="${THEME}"` : ''}>`)
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     // function replacers: a "$&" or "$'" in page text must not be read as a replacement pattern
@@ -207,6 +209,7 @@ async function main() {
   BASE = (process.env.VITE_BASE || '/').replace(/\/$/, '')
   DESIGN = isDesignId(cfg?.theme?.design) ? cfg.theme.design : 'blocks'
   DESIGN_FONT = fontHref(DESIGN)
+  THEME = ['dark', 'light'].includes(cfg?.theme?.defaultMode) ? cfg.theme.defaultMode : null
   const hiddenTools = new Set(cfg?.tools?.hidden || [])
   const hiddenPosts = new Set(cfg?.content?.hidden || [])
   const noindexAll = !!cfg?.seo?.noindexAll
