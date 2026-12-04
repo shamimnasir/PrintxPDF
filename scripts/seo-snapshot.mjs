@@ -26,11 +26,22 @@ async function snapshot() {
 const [cmd, a, b] = process.argv.slice(2)
 if (cmd === 'write') {
   const s = await snapshot()
+  // an empty dist/ would record nothing, and two empty snapshots would compare as equal
+  if (!Object.keys(s).length) {
+    console.error(`No pages found in ${DIST}. Run npm run build first.`)
+    process.exit(1)
+  }
   await writeFile(a, JSON.stringify(s))
   console.log(`${Object.keys(s).length} pages recorded in ${a}`)
 } else if (cmd === 'diff') {
   const x = JSON.parse(await readFile(a, 'utf8'))
   const y = JSON.parse(await readFile(b, 'utf8'))
+  for (const [file, snap] of [[a, x], [b, y]]) {
+    if (!Object.keys(snap).length) {
+      console.error(`${file} holds no pages, so there is nothing to compare.`)
+      process.exit(1)
+    }
+  }
   const problems = []
   for (const page of new Set([...Object.keys(x), ...Object.keys(y)])) {
     if (!x[page] || !y[page]) { problems.push(`${page}: ${x[page] ? 'removed' : 'added'}`); continue }

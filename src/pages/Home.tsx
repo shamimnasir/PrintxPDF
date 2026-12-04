@@ -26,6 +26,9 @@ export default function Home() {
   const cfg = useSiteConfig()
   const tools = useVisibleTools()
   const serverCount = tools.filter((t) => t.status === 'server').length
+  // a tool takes a file when it names what it accepts; the rest (calculators, text tools) take none
+  const tabFileCount = tools.filter((t) => t.accept.trim() && t.status !== 'server').length
+  const noFileCount = tools.length - serverCount - tabFileCount
   useSeo({
     title: `${cfg.site.name} | ${cfg.site.tagline}`,
     description: cfg.site.description,
@@ -91,8 +94,8 @@ export default function Home() {
       <section className="section-tight">
         <div className="container grid grid-2">
           <div className="card">
-            <h3>{tools.length - serverCount} tools run in this tab</h3>
-            <p>Your file stays on your computer. Close the tab and it is gone.</p>
+            <h3>{tabFileCount} file tools run in this tab</h3>
+            <p>Your file stays on your computer. Close the tab and it is gone. The other {noFileCount} tools, such as calculators and text tools, take no file at all.</p>
           </div>
           <div className="card">
             <h3>{serverCount} tools use our server</h3>
