@@ -46,17 +46,8 @@ body {
   align-items: center;
   gap: 8px;
 }
-.mark {
-  display: flex;
-  line-height: 0;
-}
-.wordmark {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.wordmark .x {
-  color: var(--acid);
+.logo {
+  display: block;
 }
 
 .tagline {

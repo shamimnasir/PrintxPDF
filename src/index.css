@@ -546,30 +546,17 @@ p {
   text-decoration: none;
   letter-spacing: calc(var(--ls-display) * 2 / 3);
 }
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  background: var(--acid);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  color: var(--acid-fg);
-}
-.brand-mark {
+/* the drawn logo: letters follow currentColor, the slash is always the logo orange */
+.logo :is(.logo-lockup, .logo-mark) {
   display: block;
   flex: 0 0 auto;
-  color: var(--acid);
-  filter: drop-shadow(3px 3px 0 var(--line));
 }
-.footer .brand-mark {
-  color: var(--acid);
-  --brand-paper: var(--footer-bg);
-}
-.logo .x {
-  color: var(--alarm);
+/* a phone header also holds search, theme, sign up and the menu button */
+@media (max-width: 430px) {
+  .header .logo :is(.logo-lockup, .logo-mark) {
+    width: auto;
+    height: 26px;
+  }
 }
 .nav {
   display: flex;

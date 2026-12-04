@@ -6,8 +6,7 @@ import { TOOL_ALIASES } from '../../content/toolAliases'
 import { useUser } from '../../features/account/useUser'
 import { applyTheme, store } from '../../lib/store'
 import { dismissAnnouncement, getAnnouncementSnapshot, getThemeSnapshot, subscribeAnnouncement, subscribeTheme } from './headerState'
-import { Wordmark } from './Wordmark'
-import { BrandMark } from './BrandMark'
+import { Logo } from './Logo'
 import { useSiteConfig } from '../../admin/useSiteConfig'
 import { LANGUAGE_DIRECTORY, LANGUAGE_ROUTES, localizedGuidePath } from '../../content/localizedGuideRoutes'
 import { CommandPalette, openToolSearch } from '../ui/CommandPalette'
@@ -110,8 +109,7 @@ export function Header() {
       <header className={`header ${menu ? 'menu-open' : ''}`}>
       <div className="container header-inner">
         <Link to="/" className="logo" aria-label={`${cfg.site.name} home`}>
-          <BrandMark />
-          <Wordmark name={cfg.site.name} />
+          <Logo name={cfg.site.name} />
         </Link>
 
         <nav id="main-nav" className="nav" aria-label="Main">

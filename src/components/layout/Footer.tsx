@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useVisibleTools } from '../../features/pdf/useTools'
 import { useSiteConfig } from '../../admin/useSiteConfig'
-import { Wordmark } from './Wordmark'
-import { BrandMark } from './BrandMark'
+import { Logo } from './Logo'
 import { authorPath } from '../../lib/seo'
 import { LANGUAGE_DIRECTORY } from '../../content/localizedGuideRoutes'
 
@@ -14,8 +13,7 @@ export function Footer() {
       <div className="container grid grid-4">
         <div>
           <div className="logo" style={{ color: 'var(--footer-fg)', marginBottom: '0.75rem' }}>
-            <BrandMark />
-            <Wordmark name={cfg.site.name} />
+            <Logo name={cfg.site.name} />
           </div>
           <p style={{ opacity: 0.8, maxWidth: '30ch' }}>
             {cfg.site.description}
