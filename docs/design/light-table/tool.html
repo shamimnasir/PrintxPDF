@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Light table: compress PDF (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./table.css">
+<style>
+.title{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:18px 0 22px}
+.title h1{font-size:clamp(38px,5vw,56px)}
+.safe{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--dim)}
+.safe::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6fd39a;margin-right:8px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.mat{border:1px solid var(--line);border-radius:14px;background:var(--desk-2);padding:22px;min-height:560px;display:flex;flex-direction:column}
+.matbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+.matbar b{color:var(--on);font-weight:500}
+.pages{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-content:center;padding:26px 6px}
+.pg{aspect-ratio:210/297;padding:14% 12%;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s;overflow:hidden}
+.pg i{display:block;height:3.2%;background:#d8d3c5;margin:6% 0;border-radius:1px}
+.pg i.h{height:6%;background:var(--ink);width:70%;margin-bottom:12%}
+.pg i.s{width:62%}
+.pg .pic{height:30%;background:linear-gradient(160deg,#c8d6cc,#8fa99c);margin:10% 0;border-radius:2px}
+.pg .chart{height:30%;display:flex;gap:8%;align-items:end;margin:10% 0}.pg .chart u{flex:1;background:var(--hot);opacity:.8}
+.pg em{position:absolute;bottom:5%;right:8%;font:normal 11px var(--sans);color:var(--soft)}
+.busy .pg{transform:scale(.93)}
+.bw .pg{filter:grayscale(1)}
+.meter{height:3px;background:var(--line);border-radius:3px;overflow:hidden;visibility:hidden}.busy .meter{visibility:visible}
+.meter span{display:block;height:100%;width:0;background:var(--hot)}.busy .meter span{width:100%;transition:width 1.4s ease-in-out}
+.panel{padding:24px;position:sticky;top:18px}
+.panel h2{font-size:26px;margin-bottom:14px}
+.opt{display:flex;gap:12px;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.opt:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt input{accent-color:var(--hot);margin-top:4px}
+.opt b{font-weight:500;display:block}.opt small{color:var(--soft);font-size:13px;display:block;line-height:1.4}
+.fine{display:none;margin:6px 0 12px;font-size:14px}.fine.on{display:block}
+.fine label{display:block;margin-top:10px}.fine input[type=range]{width:100%;accent-color:var(--hot)}
+.check{display:flex;gap:10px;font-size:14px;margin:12px 0;align-items:center}.check[hidden]{display:none}.check input{accent-color:var(--hot)}
+.panel .go{width:100%;padding:15px}
+.done{display:none}.is-done .done{display:block}.is-done .setup{display:none}
+.figure{font:400 52px/1.1 var(--serif);margin:6px 0}.figure s{font-size:24px;color:#a39d8e;margin-right:10px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 18px}
+.next .amt{text-align:center;border-radius:8px;font-size:14px}
+.tip{border-top:1px solid var(--rule);padding-top:16px}
+.tip .amt{padding:6px 12px;font-size:14px}
+.again{background:none;border:0;color:var(--soft);text-decoration:underline;margin-top:14px;font-size:14px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
+.how div{border-top:1px solid var(--line);padding-top:16px}
+.how b{font:400 40px var(--serif);color:var(--hot);display:block}
+.how p{color:var(--dim)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 4px}
+.faq summary{font:400 21px var(--serif);cursor:pointer}
+.faq p{color:var(--dim);margin-top:8px;max-width:70ch}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.panel{position:static}.mat{min-height:0}.how{grid-template-columns:minmax(0,1fr)}.pages{gap:12px;padding:18px 0}}
+</style></head><body>
+<header class="wrap" id="top"></header>
+<main class="wrap">
+ <div class="title"><div><p class="sub"><a href="tools.html#optimize">Optimize PDF</a></p><h1>Compress PDF</h1></div><span class="safe">Runs in this tab. Your file is not uploaded.</span></div>
+ <div class="bench" id="bench">
+  <div class="mat">
+   <div class="matbar"><span><b id="fname">sample-report.pdf</b> &nbsp;3 pages, 12.4 MB (sample figures)</span><label class="pill">Swap file<input type="file" accept=".pdf" hidden id="swap"></label></div>
+   <div class="pages" id="pages" aria-label="Pages of the sample file">
+    <div class="pg sheet"><i class="h"></i><i></i><i></i><i class="s"></i><div class="pic"></div><i></i><i></i><i class="s"></i><em>1</em></div>
+    <div class="pg sheet"><i></i><i></i><i></i><i class="s"></i><div class="chart"><u style="height:45%"></u><u style="height:70%"></u><u style="height:55%"></u><u style="height:95%"></u></div><i></i><i></i><i class="s"></i><em>2</em></div>
+    <div class="pg sheet"><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><em>3</em></div>
+   </div>
+   <div class="meter"><span></span></div>
+  </div>
+  <aside class="panel sheet">
+   <div class="setup">
+    <h2>How much to shrink</h2>
+    <label class="opt"><input type="radio" name="level" value="light" checked><span><b>Light</b><small>Keeps text selectable. Also removes hidden details such as author and keywords.</small></span></label>
+    <label class="opt"><input type="radio" name="level" value="medium"><span><b>Medium</b><small>Pages become images. Text can no longer be selected.</small></span></label>
+    <label class="opt"><input type="radio" name="level" value="strong"><span><b>Strong</b><small>Smallest file, lower quality. Text can no longer be selected.</small></span></label>
+    <label class="opt"><input type="radio" name="level" value="custom"><span><b>Custom</b><small>Choose resolution and quality.</small></span></label>
+    <div class="fine" id="fine"><label>Resolution: <output>110</output> dpi<input type="range" min="50" max="220" step="10" value="110"></label><label>Picture quality: <output>70</output>%<input type="range" min="30" max="95" step="5" value="70"></label></div>
+    <label class="check" id="bwrow" hidden><input type="checkbox" id="bw"> Black and white, smaller still</label>
+    <button class="go" id="run" type="button" style="margin-top:6px">Compress this PDF</button>
+   </div>
+   <div class="done" role="status">
+    <p class="soft">Ready (sample result)</p>
+    <p class="figure"><s>12.4</s><span id="after">9.8</span> MB</p>
+    <button class="go" type="button">Download PDF</button>
+    <p style="margin-top:18px;font-weight:500">Keep it on the table</p>
+    <div class="next"><a class="amt" href="tools.html?q=sign">Sign it</a><a class="amt" href="tools.html?q=redact">Black out</a><a class="amt" href="tools.html?q=merge">Merge more</a><a class="amt" href="home.html">Start over</a></div>
+    <div class="tip"><p class="soft" style="font-size:14px;margin-bottom:8px">Did this save you time? A gift is optional.</p><div class="amts"><button class="amt" aria-pressed="false">$3</button><button class="amt" aria-pressed="true">$5</button><button class="amt" aria-pressed="false">$10</button><button class="amt" type="button" style="border-color:var(--hot)">Donate</button></div></div>
+    <button class="again" id="back" type="button">Change settings</button>
+   </div>
+  </aside>
+ </div>
+ <section><div class="head"><h2>Three moves</h2></div><div class="how"><div><b>1</b><h3>Put the file down</h3><p>Drop a PDF on the table or choose it from your device.</p></div><div><b>2</b><h3>Choose how hard to squeeze</h3><p>Light keeps text selectable. The stronger levels suit scans.</p></div><div><b>3</b><h3>Take it, or keep going</h3><p>Download the result, or pass the same file to another tool.</p></div></div></section>
+ <section><div class="head"><h2>Good to know</h2></div><div class="faq"><details open><summary>Will the quality drop?</summary><p>Not on Light. Medium, Strong and Custom turn each page into a picture, so check small text before you send it.</p></details><details><summary>Is my file uploaded?</summary><p>No. This tool runs inside your browser tab.</p></details><details><summary>Why did my file barely shrink?</summary><p>Files that are mostly text are often small already. The stronger levels help most with scans and large pictures.</p></details></div></section>
+</main>
+<footer class="wrap" id="bottom"></footer>
+<script src="./data.js"></script><script src="./table.js"></script>
+<script>
+chrome('tool')
+const bench = $('#bench')
+try { if (sessionStorage.ltFile) $('#fname').textContent = sessionStorage.ltFile } catch {}
+$('#swap').onchange = (e) => e.target.files[0] && ($('#fname').textContent = e.target.files[0].name)
+const level = () => $('input[name=level]:checked').value
+$$('input[name=level]').forEach((r) => (r.onchange = () => { $('#fine').classList.toggle('on', level() === 'custom'); $('#bwrow').hidden = level() === 'light'; if (level() === 'light') { $('#bw').checked = false; bench.classList.remove('bw') } }))
+$$('.fine input').forEach((i) => (i.oninput = () => (i.parentElement.querySelector('output').value = i.value)))
+$('#bw').onchange = (e) => bench.classList.toggle('bw', e.target.checked)
+$('#run').onclick = () => {
+  bench.classList.add('busy'); $('#run').textContent = 'Compressing'
+  setTimeout(() => { bench.classList.remove('busy'); $('#after').textContent = { light: '9.8', medium: '4.6', strong: '2.1', custom: '3.9' }[level()]; bench.classList.add('is-done'); $('#run').textContent = 'Compress this PDF' }, 1500)
+}
+$('#back').onclick = () => bench.classList.remove('is-done')
+</script></body></html>

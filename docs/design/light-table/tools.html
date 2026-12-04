@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Light table: all tools (mockup)</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="./table.css">
+<style>
+.top{padding:26px 0 10px;text-align:center}
+.top h1{font-size:clamp(40px,5.6vw,66px)}
+.find{margin:24px auto 0;max-width:640px;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 22px;border-radius:999px}
+.find input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-size:18px;padding:8px 0}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;margin-top:36px;align-items:start}
+.tabs{position:sticky;top:18px;display:flex;flex-direction:column;max-height:calc(100vh - 36px);overflow:auto}
+.tabs button{display:flex;justify-content:space-between;gap:10px;background:none;border:0;border-left:2px solid var(--line);padding:7px 12px;text-align:left;color:var(--dim);font-size:14px}
+.tabs button[aria-pressed="true"]{border-color:var(--hot);color:var(--on);background:var(--desk-2)}
+.folder{margin-bottom:34px}
+.lab{display:inline-block;background:var(--paper);color:var(--ink);border-radius:10px 10px 0 0;padding:10px 22px 6px;font:400 22px var(--serif);border-top:3px solid var(--hot)}
+.folder .sheet{border-radius:0 6px 6px 6px;padding:8px 22px 14px}
+.folder .blurb{color:var(--soft);padding:10px 0 6px;font-size:14px;border-bottom:1px solid var(--rule)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--rule);transition:padding .15s}
+.item:hover{padding-left:8px}
+.item b{font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.item:hover b{color:#a8421a}
+.item small{display:block;color:var(--soft);font-size:13px}
+.none{padding:40px;text-align:center;display:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:20px}.tabs{position:static;flex-direction:row;overflow-x:auto;gap:8px;max-height:none;padding-bottom:6px;min-width:0}.tabs button{border:1px solid var(--line);border-radius:999px;white-space:nowrap}.tabs button[aria-pressed="true"]{border-color:var(--hot)}}
+@media(max-width:620px){.list{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="wrap" id="top"></header>
+<main class="wrap">
+ <div class="top"><h1>Everything in the drawers</h1><p class="sub" id="sum" style="margin:10px auto 0"></p>
+  <div class="find sheet" id="find"><input id="q" type="search" aria-label="Search tools" placeholder="What do you need to do?" autocomplete="off"><span class="tag">press /</span></div></div>
+ <div class="layout"><div class="tabs" id="tabs"></div><div><div id="out"></div><div class="sheet none" id="none">Nothing matches. Try a shorter word, like pdf or image.</div></div></div>
+</main>
+<footer class="wrap" id="bottom"></footer>
+<script src="./data.js"></script><script src="./table.js"></script>
+<script>
+chrome('tools')
+const q = $('#q')
+const server = DATA.tools.filter((t) => t.v).length
+$('#sum').textContent = `${DATA.tools.length} free tools. ${DATA.tools.length - server} run in your browser, and the ${server} that use our server are marked.`
+let cat = DATA.cats.some((c) => c.id === location.hash.slice(1)) ? location.hash.slice(1) : ''
+q.value = new URLSearchParams(location.search).get('q') || ''
+function draw() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean)
+  const hit = (t) => words.every((w) => (t.n + ' ' + t.d + ' ' + t.s).toLowerCase().includes(w))
+  $('#tabs').innerHTML = [{ id: '', label: 'Every drawer', count: DATA.tools.length }, ...DATA.cats].map((c) => `<button type="button" data-c="${c.id}" aria-pressed="${c.id === cat}">${esc(c.label)}<span>${c.count}</span></button>`).join('')
+  const html = DATA.cats.filter((c) => !cat || c.id === cat).map((c) => {
+    const list = DATA.tools.filter((t) => t.c === c.id && hit(t))
+    if (!list.length) return ''
+    return `<section class="folder" style="padding:0"><h2 class="lab">${esc(c.label)}</h2><div class="sheet"><p class="blurb">${esc(c.blurb)}</p><div class="list">${list.map((t) => `<a class="item" href="${t.s === 'compress-pdf' ? 'tool.html' : 'https://printxpdf.com/tools/' + t.s}"><b>${esc(t.n)}${t.v ? '<span class="tag srv">uses our server</span>' : ''}</b><small>${esc(t.d)}</small></a>`).join('')}</div></div></section>`
+  }).join('')
+  $('#out').innerHTML = html
+  $('#none').style.display = html ? 'none' : 'block'
+}
+$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; draw() } }
+q.oninput = () => { cat = ''; draw() }
+addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus() } })
+draw()
+</script></body></html>

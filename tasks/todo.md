@@ -425,3 +425,18 @@ They have NO OCR, NO PDF to Word/Excel/PowerPoint, NO PDF/A, NO ebooks, nothing 
 - Released: PRs 2 and 3 merged into main (da38e14), Vercel deployed it, Worker deployed as
   version fad5c83b. Live /donate hands off to Stripe Checkout (checked without paying).
 - Still open: existing Stripe subscriptions must be cancelled in Stripe.
+
+## Phase 13 (2026-12-04): Light table redesign, planned, waiting for approval
+
+Spec: `docs/superpowers/specs/2026-12-04-light-table-design.md`.
+Steps: `docs/superpowers/plans/2026-12-04-light-table.md`.
+
+- [ ] 1. Branch and SEO baseline
+- [ ] 2. `table` design preset, self-hosted fonts, tokens
+- [ ] 3. Contrast sweep across pages, desk and daylight
+- [ ] 4. Carry a dropped file between pages
+- [ ] 5. Home page
+- [ ] 6. Quiet tool pages, next actions
+- [ ] 7. Tools index as drawers
+- [ ] 8. Full verification, record, ask before release
+- [ ] Organized header menu (added 2026-12-04: keep every link for SEO, less clutter; runs after the theme task)
