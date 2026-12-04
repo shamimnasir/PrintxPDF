@@ -15,7 +15,7 @@
           "save online receipt"
         ],
         "answer": "Para imprimir un recibo web con claridad, usa primero la opción Descargar o Imprimir del sitio donde hiciste la compra. Si el recibo es una página pública con menús o anuncios, ábrela en Web Page Cleaner y guarda la vista limpia como PDF. Las páginas privadas detrás de un inicio de sesión pueden no cargarse desde una URL pegada. Revisa importes, fecha, impuestos y número de pedido antes de archivar el archivo.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpiar e imprimir una página web",
         "body": [
           {
@@ -28,7 +28,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar e imprimir una página web"
           },
           {
@@ -128,7 +128,7 @@
           "save a clean recipe page"
         ],
         "answer": "Para imprimir una receta sin anuncios, busca primero el botón “Imprimir receta” o “Saltar a la receta” del sitio. Si solo tienes una página pública con anuncios y menús, [Web Page Cleaner](/print) puede preparar una vista más clara para imprimir o guardar como PDF. Revisa los ingredientes, cantidades, temperatura y pasos: algunos sitios ocultan información en secciones desplegables.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Imprimir una página web limpia",
         "body": [
           {
@@ -162,7 +162,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Imprimir una página web limpia"
           },
           {
@@ -193,6 +193,14 @@
                 "No conserva la sesión del sitio."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "Ajusta la vista limpia antes de imprimir"
+          },
+          {
+            "t": "p",
+            "x": "En Web Page Cleaner, el modo «Delete» quita cualquier bloque en el que hagas clic, como la historia inicial, un vídeo o una lista de otras recetas. El menú «Style» permite poner las imágenes en tamaño pequeño o quitarlas, lo que ahorra papel y tinta, y un texto más grande se lee mejor en la cocina. «Page break» puede separar los ingredientes y los pasos en páginas distintas. Si el sitio bloquea los lectores, copia el texto de la receta y usa la pestaña «Paste text»: el texto pegado se limpia en tu pestaña."
           },
           {
             "t": "h2",
@@ -237,7 +245,7 @@
           "archive dynamic web page"
         ],
         "answer": "Para guardar una página web dinámica como registro, fija primero el estado que necesitas conservar, como la fecha, el precio o el resultado de una búsqueda. Usa la descarga o impresión del sitio si la ofrece; guarda como PDF desde el navegador y comprueba que se vea la información correcta. Web Page Cleaner puede ayudar con páginas públicas, pero el contenido que carga con scripts puede faltar. Conserva la URL y la hora de acceso.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Guardar una página web como PDF",
         "body": [
           {
@@ -271,7 +279,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Guardar una página web como PDF"
           },
           {
@@ -346,7 +354,7 @@
           "save webpage print to PDF"
         ],
         "answer": "Para corregir márgenes al imprimir desde el navegador, abre la vista previa y ajusta Márgenes, Escala y Tamaño del papel antes de imprimir. Prueba primero los márgenes predeterminados; si el contenido se corta, reduce la escala o elige márgenes personalizados. Los límites físicos de la impresora y los estilos CSS del sitio también afectan al resultado. Revisa una página de prueba antes de guardar o imprimir todo.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Ajustar márgenes de impresión",
         "body": [
           {
@@ -384,7 +392,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar una página web"
           },
           {
@@ -459,7 +467,7 @@
           "browser print background graphics"
         ],
         "answer": "Para imprimir una página web con fondo oscuro, abre la vista previa del navegador y comprueba si el sitio incluye sus colores de fondo. Si el fondo no aparece, activa “gráficos de fondo” en los ajustes de impresión; si consume demasiada tinta, usa el modo claro del sitio o una versión limpia. Revisa el contraste y el texto en una página de prueba antes de imprimir todo.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Imprimir una página web limpia",
         "body": [
           {
@@ -497,7 +505,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Imprimir una página web limpia"
           },
           {
@@ -572,7 +580,7 @@
           "print web page"
         ],
         "answer": "Para crear una versión accesible para imprimir, simplifica el contenido, conserva títulos descriptivos y enlaces útiles, y comprueba el orden de lectura antes de guardar como PDF. Web Page Cleaner puede quitar elementos visuales de páginas compatibles; después revisa el PDF con teclado o un lector de pantalla.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpiar e imprimir una página web",
         "body": [
           {
@@ -585,7 +593,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar e imprimir una página web"
           },
           {
@@ -685,7 +693,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Elige qué necesita ver la otra persona. Si vas a compartir un PDF, comprueba nombres, enlaces y datos personales; usa una redacción real para ocultar contenido, no una simple marca visual.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpiar e imprimir una página web",
         "body": [
           {
@@ -698,7 +706,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar e imprimir una página web"
           },
           {
@@ -802,7 +810,7 @@
           "Web Page Cleaner"
         ],
         "answer": "En la vista previa, prueba márgenes pequeños y una escala legible. Si el artículo queda partido, cambia la escala o guarda una versión limpia con Web Page Cleaner y vuelve a revisar cada salto de página.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpiar e imprimir una página web",
         "body": [
           {
@@ -815,7 +823,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar e imprimir una página web"
           },
           {
@@ -919,7 +927,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Si solo necesitas una sección, copia el texto y los enlaces relevantes en un documento que controles y guárdalo como PDF. No supongas que “Imprimir” exportará únicamente el texto seleccionado.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpiar e imprimir una página web",
         "body": [
           {
@@ -932,7 +940,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar e imprimir una página web"
           },
           {
@@ -1036,7 +1044,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Compara el primer, medio y último tramo del PDF con la página original. Comprueba también títulos, tablas, enlaces, fechas y cualquier cifra que deba conservarse.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpiar e imprimir una página web",
         "body": [
           {
@@ -1049,7 +1057,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpiar e imprimir una página web"
           },
           {
@@ -1158,7 +1166,7 @@
           "save online receipt"
         ],
         "answer": "Para imprimir um recibo da web com clareza, use primeiro a opção Baixar ou Imprimir da loja. Se o recibo for uma página pública cheia de menus ou anúncios, abra o Web Page Cleaner e salve a visualização limpa em PDF. Páginas privadas que exigem login podem não abrir por uma URL colada. Confira valores, data, impostos e número do pedido antes de arquivar.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpar e imprimir uma página da web",
         "body": [
           {
@@ -1171,7 +1179,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar e imprimir uma página da web"
           },
           {
@@ -1271,7 +1279,7 @@
           "save a clean recipe page"
         ],
         "answer": "Para imprimir uma receita sem anúncios, procure primeiro “Imprimir receita” ou “Ir para a receita” no site. Se você só tiver uma página pública com anúncios e menus, o [Web Page Cleaner](/print) pode preparar uma versão mais limpa para imprimir ou salvar em PDF. Confira ingredientes, quantidades, temperatura e etapas: alguns sites ocultam conteúdo em seções expansíveis.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Imprimir uma página limpa",
         "body": [
           {
@@ -1305,7 +1313,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Imprimir uma página limpa"
           },
           {
@@ -1336,6 +1344,14 @@
                 "Não mantém sua sessão no site."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "Ajuste a visualização limpa antes de imprimir"
+          },
+          {
+            "t": "p",
+            "x": "No Web Page Cleaner, o modo «Delete» remove qualquer bloco em que você clicar, como a história de abertura, um vídeo ou uma lista de outras receitas. O menu «Style» deixa as imagens pequenas ou as remove, o que economiza papel e tinta, e um texto maior é mais fácil de ler na cozinha. «Page break» pode colocar os ingredientes e o modo de preparo em páginas separadas. Se o site bloquear leitores, copie o texto da receita e use a aba «Paste text»: o texto colado é limpo na sua aba."
           },
           {
             "t": "h2",
@@ -1380,7 +1396,7 @@
           "archive dynamic web page"
         ],
         "answer": "Para salvar uma página dinâmica como registro, defina primeiro o estado que precisa preservar, como data, preço ou resultado de uma busca. Use o download ou a impressão do site quando disponível; salve em PDF pelo navegador e confira os dados exibidos. O Web Page Cleaner pode ajudar em páginas públicas, mas conteúdo carregado por scripts pode faltar. Guarde a URL e o horário de acesso.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Salvar uma página da web em PDF",
         "body": [
           {
@@ -1414,7 +1430,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Salvar uma página da web em PDF"
           },
           {
@@ -1489,7 +1505,7 @@
           "save webpage print to PDF"
         ],
         "answer": "Para corrigir margens ao imprimir pelo navegador, abra a prévia e ajuste Margens, Escala e Tamanho do papel antes de imprimir. Comece pelas margens padrão; se o conteúdo for cortado, reduza a escala ou escolha margens personalizadas. Os limites físicos da impressora e o CSS do site também afetam o resultado. Confira uma página antes de salvar ou imprimir tudo.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Ajustar margens de impressão",
         "body": [
           {
@@ -1527,7 +1543,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar uma página web"
           },
           {
@@ -1558,6 +1574,14 @@
                 "O texto pode ficar pequeno demais."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "Defina as margens na visualização limpa"
+          },
+          {
+            "t": "p",
+            "x": "Se as configurações do navegador não resolverem, a causa pode ser o estilo de impressão da própria página. O Web Page Cleaner refaz o artigo em uma única coluna, e o menu «Style» oferece margens estreitas, normais ou largas e papel A4 ou Carta. Imagens e tabelas largas costumam causar cortes: deixe as imagens pequenas ou remova um bloco largo com o modo «Delete». A caixa de impressão ainda aplica a própria margem, então confira a visualização mais uma vez antes de imprimir."
           },
           {
             "t": "h2",
@@ -1602,7 +1626,7 @@
           "browser print background graphics"
         ],
         "answer": "Para imprimir uma página web com fundo escuro, abra a prévia do navegador e veja se as cores de fundo estão incluídas. Se o fundo não aparecer, ative “gráficos de fundo” nas configurações de impressão; se gastar tinta demais, use o tema claro do site ou uma versão limpa. Confira contraste e texto em uma página de teste antes de imprimir tudo.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Imprimir uma página web limpa",
         "body": [
           {
@@ -1640,7 +1664,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Imprimir uma página web limpa"
           },
           {
@@ -1715,7 +1739,7 @@
           "print web page"
         ],
         "answer": "Para criar uma versão acessível para imprimir, simplifique o conteúdo, mantenha títulos descritivos e links úteis e confira a ordem de leitura antes de salvar como PDF. O Web Page Cleaner pode remover elementos visuais de páginas compatíveis; depois, revise o PDF com teclado ou leitor de tela.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpar e imprimir uma página web",
         "body": [
           {
@@ -1728,7 +1752,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar e imprimir uma página web"
           },
           {
@@ -1828,7 +1852,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Defina o que a outra pessoa precisa ver. Antes de compartilhar um PDF, confira nomes, links e dados pessoais; use uma redação real para ocultar conteúdo, não apenas uma marca visual.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpar e imprimir uma página web",
         "body": [
           {
@@ -1841,7 +1865,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar e imprimir uma página web"
           },
           {
@@ -1945,7 +1969,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Na pré-visualização, teste margens menores e uma escala legível. Se o artigo ficar dividido, ajuste a escala ou gere uma versão limpa com o Web Page Cleaner e confira cada quebra de página.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpar e imprimir uma página web",
         "body": [
           {
@@ -1958,7 +1982,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar e imprimir uma página web"
           },
           {
@@ -2062,7 +2086,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Se precisar de uma seção, copie o texto e os links relevantes para um documento que você controla e salve como PDF. Não presuma que “Imprimir” exportará somente o texto selecionado.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpar e imprimir uma página web",
         "body": [
           {
@@ -2075,7 +2099,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar e imprimir uma página web"
           },
           {
@@ -2179,7 +2203,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Compare o começo, o meio e o fim do PDF com a página original. Confira também títulos, tabelas, links, datas e números que precisam ser preservados.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Limpar e imprimir uma página web",
         "body": [
           {
@@ -2192,7 +2216,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Limpar e imprimir uma página web"
           },
           {
@@ -2301,7 +2325,7 @@
           "save online receipt"
         ],
         "answer": "वेब रसीद साफ़ प्रिंट करने के लिए पहले खरीदारी वाली साइट का Download या Print विकल्प चुनें। अगर रसीद सार्वजनिक पेज पर विज्ञापनों और मेन्यू से घिरी हो, तो Web Page Cleaner में खोलकर साफ़ दृश्य को PDF में सेव करें। लॉगिन के पीछे का निजी पेज पेस्ट किए URL से नहीं खुल सकता। संग्रह से पहले रकम, तारीख, टैक्स और ऑर्डर नंबर जाँचें।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज साफ़ करके प्रिंट करें",
         "body": [
           {
@@ -2314,7 +2338,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करके प्रिंट करें"
           },
           {
@@ -2414,7 +2438,7 @@
           "save a clean recipe page"
         ],
         "answer": "बिना विज्ञापन रेसिपी प्रिंट करने के लिए पहले वेबसाइट का “Print recipe” या “Jump to recipe” विकल्प देखें। अगर केवल सार्वजनिक और अव्यवस्थित पेज है, तो [Web Page Cleaner](/print) प्रिंट या PDF के लिए साफ़ दृश्य बना सकता है। सामग्री, मात्रा, तापमान और चरण जाँचें; कुछ साइटें जानकारी को खुलने वाले हिस्सों में छिपाती हैं।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "साफ़ वेब पेज प्रिंट करें",
         "body": [
           {
@@ -2448,7 +2472,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "साफ़ वेब पेज प्रिंट करें"
           },
           {
@@ -2479,6 +2503,14 @@
                 "यह साइट का लॉगिन सत्र नहीं रखता।"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "प्रिंट से पहले साफ़ व्यू को ठीक करें"
+          },
+          {
+            "t": "p",
+            "x": "Web Page Cleaner में «Delete» मोड किसी भी ब्लॉक को हटा देता है जिस पर आप क्लिक करते हैं, जैसे शुरुआती कहानी, वीडियो या दूसरी रेसिपी की सूची। «Style» मेनू से तस्वीरें छोटी की जा सकती हैं या हटाई जा सकती हैं, जिससे कागज़ और स्याही बचती है, और बड़ा टेक्स्ट रसोई में पढ़ना आसान होता है। «Page break» से सामग्री और बनाने की विधि अलग पन्नों पर रखी जा सकती है। अगर साइट रीडर को रोकती है, तो रेसिपी का टेक्स्ट कॉपी करें और «Paste text» टैब इस्तेमाल करें: चिपकाया गया टेक्स्ट आपके टैब में ही साफ़ होता है।"
           },
           {
             "t": "h2",
@@ -2522,8 +2554,8 @@
           "save webpage as PDF",
           "archive dynamic web page"
         ],
-        "answer": "डायनामिक वेब पेज को रिकॉर्ड के रूप में सेव करने से पहले वह स्थिति चुनें जिसे सुरक्षित रखना है—जैसे तारीख, कीमत या खोज परिणाम। साइट का डाउनलोड या प्रिंट विकल्प उपलब्ध हो तो वही लें; ब्राउज़र से PDF सेव करें और दिख रहे डेटा की पुष्टि करें। Web Page Cleaner सार्वजनिक पेज साफ़ कर सकता है, पर स्क्रिप्ट से लोड सामग्री छूट सकती है। URL और देखने का समय साथ रखें।",
-        "tool": "website-to-pdf",
+        "answer": "डायनामिक वेब पेज को रिकॉर्ड के रूप में सेव करने से पहले वह स्थिति चुनें जिसे सुरक्षित रखना है, जैसे तारीख, कीमत या खोज परिणाम। साइट का डाउनलोड या प्रिंट विकल्प उपलब्ध हो तो वही लें; ब्राउज़र से PDF सेव करें और दिख रहे डेटा की पुष्टि करें। Web Page Cleaner सार्वजनिक पेज साफ़ कर सकता है, पर स्क्रिप्ट से लोड सामग्री छूट सकती है। URL और देखने का समय साथ रखें।",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज PDF में सेव करें",
         "body": [
           {
@@ -2557,7 +2589,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज PDF में सेव करें"
           },
           {
@@ -2632,7 +2664,7 @@
           "save webpage print to PDF"
         ],
         "answer": "ब्राउज़र से प्रिंट करते समय मार्जिन ठीक करने के लिए प्रिंट प्रीव्यू खोलें और प्रिंट करने से पहले Margins, Scale और Paper size बदलें। पहले डिफ़ॉल्ट मार्जिन आज़माएँ; सामग्री कटे तो स्केल कम करें या कस्टम मार्जिन चुनें। प्रिंटर की भौतिक सीमा और वेबसाइट का CSS भी असर डालता है। सब प्रिंट करने से पहले एक पेज जाँचें।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "प्रिंट मार्जिन ठीक करें",
         "body": [
           {
@@ -2670,7 +2702,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करें"
           },
           {
@@ -2701,6 +2733,14 @@
                 "टेक्स्ट बहुत छोटा हो सकता है।"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "साफ़ व्यू में मार्जिन सेट करें"
+          },
+          {
+            "t": "p",
+            "x": "अगर ब्राउज़र की सेटिंग से लेआउट ठीक नहीं होता, तो कारण पेज की अपनी प्रिंट स्टाइल हो सकती है। Web Page Cleaner लेख को एक ही कॉलम में फिर से बनाता है, और उसके «Style» मेनू में संकरे, सामान्य और चौड़े मार्जिन तथा A4 या Letter कागज़ के विकल्प हैं। चौड़ी तस्वीरें और तालिकाएँ अक्सर कटने की वजह होती हैं: तस्वीरें छोटी करें या «Delete» मोड से कोई चौड़ा ब्लॉक हटाएँ। प्रिंट डायलॉग अपना मार्जिन भी जोड़ता है, इसलिए प्रिंट करने से पहले प्रीव्यू एक बार फिर देखें।"
           },
           {
             "t": "h2",
@@ -2745,7 +2785,7 @@
           "browser print background graphics"
         ],
         "answer": "डार्क बैकग्राउंड वाला वेब पेज प्रिंट करने के लिए ब्राउज़र प्रीव्यू खोलें और देखें कि बैकग्राउंड रंग शामिल हैं या नहीं। रंग न दिखें तो Print settings में Background graphics चालू करें; स्याही बचानी हो तो साइट का लाइट थीम या साफ़ दृश्य चुनें। पूरा पेज प्रिंट करने से पहले एक पेज पर कंट्रास्ट और छोटा टेक्स्ट जाँचें।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "साफ़ वेब पेज प्रिंट करें",
         "body": [
           {
@@ -2783,7 +2823,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "साफ़ वेब पेज प्रिंट करें"
           },
           {
@@ -2858,7 +2898,7 @@
           "print web page"
         ],
         "answer": "प्रिंट के लिए सुलभ संस्करण बनाने हेतु सामग्री सरल रखें, स्पष्ट शीर्षक और उपयोगी लिंक बनाए रखें, और PDF सेव करने से पहले पढ़ने का क्रम जाँचें। Web Page Cleaner समर्थित पेजों से दृश्य अव्यवस्था हटा सकता है; फिर PDF को कीबोर्ड या स्क्रीन रीडर से जाँचें।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज साफ़ करके प्रिंट करें",
         "body": [
           {
@@ -2871,7 +2911,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करके प्रिंट करें"
           },
           {
@@ -2971,7 +3011,7 @@
           "Web Page Cleaner"
         ],
         "answer": "तय करें कि दूसरे व्यक्ति को क्या देखना चाहिए। PDF साझा करने से पहले नाम, लिंक और निजी जानकारी जाँचें। सामग्री छिपाने के लिए वास्तविक रेडैक्शन करें, केवल दिखने वाला निशान नहीं।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज साफ़ करके प्रिंट करें",
         "body": [
           {
@@ -2984,7 +3024,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करके प्रिंट करें"
           },
           {
@@ -3088,7 +3128,7 @@
           "Web Page Cleaner"
         ],
         "answer": "प्रीव्यू में छोटे मार्जिन और पढ़ने योग्य स्केल आज़माएँ। लेख गलत जगह टूटे तो स्केल बदलें या Web Page Cleaner से साफ़ संस्करण बनाकर हर पेज ब्रेक फिर जाँचें।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज साफ़ करके प्रिंट करें",
         "body": [
           {
@@ -3101,7 +3141,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करके प्रिंट करें"
           },
           {
@@ -3205,7 +3245,7 @@
           "Web Page Cleaner"
         ],
         "answer": "अगर सिर्फ एक सेक्शन चाहिए, तो संबंधित टेक्स्ट और लिंक अपने नियंत्रण वाले दस्तावेज़ में कॉपी करके PDF सेव करें। यह न मानें कि “प्रिंट” केवल चयनित टेक्स्ट निर्यात करेगा।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज साफ़ करके प्रिंट करें",
         "body": [
           {
@@ -3218,7 +3258,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करके प्रिंट करें"
           },
           {
@@ -3322,7 +3362,7 @@
           "Web Page Cleaner"
         ],
         "answer": "PDF के पहले, बीच और आखिरी हिस्से को मूल पेज से तुलना करें। शीर्षक, तालिका, लिंक, तारीख और जरूरी संख्याएँ भी जाँचें।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "वेब पेज साफ़ करके प्रिंट करें",
         "body": [
           {
@@ -3335,7 +3375,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "वेब पेज साफ़ करके प्रिंट करें"
           },
           {
@@ -3444,7 +3484,7 @@
           "save online receipt"
         ],
         "answer": "لطباعة إيصال ويب بوضوح، استخدم أولًا خيار التنزيل أو الطباعة في موقع الشراء. إذا كان الإيصال صفحة عامة مليئة بالقوائم أو الإعلانات، افتح Web Page Cleaner واحفظ العرض النظيف PDF. قد لا تُحمّل الصفحات الخاصة التي تتطلب تسجيل الدخول عبر رابط ملصوق. راجع المبالغ والتاريخ والضرائب ورقم الطلب قبل أرشفة الملف.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "تنظيف صفحة ويب وطباعتها",
         "body": [
           {
@@ -3457,7 +3497,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب وطباعتها"
           },
           {
@@ -3516,6 +3556,14 @@
           },
           {
             "t": "h2",
+            "x": "عندما تكون صفحة الإيصال خلف تسجيل الدخول"
+          },
+          {
+            "t": "p",
+            "x": "لا يستطيع الرابط الملصق الوصول إلى صفحة داخل حسابك. اطبعها من المتصفح وأنت مسجل الدخول، أو احفظ الصفحة كملف HTML من قائمة المتصفح ثم افتحها في Web Page Cleaner من تبويب «Open a saved page». يُقرأ الملف المحفوظ داخل تبويبك، فلا يُرسل رابط الطلب إلى أي مكان. قبل الحفظ، تحقق من بقاء كل بند وكل خصم وسطر الضريبة."
+          },
+          {
+            "t": "h2",
             "x": "احمِ بيانات الإيصال"
           },
           {
@@ -3557,7 +3605,7 @@
           "save a clean recipe page"
         ],
         "answer": "لطباعة وصفة بلا إعلانات، ابحث أولًا عن زر «طباعة الوصفة» أو «الانتقال إلى الوصفة» في الموقع. إذا لم يتوفر إلا رابط عام مزدحم، يمكن لـ [Web Page Cleaner](/print) إعداد عرض أنظف للطباعة أو الحفظ PDF. تحقق من المكونات والكميات والحرارة والخطوات، لأن بعض المواقع تخفي المحتوى في أقسام قابلة للفتح.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "طباعة صفحة ويب نظيفة",
         "body": [
           {
@@ -3591,7 +3639,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "طباعة صفحة ويب نظيفة"
           },
           {
@@ -3622,6 +3670,18 @@
                 "لا يحتفظ بجلسة الموقع."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "عدّل العرض النظيف قبل الطباعة"
+          },
+          {
+            "t": "p",
+            "x": "في Web Page Cleaner، يحذف وضع «Delete» أي كتلة تنقر عليها، مثل القصة الافتتاحية أو مقطع الفيديو أو قائمة الوصفات الأخرى. اسحب الفأرة لحذف عدة كتل مرة واحدة، واستخدم التراجع إذا حذفت أكثر من اللازم. تتيح قائمة «Style» تصغير الصور أو إخفاءها، وهذا يوفر الورق والحبر، كما أن الخط الأكبر أسهل في القراءة داخل المطبخ."
+          },
+          {
+            "t": "p",
+            "x": "يضع خيار «Page break» المكونات وطريقة التحضير في صفحتين منفصلتين، ويضيف خيار «Note» مربعًا مطبوعًا فوق أي كتلة، مثل ملاحظة لمضاعفة الكمية. إذا منع الموقع القارئ، فانسخ نص الوصفة واستخدم تبويب «Paste text»، إذ يُنظَّف النص الملصق داخل تبويبك من دون جلب أي رابط."
           },
           {
             "t": "h2",
@@ -3666,7 +3726,7 @@
           "archive dynamic web page"
         ],
         "answer": "لحفظ صفحة ويب ديناميكية كسجل، حدد أولًا الحالة التي تريد الاحتفاظ بها، مثل التاريخ أو السعر أو نتيجة البحث. استخدم تنزيل الموقع أو الطباعة إن توفرا، واحفظ PDF من المتصفح ثم تحقق من البيانات الظاهرة. قد يساعد Web Page Cleaner مع الصفحات العامة، لكن المحتوى الذي تحمّله البرامج النصية قد لا يظهر. احتفظ بالرابط ووقت الوصول.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "حفظ صفحة ويب PDF",
         "body": [
           {
@@ -3700,7 +3760,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "حفظ صفحة ويب PDF"
           },
           {
@@ -3731,6 +3791,14 @@
                 "قد يفوّت محتوى ديناميكيًا أو محميًا."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "لماذا قد يختلف الرابط الملصق عما تراه"
+          },
+          {
+            "t": "p",
+            "x": "يجلب القارئ الصفحة من جديد من دون ملفات تعريف الارتباط أو الفلاتر أو التبويبات المفتوحة لديك، لذلك قد تعود لوحة البيانات أو نتيجة البحث فارغة أو بحالة مختلفة. عندما تهمك الحالة الظاهرة، اطبع من الصفحة التي تراها، أو احفظها من المتصفح بعد اكتمال تحميلها. قد تختفي الرسوم البيانية التي ترسمها السكربتات من النسخة المحفوظة، فاحتفظ بلقطة شاشة أيضًا، وسمّ الملف باسم المصدر وتاريخ الحفظ."
           },
           {
             "t": "h2",
@@ -3775,7 +3843,7 @@
           "save webpage print to PDF"
         ],
         "answer": "لإصلاح الهوامش عند الطباعة من المتصفح، افتح المعاينة واضبط الهوامش والمقياس وحجم الورق قبل الطباعة. ابدأ بالهوامش الافتراضية؛ وإذا قُص المحتوى، فقلل المقياس أو اختر هوامش مخصصة. تؤثر حدود الطابعة المادية وCSS الموقع أيضًا في النتيجة. راجع صفحة اختبار قبل حفظ المستند كله أو طباعته.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "ضبط هوامش الطباعة",
         "body": [
           {
@@ -3813,7 +3881,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب"
           },
           {
@@ -3844,6 +3912,14 @@
                 "قد يصغر النص أكثر من اللازم."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "اضبط الهوامش في العرض النظيف"
+          },
+          {
+            "t": "p",
+            "x": "إذا لم تُصلح إعدادات المتصفح التخطيط، فقد يكون السبب أنماط الطباعة الخاصة بالصفحة نفسها. يعيد Web Page Cleaner بناء المقال في عمود واحد، وتوفر قائمة «Style» هوامش ضيقة أو عادية أو واسعة وورقًا بمقاس A4 أو Letter. الصور والجداول العريضة هي السبب المعتاد للقص، لذا صغّر الصور أو احذف كتلة عريضة بوضع «Delete». ما زال مربع الطباعة يضيف هامشه الخاص، فراجع المعاينة مرة أخرى قبل الطباعة."
           },
           {
             "t": "h2",
@@ -3888,7 +3964,7 @@
           "browser print background graphics"
         ],
         "answer": "لطباعة صفحة ويب بخلفية داكنة، افتح معاينة المتصفح وتحقق مما إذا كانت ألوان الخلفية مشمولة. إذا غابت الخلفية، فعّل رسومات الخلفية في إعدادات الطباعة؛ وإذا استهلكت حبرًا كثيرًا، استخدم المظهر الفاتح للموقع أو نسخة نظيفة. راجع التباين والنص في صفحة اختبار قبل طباعة الكل.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "طباعة صفحة ويب نظيفة",
         "body": [
           {
@@ -3926,7 +4002,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "طباعة صفحة ويب نظيفة"
           },
           {
@@ -3957,6 +4033,14 @@
                 "عندما يوفر الموقع مظهرًا فاتحًا أو قارئًا."
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "لماذا يطبع العرض النظيف الصفحات الداكنة جيدًا"
+          },
+          {
+            "t": "p",
+            "x": "يحتفظ Web Page Cleaner بالنص ويتخلى عن تنسيق الموقع، لذلك يستخدم العرض النظيف نصًا داكنًا على صفحة بيضاء مهما كانت ألوان الصفحة الأصلية، ولا تحتاج إلى تفعيل رسومات الخلفية. لكن الألوان التي كانت تحمل معنى تختفي أيضًا. إذا كانت علامة حمراء أو مفتاح ألوان مهمًا، فتأكد من أن الكلمات ما زالت توضح المعنى، أو اطبع الصفحة الأصلية مع تفعيل الخلفيات."
           },
           {
             "t": "h2",
@@ -4001,7 +4085,7 @@
           "print web page"
         ],
         "answer": "لإعداد نسخة ميسّرة للطباعة، بسّط المحتوى، وأبقِ العناوين الواضحة والروابط المفيدة، وتحقق من ترتيب القراءة قبل حفظ PDF. يمكن لأداة Web Page Cleaner إزالة العناصر المشتتة من الصفحات المتوافقة؛ ثم راجع الملف باستخدام لوحة المفاتيح أو قارئ الشاشة.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "تنظيف صفحة ويب وطباعتها",
         "body": [
           {
@@ -4014,7 +4098,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب وطباعتها"
           },
           {
@@ -4114,7 +4198,7 @@
           "Web Page Cleaner"
         ],
         "answer": "حدد ما يحتاج المستلم إلى رؤيته. قبل مشاركة PDF، راجع الأسماء والروابط والبيانات الشخصية. استخدم تنقيحًا فعليًا لإخفاء المحتوى، لا مجرد علامة ظاهرة.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "تنظيف صفحة ويب وطباعتها",
         "body": [
           {
@@ -4127,7 +4211,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب وطباعتها"
           },
           {
@@ -4183,6 +4267,14 @@
                 "راجع الروابط والتنسيق"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "تحقق مما تبقى في النسخة"
+          },
+          {
+            "t": "p",
+            "x": "التنظيف يزيل القوائم والإعلانات، لكنه لا يزيل البيانات الشخصية الموجودة داخل نص المقال. اقرأ العرض النظيف بحثًا عن الأسماء وعناوين البريد وأرقام الطلبات وبيانات الحسابات قبل المشاركة. يحذف وضع «Delete» أي كتلة تنقر عليها، ويتيح وضع «Edit text» تعديل الكلمات في النسخة. إذا أرسلت ملف PDF، فراجع خصائص المستند أيضًا قبل الإرسال."
           },
           {
             "t": "h2",
@@ -4231,7 +4323,7 @@
           "Web Page Cleaner"
         ],
         "answer": "جرّب هوامش أصغر ومقياسًا مقروءًا في المعاينة. إذا انقسم المقال في موضع سيئ، غيّر المقياس أو أنشئ نسخة أنظف باستخدام Web Page Cleaner ثم راجع كل فاصل.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "تنظيف صفحة ويب وطباعتها",
         "body": [
           {
@@ -4244,7 +4336,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب وطباعتها"
           },
           {
@@ -4300,6 +4392,14 @@
                 "راجع الروابط والتنسيق"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "تحكم في مواضع فواصل الصفحات"
+          },
+          {
+            "t": "p",
+            "x": "في Web Page Cleaner، يبدأ خيار «Page break» صفحة جديدة قبل الكتلة التي تنقر عليها، فلا يبقى عنوان وحيدًا في أسفل الورقة. يقلل تصغير الصور من الفراغات الكبيرة حين لا تتسع صورة في الصفحة. اطبع من العرض النظيف بدلًا من زر PDF إذا أردت نصًا قابلًا للتحديد، لأن زر PDF يحفظ الصفحة كصورة. راجع الصفحة الأولى وصفحة من المنتصف والأخيرة في المعاينة."
           },
           {
             "t": "h2",
@@ -4348,7 +4448,7 @@
           "Web Page Cleaner"
         ],
         "answer": "إذا كنت تحتاج إلى قسم واحد، انسخ النص والروابط المهمة إلى مستند تتحكم به ثم احفظه PDF. لا تفترض أن خيار الطباعة سيصدر النص المحدد وحده.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "تنظيف صفحة ويب وطباعتها",
         "body": [
           {
@@ -4361,7 +4461,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب وطباعتها"
           },
           {
@@ -4417,6 +4517,14 @@
                 "راجع الروابط والتنسيق"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "احتفظ بالجزء الذي تحتاجه فقط"
+          },
+          {
+            "t": "p",
+            "x": "بعد تحميل الصفحة في Web Page Cleaner، يحذف وضع «Delete» أي كتلة تنقر عليها، ويمكنك السحب لحذف عدة كتل، والتراجع يعيد أي خطأ. يمكنك أيضًا نسخ القسم الذي تحتاجه فقط واستخدام تبويب «Paste text»، فيُنظَّف النص داخل تبويبك من دون جلب أي رابط. أضف ملاحظة فوق كتلة إذا احتاج القارئ إلى سياق، ثم اطبع النسخة أو احفظها."
           },
           {
             "t": "h2",
@@ -4465,7 +4573,7 @@
           "Web Page Cleaner"
         ],
         "answer": "قارن بداية PDF ووسطه ونهايته بالصفحة الأصلية. راجع العناوين والجداول والروابط والتواريخ والأرقام التي يجب الحفاظ عليها.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "تنظيف صفحة ويب وطباعتها",
         "body": [
           {
@@ -4478,7 +4586,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "تنظيف صفحة ويب وطباعتها"
           },
           {
@@ -4534,6 +4642,14 @@
                 "راجع الروابط والتنسيق"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "ما الذي تقارنه بالصفحة الأصلية"
+          },
+          {
+            "t": "p",
+            "x": "افتح الصفحة الأصلية بجانب ملف PDF. قارن العنوان والفقرة الأولى والأخيرة وأي أرقام أو تواريخ وعدد الصور. تأكد من أن الروابط التي تحتاجها ما زالت مقروءة، إذ يستطيع إعداد «Links» في العرض النظيف طباعة كل رابط بجانب نصه. إذا لم يكن النص قابلًا للتحديد، فالأرجح أنه حُفظ بزر PDF الذي يحفظ الصفحة كصورة، فاطبع إلى PDF من العرض النظيف عندما تحتاج نصًا قابلًا للبحث."
           },
           {
             "t": "h2",
@@ -4587,7 +4703,7 @@
           "save online receipt"
         ],
         "answer": "ওয়েব রসিদ পরিষ্কারভাবে প্রিন্ট করতে আগে কেনাকাটার সাইটে Download বা Print অপশন দেখুন। রসিদটি পাবলিক পেজে বিজ্ঞাপন বা মেনুতে ভরা থাকলে Web Page Cleaner-এ খুলে পরিষ্কার ভিউ PDF হিসেবে সেভ করুন। লগইন-সুরক্ষিত ব্যক্তিগত পেজ পেস্ট করা URL থেকে নাও খুলতে পারে। আর্কাইভের আগে অঙ্ক, তারিখ, কর এবং অর্ডার নম্বর যাচাই করুন।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েবপেজ পরিষ্কার করে প্রিন্ট করুন",
         "body": [
           {
@@ -4600,7 +4716,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েবপেজ পরিষ্কার করে প্রিন্ট করুন"
           },
           {
@@ -4659,6 +4775,14 @@
           },
           {
             "t": "h2",
+            "x": "রসিদের পেজ লগইনের পেছনে থাকলে"
+          },
+          {
+            "t": "p",
+            "x": "পেস্ট করা URL আপনার অ্যাকাউন্টের ভেতরের পেজে পৌঁছাতে পারে না। লগইন অবস্থায় ব্রাউজার থেকে প্রিন্ট করুন, অথবা পেজটি HTML ফাইল হিসেবে সেভ করে Web Page Cleaner-এর «Open a saved page» ট্যাবে খুলুন। সেভ করা ফাইল আপনার ট্যাবেই পড়া হয়, তাই অর্ডারের URL কোথাও পাঠানো হয় না।"
+          },
+          {
+            "t": "h2",
             "x": "রসিদের ব্যক্তিগত তথ্য সুরক্ষিত রাখুন"
           },
           {
@@ -4700,7 +4824,7 @@
           "save a clean recipe page"
         ],
         "answer": "বিজ্ঞাপন ছাড়া রেসিপি প্রিন্ট করতে আগে সাইটে “Print recipe” বা “Jump to recipe” খুঁজুন। শুধু পাবলিক ও অগোছালো পেজ থাকলে [Web Page Cleaner](/print) প্রিন্ট বা PDF সেভের জন্য পরিষ্কার ভিউ তৈরি করতে পারে। উপকরণ, পরিমাণ, তাপমাত্রা ও ধাপ মিলিয়ে নিন; কিছু সাইট ভাঁজ করা অংশে তথ্য লুকায়।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "পরিষ্কার ওয়েবপেজ প্রিন্ট করুন",
         "body": [
           {
@@ -4734,7 +4858,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "পরিষ্কার ওয়েবপেজ প্রিন্ট করুন"
           },
           {
@@ -4765,6 +4889,14 @@
                 "এটি সাইটের লগইন সেশন রাখে না।"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "প্রিন্টের আগে পরিষ্কার ভিউ ঠিক করুন"
+          },
+          {
+            "t": "p",
+            "x": "Web Page Cleaner-এ «Delete» মোড আপনি যে ব্লকে ক্লিক করেন সেটি সরিয়ে দেয়, যেমন শুরুর গল্প, ভিডিও বা অন্য রেসিপির তালিকা। «Style» মেনু থেকে ছবি ছোট করা বা সরানো যায়, এতে কাগজ ও কালি বাঁচে, আর বড় লেখা রান্নাঘরে পড়তে সহজ। «Page break» দিয়ে উপকরণ আর রান্নার ধাপ আলাদা পৃষ্ঠায় রাখা যায়। সাইট রিডার আটকালে রেসিপির লেখা কপি করে «Paste text» ট্যাব ব্যবহার করুন: পেস্ট করা লেখা আপনার ট্যাবেই পরিষ্কার হয়।"
           },
           {
             "t": "h2",
@@ -4808,8 +4940,8 @@
           "save webpage as PDF",
           "archive dynamic web page"
         ],
-        "answer": "ডাইনামিক ওয়েবপেজ রেকর্ড হিসেবে সেভের আগে যে অবস্থা রাখতে চান—যেমন তারিখ, দাম বা সার্চ ফল—তা নির্ধারণ করুন। সাইটের Download বা Print অপশন থাকলে সেটি নিন; ব্রাউজার থেকে PDF সেভ করে দেখা তথ্য মিলিয়ে নিন। Web Page Cleaner পাবলিক পেজ পরিষ্কার করতে পারে, কিন্তু স্ক্রিপ্টে লোড হওয়া তথ্য বাদ পড়তে পারে। URL ও দেখার সময়ও রাখুন।",
-        "tool": "website-to-pdf",
+        "answer": "ডাইনামিক ওয়েবপেজ রেকর্ড হিসেবে সেভের আগে যে অবস্থা রাখতে চান, যেমন তারিখ, দাম বা সার্চ ফল, তা নির্ধারণ করুন। সাইটের Download বা Print অপশন থাকলে সেটি নিন; ব্রাউজার থেকে PDF সেভ করে দেখা তথ্য মিলিয়ে নিন। Web Page Cleaner পাবলিক পেজ পরিষ্কার করতে পারে, কিন্তু স্ক্রিপ্টে লোড হওয়া তথ্য বাদ পড়তে পারে। URL ও দেখার সময়ও রাখুন।",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েবপেজ PDF হিসেবে রাখুন",
         "body": [
           {
@@ -4843,7 +4975,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েবপেজ PDF হিসেবে রাখুন"
           },
           {
@@ -4874,6 +5006,14 @@
                 "ডাইনামিক বা সুরক্ষিত তথ্য বাদ পড়তে পারে।"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "পেস্ট করা URL কেন আলাদা দেখাতে পারে"
+          },
+          {
+            "t": "p",
+            "x": "রিডার পেজটি নতুন করে আনে, আপনার কুকি, ফিল্টার বা খোলা ট্যাব ছাড়া, তাই ড্যাশবোর্ড বা সার্চ ফলাফল খালি বা অন্য অবস্থায় আসতে পারে। দৃশ্যমান অবস্থাটি জরুরি হলে যে পেজ দেখছেন সেখান থেকেই প্রিন্ট করুন, বা সব লোড হওয়ার পর ব্রাউজার থেকে সেভ করুন। স্ক্রিপ্টে আঁকা চার্ট সেভ করা কপিতে নাও থাকতে পারে, তাই একটি স্ক্রিনশটও রাখুন।"
           },
           {
             "t": "h2",
@@ -4918,7 +5058,7 @@
           "save webpage print to PDF"
         ],
         "answer": "ব্রাউজার থেকে প্রিন্টে মার্জিন ঠিক করতে Print preview খুলে প্রিন্টের আগে Margins, Scale ও Paper size বদলান। আগে ডিফল্ট মার্জিন নিন; কনটেন্ট কাটলে স্কেল কমান বা কাস্টম মার্জিন দিন। প্রিন্টারের শারীরিক সীমা এবং সাইটের CSS-ও ফল বদলায়। সব পেজ সেভ বা প্রিন্টের আগে একটি পেজ দেখুন।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "প্রিন্ট মার্জিন ঠিক করুন",
         "body": [
           {
@@ -4956,7 +5096,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েবপেজ পরিষ্কার করুন"
           },
           {
@@ -4987,6 +5127,14 @@
                 "লেখা খুব ছোট হতে পারে।"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "পরিষ্কার ভিউতে মার্জিন ঠিক করুন"
+          },
+          {
+            "t": "p",
+            "x": "ব্রাউজারের সেটিং দিয়ে লেআউট ঠিক না হলে কারণ হতে পারে পেজের নিজস্ব প্রিন্ট স্টাইল। Web Page Cleaner লেখাটিকে একটি কলামে নতুন করে সাজায়, আর তার «Style» মেনুতে সরু, সাধারণ ও চওড়া মার্জিন এবং A4 বা Letter কাগজ বেছে নেওয়া যায়। চওড়া ছবি ও টেবিলই সাধারণত কেটে যাওয়ার কারণ: ছবি ছোট করুন বা «Delete» মোডে কোনো চওড়া ব্লক সরান। প্রিন্ট ডায়ালগ নিজের মার্জিনও যোগ করে, তাই প্রিন্টের আগে প্রিভিউ আরেকবার দেখুন।"
           },
           {
             "t": "h2",
@@ -5031,7 +5179,7 @@
           "browser print background graphics"
         ],
         "answer": "ডার্ক ব্যাকগ্রাউন্ডের ওয়েব পেজ প্রিন্ট করতে ব্রাউজার প্রিভিউ খুলে দেখুন ব্যাকগ্রাউন্ড রং আসছে কি না। না এলে প্রিন্ট সেটিংসে Background graphics চালু করুন; কালি বেশি লাগলে সাইটের লাইট থিম বা পরিষ্কার ভিউ নিন। সব পেজ প্রিন্টের আগে একটি পেজে কনট্রাস্ট ও ছোট লেখা যাচাই করুন।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "পরিষ্কার ওয়েবপেজ প্রিন্ট করুন",
         "body": [
           {
@@ -5069,7 +5217,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "পরিষ্কার ওয়েবপেজ প্রিন্ট করুন"
           },
           {
@@ -5100,6 +5248,14 @@
                 "সাইটে লাইট থিম বা রিডার ভিউ আছে।"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "পরিষ্কার ভিউ কেন গাঢ় পেজ ভালো প্রিন্ট করে"
+          },
+          {
+            "t": "p",
+            "x": "Web Page Cleaner লেখা রাখে আর সাইটের স্টাইল বাদ দেয়, তাই মূল পেজের রং যাই হোক, পরিষ্কার ভিউতে সাদা পৃষ্ঠায় গাঢ় লেখা থাকে এবং ব্যাকগ্রাউন্ড গ্রাফিক্স চালু করার দরকার হয় না। তবে যে রং কোনো অর্থ বহন করত সেটিও চলে যায়। লাল লেবেল বা রঙিন লেজেন্ড জরুরি হলে দেখুন লেখায় অর্থটি এখনও বোঝা যায় কি না।"
           },
           {
             "t": "h2",
@@ -5144,7 +5300,7 @@
           "print web page"
         ],
         "answer": "প্রিন্টের জন্য সহজপ্রবেশ্য সংস্করণ বানাতে বিষয়বস্তু সহজ রাখুন, বর্ণনামূলক শিরোনাম ও দরকারি লিংক বজায় রাখুন, এবং PDF সংরক্ষণের আগে পড়ার ক্রম পরীক্ষা করুন। Web Page Cleaner সমর্থিত পেজের দৃশ্যগত বিশৃঙ্খলা কমাতে পারে; এরপর কিবোর্ড বা স্ক্রিন রিডারে PDF যাচাই করুন।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন",
         "body": [
           {
@@ -5157,7 +5313,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন"
           },
           {
@@ -5249,7 +5405,7 @@
         "slug": "clean-web-page-before-sharing",
         "title": "শেয়ারের আগে ওয়েব পেজ কীভাবে পরিষ্কার করবেন",
         "metaTitle": "শেয়ারের আগে ওয়েব পেজ কীভাবে পরিষ্কার করবেন",
-        "metaDescription": "শেয়ারের আগে ওয়েব পেজ কীভাবে পরিষ্কার করবেন—স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
+        "metaDescription": "শেয়ারের আগে ওয়েব পেজ কীভাবে পরিষ্কার করবেন, স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
         "keyword": "শেয়ারের আগে ওয়েব পেজ কীভাবে পরিষ্কার করবেন",
         "secondaryKeywords": [
           "শেয়ারের আগে ওয়েব পেজ কীভাবে পরিষ্কার করবেন",
@@ -5257,12 +5413,12 @@
           "Web Page Cleaner"
         ],
         "answer": "প্রাপককে কী দেখাতে হবে তা ঠিক করুন। PDF শেয়ারের আগে নাম, লিংক ও ব্যক্তিগত তথ্য দেখুন। তথ্য আড়াল করতে প্রকৃত রেডাকশন করুন, শুধু দৃশ্যমান চিহ্ন নয়।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন",
         "body": [
           {
             "t": "p",
-            "x": "শেয়ারের আগে ওয়েব পেজ পরিষ্কার করতে মূল কপি রাখুন, সমর্থিত পাবলিক পেজে Web Page Cleaner ব্যবহার করুন এবং তৈরি PDF যাচাই করুন। পরিষ্কার করলে দৃশ্যগত জঞ্জাল কমে; ব্যক্তিগত তথ্য লুকায় না এবং সবার জন্য কনটেন্ট নিরাপদ—এমন নিশ্চয়তা দেয় না।"
+            "x": "শেয়ারের আগে ওয়েব পেজ পরিষ্কার করতে মূল কপি রাখুন, সমর্থিত পাবলিক পেজে Web Page Cleaner ব্যবহার করুন এবং তৈরি PDF যাচাই করুন। পরিষ্কার করলে দৃশ্যগত জঞ্জাল কমে; ব্যক্তিগত তথ্য লুকায় না এবং সবার জন্য কনটেন্ট নিরাপদ, এমন নিশ্চয়তা দেয় না।"
           },
           {
             "t": "h2",
@@ -5270,7 +5426,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন"
           },
           {
@@ -5326,6 +5482,14 @@
                 "লিংক ও ফরম্যাট যাচাই"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "কপিতে কী রয়ে গেল তা দেখুন"
+          },
+          {
+            "t": "p",
+            "x": "পরিষ্কার করলে মেনু ও বিজ্ঞাপন সরে যায়, কিন্তু লেখার ভেতরের ব্যক্তিগত তথ্য সরে না। শেয়ার করার আগে নাম, ইমেইল ঠিকানা, অর্ডার নম্বর বা অ্যাকাউন্টের তথ্য খুঁজে দেখুন। «Delete» মোড ক্লিক করা ব্লক সরায়, আর «Edit text» দিয়ে কপির লেখা বদলানো যায়।"
           },
           {
             "t": "h2",
@@ -5366,7 +5530,7 @@
         "slug": "print-long-article-without-breaks",
         "title": "খারাপ পৃষ্ঠা বিভাজন ছাড়া লম্বা নিবন্ধ প্রিন্ট করবেন যেভাবে",
         "metaTitle": "খারাপ পৃষ্ঠা বিভাজন ছাড়া লম্বা নিবন্ধ প্রিন্ট করবেন যেভাবে",
-        "metaDescription": "খারাপ পৃষ্ঠা বিভাজন ছাড়া লম্বা নিবন্ধ প্রিন্ট করবেন যেভাবে—স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
+        "metaDescription": "খারাপ পৃষ্ঠা বিভাজন ছাড়া লম্বা নিবন্ধ প্রিন্ট করবেন যেভাবে, স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
         "keyword": "খারাপ পৃষ্ঠা বিভাজন ছাড়া লম্বা নিবন্ধ প্রিন্ট করবেন যেভাবে",
         "secondaryKeywords": [
           "খারাপ পৃষ্ঠা বিভাজন ছাড়া লম্বা নিবন্ধ প্রিন্ট করবেন যেভাবে",
@@ -5374,7 +5538,7 @@
           "Web Page Cleaner"
         ],
         "answer": "প্রিভিউতে ছোট মার্জিন ও পড়ার উপযোগী স্কেল চেষ্টা করুন। নিবন্ধ ভুল জায়গায় ভাগ হলে স্কেল বদলান বা Web Page Cleaner দিয়ে পরিষ্কার কপি তৈরি করে প্রতিটি পৃষ্ঠা বিভাজন দেখুন।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন",
         "body": [
           {
@@ -5387,7 +5551,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন"
           },
           {
@@ -5443,6 +5607,14 @@
                 "লিংক ও ফরম্যাট যাচাই"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "পৃষ্ঠা কোথায় ভাঙবে তা ঠিক করুন"
+          },
+          {
+            "t": "p",
+            "x": "Web Page Cleaner-এ «Page break» আপনার ক্লিক করা ব্লকের আগে নতুন পৃষ্ঠা শুরু করে, ফলে কোনো শিরোনাম পাতার নিচে একা পড়ে থাকে না। ছবি ছোট করলে বড় ফাঁকা জায়গা কমে। সিলেক্ট করা যায় এমন লেখা চাইলে PDF বোতামের বদলে পরিষ্কার ভিউ থেকে প্রিন্ট করুন, কারণ PDF বোতাম পেজটিকে ছবি হিসেবে রাখে।"
           },
           {
             "t": "h2",
@@ -5483,15 +5655,15 @@
         "slug": "save-selected-web-content-pdf",
         "title": "ওয়েব পেজের নির্বাচিত অংশ PDF হিসেবে সংরক্ষণ করবেন যেভাবে",
         "metaTitle": "ওয়েব পেজের নির্বাচিত অংশ PDF হিসেবে সংরক্ষণ করবেন যেভাবে",
-        "metaDescription": "ওয়েব পেজের নির্বাচিত অংশ PDF হিসেবে সংরক্ষণ করবেন যেভাবে—স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
+        "metaDescription": "ওয়েব পেজের নির্বাচিত অংশ PDF হিসেবে সংরক্ষণ করবেন যেভাবে, স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
         "keyword": "ওয়েব পেজের নির্বাচিত অংশ pdf হিসেবে সংরক্ষণ করবেন যেভাবে",
         "secondaryKeywords": [
           "ওয়েব পেজের নির্বাচিত অংশ pdf হিসেবে সংরক্ষণ করবেন যেভাবে",
           "print web page to PDF",
           "Web Page Cleaner"
         ],
-        "answer": "শুধু একটি সেকশন লাগলে প্রাসঙ্গিক লেখা ও লিংক নিজের নিয়ন্ত্রণে থাকা নথিতে কপি করে PDF করুন। “প্রিন্ট” দিলে শুধু নির্বাচিত লেখা বের হবে—এমন ধরে নেবেন না।",
-        "tool": "website-to-pdf",
+        "answer": "শুধু একটি সেকশন লাগলে প্রাসঙ্গিক লেখা ও লিংক নিজের নিয়ন্ত্রণে থাকা নথিতে কপি করে PDF করুন। “প্রিন্ট” দিলে শুধু নির্বাচিত লেখা বের হবে, এমন ধরে নেবেন না।",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন",
         "body": [
           {
@@ -5504,7 +5676,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন"
           },
           {
@@ -5560,6 +5732,14 @@
                 "লিংক ও ফরম্যাট যাচাই"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "শুধু দরকারি অংশটুকু রাখুন"
+          },
+          {
+            "t": "p",
+            "x": "Web Page Cleaner-এ পেজ লোড হলে «Delete» মোড ক্লিক করা যেকোনো ব্লক সরায়; টেনে একসঙ্গে কয়েকটি ব্লক সরানো যায়, আর Undo ভুল ফিরিয়ে আনে। চাইলে শুধু দরকারি অংশ কপি করে «Paste text» ট্যাব ব্যবহার করুন, এতে কোনো URL আনা ছাড়াই আপনার ট্যাবে লেখা পরিষ্কার হয়।"
           },
           {
             "t": "h2",
@@ -5600,7 +5780,7 @@
         "slug": "verify-saved-web-page-pdf",
         "title": "ওয়েব পেজ থেকে সংরক্ষিত PDF যাচাই করবেন যেভাবে",
         "metaTitle": "ওয়েব পেজ থেকে সংরক্ষিত PDF যাচাই করবেন যেভাবে",
-        "metaDescription": "ওয়েব পেজ থেকে সংরক্ষিত PDF যাচাই করবেন যেভাবে—স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
+        "metaDescription": "ওয়েব পেজ থেকে সংরক্ষিত PDF যাচাই করবেন যেভাবে, স্পষ্ট ধাপ জানুন। বিনামূল্যে, সাইনআপ ছাড়া; শেয়ারের আগে PDF যাচাই করুন।",
         "keyword": "ওয়েব পেজ থেকে সংরক্ষিত pdf যাচাই করবেন যেভাবে",
         "secondaryKeywords": [
           "ওয়েব পেজ থেকে সংরক্ষিত pdf যাচাই করবেন যেভাবে",
@@ -5608,12 +5788,12 @@
           "Web Page Cleaner"
         ],
         "answer": "PDF-এর শুরু, মাঝামাঝি ও শেষ অংশ মূল পেজের সঙ্গে তুলনা করুন। শিরোনাম, টেবিল, লিংক, তারিখ ও গুরুত্বপূর্ণ সংখ্যাও দেখুন।",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন",
         "body": [
           {
             "t": "p",
-            "x": "ওয়েব পেজ থেকে সংরক্ষিত PDF যাচাই করতে মূল পেজের সঙ্গে মিলিয়ে দেখুন—কোনো অংশ বাদ গেছে কি না, পৃষ্ঠা বিভাজন পড়ার মতো কি না, এবং লেখা ও লিংক ঠিক আছে কি না। শুধু প্রিভিউ নয়, ডাউনলোড করা ফাইল পরীক্ষা করুন।"
+            "x": "ওয়েব পেজ থেকে সংরক্ষিত PDF যাচাই করতে মূল পেজের সঙ্গে মিলিয়ে দেখুন, কোনো অংশ বাদ গেছে কি না, পৃষ্ঠা বিভাজন পড়ার মতো কি না, এবং লেখা ও লিংক ঠিক আছে কি না। শুধু প্রিভিউ নয়, ডাউনলোড করা ফাইল পরীক্ষা করুন।"
           },
           {
             "t": "h2",
@@ -5621,7 +5801,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "ওয়েব পেজ পরিষ্কার করে প্রিন্ট করুন"
           },
           {
@@ -5677,6 +5857,14 @@
                 "লিংক ও ফরম্যাট যাচাই"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "মূল পেজের সঙ্গে কী মিলিয়ে দেখবেন"
+          },
+          {
+            "t": "p",
+            "x": "PDF-এর পাশে মূল পেজটি খুলুন। শিরোনাম, প্রথম ও শেষ অনুচ্ছেদ, সংখ্যা, তারিখ এবং ছবির সংখ্যা মিলিয়ে দেখুন। PDF-এর লেখা সিলেক্ট করা না গেলে সম্ভবত সেটি PDF বোতাম দিয়ে ছবি হিসেবে সেভ হয়েছে; খোঁজা যায় এমন লেখা দরকার হলে পরিষ্কার ভিউ থেকে প্রিন্ট করে PDF সেভ করুন।"
           },
           {
             "t": "h2",
@@ -5730,7 +5918,7 @@
           "save online receipt"
         ],
         "answer": "Để in hóa đơn web rõ ràng, trước tiên hãy dùng nút Tải xuống hoặc In của cửa hàng. Nếu hóa đơn là trang công khai có nhiều menu hay quảng cáo, mở Web Page Cleaner rồi lưu bản sạch thành PDF. Trang riêng tư cần đăng nhập có thể không tải qua URL được dán. Hãy kiểm tra số tiền, ngày, thuế và mã đơn hàng trước khi lưu trữ.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Làm sạch và in trang web",
         "body": [
           {
@@ -5743,7 +5931,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch và in trang web"
           },
           {
@@ -5843,7 +6031,7 @@
           "save a clean recipe page"
         ],
         "answer": "Để in công thức không có quảng cáo, trước tiên hãy tìm nút “In công thức” hoặc “Chuyển đến công thức” của website. Nếu chỉ có trang công khai lộn xộn, [Web Page Cleaner](/print) có thể tạo bản sạch để in hoặc lưu PDF. Kiểm tra nguyên liệu, định lượng, nhiệt độ và các bước vì một số trang giấu nội dung trong mục mở rộng.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "In trang web sạch",
         "body": [
           {
@@ -5877,7 +6065,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "In trang web sạch"
           },
           {
@@ -5952,7 +6140,7 @@
           "archive dynamic web page"
         ],
         "answer": "Để lưu trang web động làm hồ sơ, trước tiên hãy xác định trạng thái cần giữ, chẳng hạn ngày, giá hoặc kết quả tìm kiếm. Dùng tùy chọn tải xuống hoặc in của website nếu có; lưu PDF từ trình duyệt và kiểm tra dữ liệu hiển thị. Web Page Cleaner có thể giúp với trang công khai, nhưng nội dung tải bằng script có thể bị thiếu. Hãy giữ URL và thời điểm truy cập.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Lưu trang web thành PDF",
         "body": [
           {
@@ -5986,7 +6174,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Lưu trang web thành PDF"
           },
           {
@@ -6061,7 +6249,7 @@
           "save webpage print to PDF"
         ],
         "answer": "Để sửa lề khi in trang web từ trình duyệt, mở bản xem trước và chỉnh Lề, Tỷ lệ, Khổ giấy trước khi in. Hãy thử lề mặc định trước; nếu nội dung bị cắt, giảm tỷ lệ hoặc chọn lề tùy chỉnh. Giới hạn vật lý của máy in và CSS của website cũng ảnh hưởng kết quả. Kiểm tra một trang trước khi lưu hoặc in toàn bộ.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Chỉnh lề in",
         "body": [
           {
@@ -6099,7 +6287,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch trang web"
           },
           {
@@ -6174,7 +6362,7 @@
           "browser print background graphics"
         ],
         "answer": "Để in trang web có nền tối, mở bản xem trước của trình duyệt và kiểm tra màu nền có được giữ không. Nếu nền biến mất, bật Đồ họa nền trong cài đặt in; nếu tốn mực, dùng giao diện sáng của website hoặc bản đã làm sạch. Hãy kiểm tra độ tương phản và chữ nhỏ trên một trang mẫu trước khi in toàn bộ.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "In trang web sạch",
         "body": [
           {
@@ -6212,7 +6400,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "In trang web sạch"
           },
           {
@@ -6287,7 +6475,7 @@
           "print web page"
         ],
         "answer": "Để tạo bản in dễ tiếp cận, hãy đơn giản hóa nội dung, giữ tiêu đề mô tả và liên kết hữu ích, rồi kiểm tra thứ tự đọc trước khi lưu PDF. Web Page Cleaner có thể loại bỏ thành phần gây rối trên trang tương thích; sau đó hãy kiểm tra PDF bằng bàn phím hoặc trình đọc màn hình.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Làm sạch và in trang web",
         "body": [
           {
@@ -6300,7 +6488,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch và in trang web"
           },
           {
@@ -6400,7 +6588,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Hãy xác định người nhận cần xem gì. Trước khi chia sẻ PDF, kiểm tra tên, liên kết và dữ liệu cá nhân; dùng thao tác biên tập che thật sự để ẩn nội dung, không chỉ thêm dấu hiển thị.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Làm sạch và in trang web",
         "body": [
           {
@@ -6413,7 +6601,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch và in trang web"
           },
           {
@@ -6517,7 +6705,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Trong bản xem trước, thử lề hẹp và tỷ lệ chữ dễ đọc. Nếu bài bị chia ở vị trí không hợp lý, chỉnh tỷ lệ hoặc tạo bản gọn bằng Web Page Cleaner rồi kiểm tra lại từng điểm ngắt.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Làm sạch và in trang web",
         "body": [
           {
@@ -6530,7 +6718,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch và in trang web"
           },
           {
@@ -6634,7 +6822,7 @@
           "Web Page Cleaner"
         ],
         "answer": "Nếu chỉ cần một mục, hãy sao chép văn bản và liên kết liên quan vào tài liệu do bạn kiểm soát rồi lưu PDF. Đừng mặc định nút “In” chỉ xuất phần văn bản đã chọn.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Làm sạch và in trang web",
         "body": [
           {
@@ -6647,7 +6835,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch và in trang web"
           },
           {
@@ -6751,7 +6939,7 @@
           "Web Page Cleaner"
         ],
         "answer": "So sánh phần đầu, giữa và cuối PDF với trang gốc. Kiểm tra tiêu đề, bảng, liên kết, ngày tháng và các con số cần giữ nguyên.",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "Làm sạch và in trang web",
         "body": [
           {
@@ -6764,7 +6952,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "Làm sạch và in trang web"
           },
           {
@@ -6873,7 +7061,7 @@
           "save online receipt"
         ],
         "answer": "要清晰打印网页收据，先使用购物网站提供的下载或打印选项。如果收据是带有很多菜单或广告的公开网页，可用 Web Page Cleaner 打开清爽视图，再保存为 PDF。需要登录的私人订单页面可能无法通过粘贴 URL 加载。归档前请核对金额、日期、税费和订单号。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "清理并打印网页",
         "body": [
           {
@@ -6886,7 +7074,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理并打印网页"
           },
           {
@@ -6986,7 +7174,7 @@
           "save a clean recipe page"
         ],
         "answer": "要打印无广告食谱，先找网站提供的“打印食谱”或“跳转到食谱”按钮。如果只有杂乱的公开页面，[Web Page Cleaner](/print) 可以生成更清爽的视图，供打印或保存为 PDF。请核对食材、用量、温度和步骤，因为有些网站会把内容放在可展开区域。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "打印清爽网页",
         "body": [
           {
@@ -7020,7 +7208,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "打印清爽网页"
           },
           {
@@ -7051,6 +7239,14 @@
                 "不会保留网站登录状态。"
               ]
             ]
+          },
+          {
+            "t": "h2",
+            "x": "打印前调整干净视图"
+          },
+          {
+            "t": "p",
+            "x": "在 Web Page Cleaner 中，「Delete」模式可以删除你点击的任意区块，例如开头的故事、视频或其他菜谱列表。「Style」菜单可以缩小或隐藏图片，节省纸张和墨水；较大的字号在厨房里更容易阅读。「Page break」可以把食材和步骤放在不同页面。"
           },
           {
             "t": "h2",
@@ -7095,7 +7291,7 @@
           "archive dynamic web page"
         ],
         "answer": "要将动态网页保存为记录，先确定需要保留的状态，例如日期、价格或搜索结果。优先使用网站提供的下载或打印功能；也可以在浏览器中打印为 PDF，并检查显示的数据。Web Page Cleaner 可清理公开页面，但脚本加载的内容可能缺失。请同时记录 URL 和访问时间。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "将网页保存为 PDF",
         "body": [
           {
@@ -7129,7 +7325,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "将网页保存为 PDF"
           },
           {
@@ -7204,7 +7400,7 @@
           "save webpage print to PDF"
         ],
         "answer": "要修复浏览器打印网页时的页边距，请先打开打印预览，再调整页边距、缩放比例和纸张大小。先试默认边距；若内容被裁切，可缩小比例或设置自定义边距。打印机的物理限制和网站 CSS 也会影响结果。全部打印或保存前，先检查一页。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "调整打印页边距",
         "body": [
           {
@@ -7242,7 +7438,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理网页"
           },
           {
@@ -7317,7 +7513,7 @@
           "browser print background graphics"
         ],
         "answer": "要打印深色背景网页，请打开浏览器打印预览，检查是否包含背景颜色。若背景没有显示，可在打印设置中启用“背景图形”；若耗墨太多，可改用网站浅色主题或清爽视图。打印全部内容前，先检查一页的对比度和小字。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "打印清爽网页",
         "body": [
           {
@@ -7355,7 +7551,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "打印清爽网页"
           },
           {
@@ -7430,7 +7626,7 @@
           "print web page"
         ],
         "answer": "制作便于无障碍阅读的打印版时，请简化内容、保留描述清晰的标题和有用链接，并在保存为 PDF 前检查阅读顺序。Web Page Cleaner 可清理兼容网页上的视觉干扰；之后请用键盘或屏幕阅读器检查 PDF。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "清理并打印网页",
         "body": [
           {
@@ -7443,7 +7639,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理并打印网页"
           },
           {
@@ -7543,7 +7739,7 @@
           "Web Page Cleaner"
         ],
         "answer": "先确定接收者需要查看什么。分享 PDF 前检查姓名、链接和个人信息；需要隐藏内容时使用真正的涂黑处理，而不是只加一个可见标记。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "清理并打印网页",
         "body": [
           {
@@ -7556,7 +7752,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理并打印网页"
           },
           {
@@ -7660,7 +7856,7 @@
           "Web Page Cleaner"
         ],
         "answer": "在预览中尝试较窄页边距和可读的缩放比例。如果文章在不合适的位置分页，请调整缩放，或用 Web Page Cleaner 生成更简洁的版本，再逐页检查。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "清理并打印网页",
         "body": [
           {
@@ -7673,7 +7869,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理并打印网页"
           },
           {
@@ -7777,7 +7973,7 @@
           "Web Page Cleaner"
         ],
         "answer": "只需一个章节时，把相关文字和链接复制到自己管理的文档中并保存为 PDF。不要假设“打印”会只导出选中的文字。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "清理并打印网页",
         "body": [
           {
@@ -7790,7 +7986,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理并打印网页"
           },
           {
@@ -7894,7 +8090,7 @@
           "Web Page Cleaner"
         ],
         "answer": "将 PDF 的开头、中间和结尾与原网页对照。还要检查标题、表格、链接、日期和需要保留的数字。",
-        "tool": "website-to-pdf",
+        "tool": "html-to-pdf",
         "ctaLabel": "清理并打印网页",
         "body": [
           {
@@ -7907,7 +8103,7 @@
           },
           {
             "t": "cta",
-            "tool": "website-to-pdf",
+            "tool": "html-to-pdf",
             "x": "清理并打印网页"
           },
           {
