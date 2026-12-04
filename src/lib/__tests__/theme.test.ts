@@ -16,7 +16,7 @@ describe('theme choice', () => {
 
   it('records no theme when only another setting changes', () => {
     store.setSettings({ defaultPageSize: 'Letter' })
-    expect(JSON.parse(localStorage.getItem(KEY)!)).not.toHaveProperty('theme')
+    expect(JSON.parse(localStorage.getItem(KEY)!).theme).toBeUndefined()
     expect(effectiveTheme('dark')).toBe('dark')
     expect(store.getSettings().defaultPageSize).toBe('Letter')
   })
@@ -31,6 +31,18 @@ describe('theme choice', () => {
     localStorage.setItem(KEY, raw)
     expect(effectiveTheme('dark')).toBe('dark')
     expect(store.getSettings().defaultImageSize).toBe('large')
+  })
+
+  it.each(['light', 'system', 'dark'])('ignores a %s value saved before the dark default', (theme) => {
+    localStorage.setItem(KEY, JSON.stringify({ theme, defaultPageSize: 'Letter' }))
+    expect(effectiveTheme('dark')).toBe('dark')
+    expect(store.getSettings().defaultPageSize).toBe('Letter')
+  })
+
+  it('index.html reads the same epoch before first paint', async () => {
+    const { readFileSync } = await import('node:fs')
+    const { THEME_EPOCH } = await import('../store')
+    expect(readFileSync('index.html', 'utf8')).toContain(`s.themeEpoch === ${THEME_EPOCH}`)
   })
 
   it('survives storage that throws', () => {
