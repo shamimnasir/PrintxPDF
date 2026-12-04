@@ -53,9 +53,6 @@ export function Rich({ x }: { x: string }) {
 
 function CtaBlock({ slug, x }: { slug: string; x: string }) {
   const tool = useTool(slug)
-  if (slug === 'website-to-pdf') {
-    return <div className="inline-cta"><p>{x}</p><Link to="/print" className="btn btn-acid btn-sm">Web Page Cleaner →</Link></div>
-  }
   if (!tool) return null
   return (
     <div className="inline-cta">
@@ -167,7 +164,6 @@ function BlockView({ b, n }: { b: Block; n: number }) {
 
 function AsideTool({ slug }: { slug: string }) {
   const tool = useTool(slug)
-  if (slug === 'website-to-pdf') return <Link to="/print" className="btn btn-sm btn-acid btn-block">Web Page Cleaner</Link>
   return tool ? (
     <Link to={`/tools/${tool.slug}`} className="btn btn-sm btn-acid btn-block">
       {tool.name}

@@ -51,7 +51,6 @@ function LocalizedBlock({ block }: { block: Block }) {
 
 const toolDirectoryLabel: Record<string, string> = { es: 'Todas las herramientas', 'pt-BR': 'Todas as ferramentas', hi: 'सभी टूल', ar: 'كل الأدوات', bn: 'সব টুল', vi: 'Tất cả công cụ', 'zh-CN': '查看所有工具' }
 const localizedToolPath = (slug: string) => {
-  if (slug === 'website-to-pdf') return '/print'
   const aliases: Record<string, string> = { 'image-convert': 'image-converter', 'heic-to-jpg': 'image-converter', zip: 'create-zip', unzip: 'extract-zip' }
   return `/tools/${aliases[slug] || slug}`
 }
@@ -227,7 +226,7 @@ export default function LocalizedGuidePage({ pack }: { pack: LanguagePack }) {
             ))}
           </div>
         </section>
-        <p style={{ marginTop: '2rem' }}><Link to={localizedToolPath(guide.tool)}>{tool?.name || (guide.tool === 'website-to-pdf' ? 'Web Page Cleaner' : guide.tool)}</Link> · <Link to="/tools">{toolDirectoryLabel[pack.locale] || 'All tools'}</Link> · <Link to={guidePath(pack)}>{pack.backLabel}</Link> · <Link to="/blog">English guides</Link></p>
+        <p style={{ marginTop: '2rem' }}><Link to={localizedToolPath(guide.tool)}>{tool?.name || guide.tool}</Link> · <Link to="/tools">{toolDirectoryLabel[pack.locale] || 'All tools'}</Link> · <Link to={guidePath(pack)}>{pack.backLabel}</Link> · <Link to="/blog">English guides</Link></p>
       </article>
     </div>
   )
