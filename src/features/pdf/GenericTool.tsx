@@ -398,14 +398,22 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
           </div>
         </div>
         {fields.length === 0 && <p className="muted" style={{ margin: 0 }}>Nothing to set up. Add a file and press the button.</p>}
-        {fields.map((fd) => (
+        {fields.map((fd) => {
+          // compress-pdf shows its level as cards; the select stays, hidden from everyone, so
+          // the value has one source and the tool audit can still set #level
+          const cards = tool.slug === 'compress-pdf' && fd.key === 'level' && fd.type === 'select'
+          return (
           <div className="field" key={fd.key} style={{ margin: 0 }}>
-            <label className="label" htmlFor={fd.key}>
-              {fd.label}
-              {fd.type === 'range' && <span className="mono"> · {opts[fd.key]}</span>}
-            </label>
-            {tool.slug === 'compress-pdf' && fd.key === 'level' && fd.type === 'select' && (
-              <div className="choice-cards" role="radiogroup" aria-label={fd.label}>
+            {cards ? (
+              <span className="label" id={`${fd.key}-label`}>{fd.label}</span>
+            ) : (
+              <label className="label" htmlFor={fd.key}>
+                {fd.label}
+                {fd.type === 'range' && <span className="mono"> · {opts[fd.key]}</span>}
+              </label>
+            )}
+            {cards && fd.type === 'select' && (
+              <div className="choice-cards" role="radiogroup" aria-labelledby={`${fd.key}-label`}>
                 {fd.options.map(([v, l]) => {
                   const [title, detail] = l.split(' · ')
                   return (
@@ -420,8 +428,9 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
             {fd.type === 'select' && (
               <select
                 id={fd.key}
-                className={tool.slug === 'compress-pdf' && fd.key === 'level' ? 'select sr-only' : 'select'}
-                tabIndex={tool.slug === 'compress-pdf' && fd.key === 'level' ? -1 : undefined}
+                className={cards ? 'select sr-only' : 'select'}
+                tabIndex={cards ? -1 : undefined}
+                aria-hidden={cards || undefined}
                 value={String(opts[fd.key])} onChange={(e) => setOpts({ ...opts, [fd.key]: e.target.value })}>
                 {fd.options.map(([v, l]) => (
                   <option key={v} value={v}>
@@ -452,7 +461,8 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
             )}
             {fd.help && <div className="muted" style={{ fontSize: '0.75rem', marginTop: '0.3rem' }}>{fd.help}</div>}
           </div>
-        ))}
+          )
+        })}
         <button className="btn btn-acid btn-lg btn-block" disabled={!canRun} onClick={run}>
           {busy ? 'Working…' : `Run ${tool.name}`}
         </button>

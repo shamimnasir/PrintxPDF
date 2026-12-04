@@ -12,6 +12,8 @@ const Lines = ({ widths }: { widths: number[] }) => (
 export function CleanDemo() {
   const [clean, setClean] = useState(false)
   useEffect(() => {
+    // a page that moves by itself is unwelcome to someone who asked for less motion
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     const t = setTimeout(() => setClean(true), 1800)
     return () => clearTimeout(t)
   }, [])
@@ -28,7 +30,8 @@ export function CleanDemo() {
         <Lines widths={[94, 82, 60]} />
         <span className="crop c1" /><span className="crop c2" /><span className="crop c3" /><span className="crop c4" />
       </div>
-      <button type="button" className="btn btn-sm btn-acid" style={{ marginTop: '1rem' }} aria-pressed={clean} onClick={() => setClean((c) => !c)}>
+      {/* the label says what the button will do next, so it is not also a pressed toggle */}
+      <button type="button" className="btn btn-sm btn-acid" style={{ marginTop: '1rem' }} onClick={() => setClean((c) => !c)}>
         {clean ? 'Show the mess again' : 'Clean it'}
       </button>
     </div>

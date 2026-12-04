@@ -180,8 +180,9 @@ export function Header() {
       document.removeEventListener('keydown', escape)
     }
   }, [anyOpen])
-  const dark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => false)
   const cfg = useSiteConfig()
+  // the static HTML is rendered in the published default mode, so hydration starts there too
+  const dark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => cfg.theme.defaultMode === 'dark')
   const annOpen = useSyncExternalStore(subscribeAnnouncement, getAnnouncementSnapshot, () => true)
   const ann = cfg.announcement
 
@@ -328,7 +329,7 @@ export function Header() {
             <span className="search-label">Search</span>
             <kbd>⌘K</kbd>
           </button>
-          <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle dark mode" title="Toggle theme">
+          <button className="icon-btn" onClick={toggleTheme} aria-label="Dark mode" aria-pressed={dark} title="Toggle theme">
             {dark ? '☀' : '☾'}
           </button>
           <NavLink to="/donate" className="nav-donate">
