@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { deskActions } from '../../lib/deskActions'
+import { nextActions } from '../../lib/deskActions'
 import { putHandoff } from '../../lib/handoff'
+import { useVisibleTools } from '../../features/pdf/useTools'
 import { downloadAll, downloadBlob, formatBytes } from '../../lib/download'
 import { zipBlobs } from '../../lib/zip'
 import { DonateBox } from './DonateBox'
@@ -27,8 +28,11 @@ export function ResultList({ outputs, title = 'Ready', zipName = 'printxpdf-file
   const [zipping, setZipping] = useState(false)
   const nav = useNavigate()
   const { pathname } = useLocation()
+  const tools = useVisibleTools()
   if (!outputs.length) return null
   const pdf = outputs.length === 1 && /\.pdf$/i.test(outputs[0].name) ? outputs[0] : null
+  const pdfFile = pdf ? new File([pdf.blob], pdf.name, { type: 'application/pdf' }) : null
+  const next = pdfFile ? nextActions(pathname, pdfFile, tools) : []
 
   const downloadZip = async () => {
     setZipping(true)
@@ -78,16 +82,15 @@ export function ResultList({ outputs, title = 'Ready', zipName = 'printxpdf-file
           Open in a new tab
         </button>
       )}
-      {pdf && (
+      {pdfFile && next.length > 0 && (
         <div className="next-actions">
           <span className="muted">Keep it on the table:</span>
-          {deskActions(new File([], pdf.name))
-            .filter((a) => `/tools/${a.slug}` !== pathname.replace(/\/$/, ''))
-            .map((a) => (
-              <button key={a.slug} type="button" className="btn btn-sm" onClick={() => { putHandoff([new File([pdf.blob], pdf.name, { type: 'application/pdf' })]); nav(`/tools/${a.slug}`) }}>
-                {a.label}
-              </button>
-            ))}
+          {next.map((a) => (
+            <button key={a.slug} type="button" className="btn btn-sm" onClick={() => { putHandoff([pdfFile]); nav(`/tools/${a.slug}`) }}>
+              {a.label}
+              {a.server && <span className="tray-server"> · uses our server</span>}
+            </button>
+          ))}
         </div>
       )}
     </div>
