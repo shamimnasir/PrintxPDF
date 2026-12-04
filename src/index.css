@@ -570,6 +570,9 @@ p {
   .header-inner {
     gap: 0.75rem;
   }
+  .header-account.header-account {
+    max-width: 6rem;
+  }
   .nav .nav-btn {
     padding-inline: 0.45rem;
     letter-spacing: min(var(--ls-ui), 0.02em);
@@ -580,6 +583,30 @@ p {
   .header .logo :is(.logo-lockup, .logo-mark) {
     width: auto;
     height: 26px;
+  }
+  /* a renamed site: a short name shows in full, smaller and over two lines if it must;
+     only a very long one is cut, at the end of the second line */
+  .header .logo span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+}
+/* the lockup's word gives way to the PX mark alone when the bar is at its tightest */
+@media (max-width: 360px) {
+  .header .logo:has(.logo-lockup) {
+    flex: none;
+    width: 41px;
+    overflow: hidden;
+  }
+  /* a renamed site's name cannot fit here at all; the mark stands alone and the link keeps the name */
+  .header .logo span {
+    display: none;
   }
 }
 .nav {
@@ -848,6 +875,32 @@ p {
 .nav-sheet-link {
   display: none;
 }
+/* signed in: the name is capped and cut with an ellipsis, Sign out is an icon */
+.header-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 9.5rem;
+}
+.account-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-plan {
+  flex: none;
+}
+/* the plan badge is folded away where the bar has no room for it; the account page shows the plan */
+@media (max-width: 1231px) {
+  .account-plan {
+    display: none;
+  }
+  .header-account {
+    max-width: 8rem;
+  }
+}
 /* .icon-btn sets display later in this file, so the burger needs the extra class to stay hidden */
 .icon-btn.burger {
   display: none;
@@ -938,14 +991,35 @@ p {
   }
   .nav-menu .mega-pills a {
     padding: 0.35rem 0.85rem;
+    white-space: normal;
   }
   .header .nav-sheet-link {
     display: flex;
     justify-content: flex-start;
     border: 0;
   }
+  .header .nav-sheet-account {
+    display: none;
+  }
   .header-right .nav-donate {
     display: none;
+  }
+  /* every control left in the bar is a 40px tap target, in every preset */
+  .header .header-right .icon-btn,
+  .header .header-right .search-trigger {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .header .header-right .btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .header .logo {
+    min-height: 40px;
   }
   .icon-btn.burger {
     display: grid;
@@ -968,6 +1042,9 @@ p {
 @media (max-width: 900px) {
   .hide-mobile {
     display: none !important;
+  }
+  .header .nav-sheet-account {
+    display: flex;
   }
 }
 

@@ -20,7 +20,6 @@ type MenuControl = {
   open: string | null
   setOpen: (id: string | null) => void
   closeIf: (id: string) => void
-  onNavigate: () => void
   /** true while a pointer is pressed on a menu button, so the menu losing focus to it stays put until the click swaps them */
   pressing: () => boolean
   setPressing: (on: boolean) => void
@@ -37,10 +36,10 @@ function Caret() {
 /**
  * One header menu. A mouse opens it by hovering; a tap, a click without a mouse, Enter or Space
  * toggle it. Pointer events carry the pointer type, so a tap is never read as a hover followed by
- * a click that closes it again. Escape returns focus to the button, and focus leaving closes it.
+ * a click that closes it again. Focus leaving closes it; Escape is handled once, in Header.
  */
 function NavMenu({ label, id, children, panel, className = '', control }: { label: string; id: string; children: React.ReactNode; panel?: boolean; className?: string; control: MenuControl }) {
-  const { open, setOpen, closeIf, onNavigate, pressing, setPressing } = control
+  const { open, setOpen, closeIf, pressing, setPressing } = control
   const isOpen = open === id
   const btn = useRef<HTMLButtonElement>(null)
   const pointer = useRef('')
@@ -66,12 +65,6 @@ function NavMenu({ label, id, children, panel, className = '', control }: { labe
         if (pressing() || e.currentTarget.contains(e.relatedTarget as Node | null)) return
         closeIf(id)
       }}
-      onKeyDown={(e) => {
-        if (e.key !== 'Escape' || !isOpen) return
-        e.stopPropagation()
-        setOpen(null)
-        btn.current?.focus()
-      }}
     >
       <button
         ref={btn}
@@ -87,7 +80,10 @@ function NavMenu({ label, id, children, panel, className = '', control }: { labe
           const done = new AbortController()
           const release = () => {
             done.abort()
-            window.setTimeout(() => setPressing(false), e.pointerType === 'mouse' ? 0 : 400)
+            window.setTimeout(() => {
+              setPressing(false)
+              pointer.current = ''
+            }, e.pointerType === 'mouse' ? 0 : 400)
           }
           window.addEventListener('pointerup', release, { signal: done.signal })
           window.addEventListener('pointercancel', release, { signal: done.signal })
@@ -109,9 +105,6 @@ function NavMenu({ label, id, children, panel, className = '', control }: { labe
         id={`menu-${id}`}
         className={`nav-menu${panel ? ' mega' : ''}`}
         tabIndex={-1}
-        onClick={(e) => {
-          if ((e.target as Element).closest('a')) onNavigate()
-        }}
       >
         {children}
       </div>
@@ -121,15 +114,27 @@ function NavMenu({ label, id, children, panel, className = '', control }: { labe
 
 export function Header() {
   const loc = useLocation()
-  // both are tied to the path they were opened on, so a route change closes them
-  const [openState, setOpenState] = useState<{ id: string | null; path: string; swap: boolean }>({ id: null, path: loc.pathname, swap: false })
-  const open = openState.path === loc.pathname ? openState.id : null
+  const [openState, setOpenState] = useState<{ id: string | null; swap: boolean }>({ id: null, swap: false })
+  const open = openState.id
   // moving from one open menu straight to another swaps the panel without replaying the entrance
-  const setOpen = (id: string | null) => setOpenState({ id, path: loc.pathname, swap: Boolean(id && open && id !== open) })
-  const closeIf = (id: string) => setOpenState((s) => (s.id === id ? { ...s, id: null, swap: false } : s))
-  const [menuState, setMenuState] = useState<{ open: boolean; path: string }>({ open: false, path: loc.pathname })
-  const menu = menuState.path === loc.pathname && menuState.open
-  const setMenu = (value: boolean) => setMenuState({ open: value, path: loc.pathname })
+  const setOpen = (id: string | null) => setOpenState({ id, swap: Boolean(id && open && id !== open) })
+  const closeIf = (id: string) => setOpenState((s) => (s.id === id ? { id: null, swap: false } : s))
+  const [menu, setMenuOpen] = useState(false)
+  // the sheet always opens and closes with every accordion section shut
+  const setMenu = (value: boolean) => {
+    setMenuOpen(value)
+    setOpenState({ id: null, swap: false })
+  }
+  const closeAll = () => setMenu(false)
+  // every navigation closes both, Back and Forward included: they return to an earlier history
+  // entry, so anything keyed to the path or the entry would reopen. Adjusting state during render
+  // is React's pattern for resetting it when a value changes.
+  const [seenKey, setSeenKey] = useState(loc.key)
+  if (seenKey !== loc.key) {
+    setSeenKey(loc.key)
+    setMenuOpen(false)
+    setOpenState({ id: null, swap: false })
+  }
   const pressing = useRef(false)
   const control: MenuControl = {
     open,
@@ -138,10 +143,6 @@ export function Header() {
     pressing: () => pressing.current,
     setPressing: (on) => {
       pressing.current = on
-    },
-    onNavigate: () => {
-      setOpen(null)
-      setMenu(false)
     },
   }
   const user = useUser()
@@ -154,12 +155,30 @@ export function Header() {
     if (!anyOpen) return
     const away = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpenState((s) => ({ ...s, id: null, swap: false }))
-        setMenuState((s) => ({ ...s, open: false }))
+        setOpenState({ id: null, swap: false })
+        setMenuOpen(false)
       }
     }
+    // Escape closes a menu wherever focus is, even one a hover opened. Focus inside the menu goes
+    // back to its button; with no menu open, Escape closes the sheet and focuses the burger.
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      const item = document.querySelector('.header .nav-item.open')
+      if (item) {
+        const inside = item.contains(document.activeElement)
+        setOpenState({ id: null, swap: false })
+        if (inside) item.querySelector<HTMLButtonElement>('.nav-btn')?.focus()
+        return
+      }
+      setMenuOpen(false)
+      burger.current?.focus()
+    }
     document.addEventListener('pointerdown', away)
-    return () => document.removeEventListener('pointerdown', away)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', escape)
+    }
   }, [anyOpen])
   const dark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, () => false)
   const cfg = useSiteConfig()
@@ -227,11 +246,9 @@ export function Header() {
       )}
       <header
         className={`header ${menu ? 'menu-open' : ''}`}
-        onKeyDown={(e) => {
-          // a menu handles its own Escape first; this one closes the burger sheet
-          if (e.key !== 'Escape' || !menu) return
-          setMenu(false)
-          burger.current?.focus()
+        onClick={(e) => {
+          // any header link closes the menus, even one to the page already showing
+          if ((e.target as Element).closest('a')) closeAll()
         }}
       >
       <div className="container header-inner">
@@ -285,9 +302,24 @@ export function Header() {
           <NavLink to="/donate" className="nav-btn nav-sheet-link">
             <span className="heart" aria-hidden="true">♥</span> Donate
           </NavLink>
+          {/* on a phone the bar has no room for the account controls, so the sheet holds them */}
+          {user ? (
+            <>
+              <Link to="/account" className="nav-btn nav-sheet-link nav-sheet-account">
+                Account: {user.name}
+              </Link>
+              <button type="button" className="nav-btn nav-sheet-link nav-sheet-account" onClick={() => store.signOut()}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link to="/signin" className="nav-btn nav-sheet-link nav-sheet-account">
+              Log in
+            </Link>
+          )}
         </nav>
 
-        <div className="header-right">
+        <div className={`header-right${user ? ' is-signed-in' : ''}`}>
           <button className="search-trigger" onClick={openToolSearch} aria-label="Search tools" title="Search tools (Ctrl+K)">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <circle cx="7" cy="7" r="4.75" fill="none" stroke="currentColor" strokeWidth="1.6" />
@@ -304,19 +336,15 @@ export function Header() {
           </NavLink>
           {user ? (
             <>
-              <Link to="/account" className="btn btn-sm hide-mobile">
-                {user.name}
-                {user.plan !== 'free' && (
-                  <span className="badge badge-acid" style={{ marginLeft: '0.4rem' }}>
-                    {PLAN_LABEL[user.plan]}
-                  </span>
-                )}
+              {/* a long name is cut short with an ellipsis; the plan badge shows only where the bar has room */}
+              <Link to="/account" className="btn btn-sm header-account hide-mobile" title={`${user.name}: your account`}>
+                <span className="account-name">{user.name}</span>
+                {user.plan !== 'free' && <span className="badge badge-acid account-plan">{PLAN_LABEL[user.plan]}</span>}
               </Link>
-              <button
-                className="btn btn-sm btn-ghost hide-mobile"
-                onClick={() => store.signOut()}
-              >
-                Sign out
+              <button className="icon-btn header-signout hide-mobile" onClick={() => store.signOut()} aria-label="Sign out" title="Sign out">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M6.5 2.75H3.75a1 1 0 0 0-1 1v8.5a1 1 0 0 0 1 1H6.5M10.5 5l3 3-3 3M13.25 8H6.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </button>
             </>
           ) : (

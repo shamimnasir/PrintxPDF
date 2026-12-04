@@ -10,8 +10,3 @@ export function menuColumns(groups: number) {
   if (groups <= 4) return groups
   return groups % 4 === 0 ? 4 : groups % 3 === 0 ? 3 : 4
 }
-
-/** "HEIC to JPG Converter" reads as "HEIC to JPG" in a row of pills that are all converters. */
-export function pillName(name: string) {
-  return name.replace(/ Converter$/, '')
-}

@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { MegaMenu } from '../MegaMenu'
-import { MENU_PER_CATEGORY, menuColumns, pillName } from '../menuLayout'
+import { MENU_PER_CATEGORY, menuColumns } from '../menuLayout'
 import { MENUS, TOOLS } from '../../../features/pdf/toolsMeta'
 import { TOOL_ALIASES } from '../../../content/toolAliases'
 
@@ -44,10 +44,19 @@ describe('MegaMenu', () => {
     expect(render('kit').html).not.toContain('Popular searches')
   })
 
-  it('picks columns that balance and shortens converter pills', () => {
+  it('picks columns that balance', () => {
     expect([1, 2, 3, 4, 6, 8].map(menuColumns)).toEqual([4, 2, 3, 4, 3, 4])
-    expect(pillName('HEIC to JPG Converter')).toBe('HEIC to JPG')
-    expect(pillName('WiFi QR Code Generator')).toBe('WiFi QR Code Generator')
+  })
+
+  it('keeps the full search phrase as the pill text, for search engines', () => {
+    const { aliases, html } = render('convert')
+    for (const a of aliases) expect(html).toContain(`>${a.name.replace(/&/g, '&amp;')}</a>`)
+  })
+
+  it('separates a category name from its count in the link text', () => {
+    const text = render('pdf').html.replace(/<[^>]+>/g, '')
+    expect(text).toContain('Organize PDF 10')
+    expect(text).not.toMatch(/Organize PDF10/)
   })
 
   it('opens one menu at a time behind the burger instead of expanding them all', () => {

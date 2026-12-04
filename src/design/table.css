@@ -126,7 +126,10 @@
 /* this bar is narrower than the older presets', so the shortcut fits from 1200px and the label once the container stops growing */
 @media (min-width: 1200px) { [data-design='table'] .search-trigger kbd { display: inline; } }
 @media (min-width: 1232px) { [data-design='table'] .search-trigger .search-label { display: inline; } }
-[data-design='table'] .header .icon-btn { width: 36px; height: 36px; border: 1px solid var(--desk-line); border-radius: 999px; background: transparent; color: var(--on); font-weight: 400; }
+/* signed in, the account name and plan need that room more than the search label does */
+[data-design='table'] .header-right.is-signed-in .search-trigger .search-label { display: none; }
+[data-design='table'] .header .icon-btn { border: 1px solid var(--desk-line); border-radius: 999px; background: transparent; color: var(--on); font-weight: 400; }
+@media (min-width: 1101px) { [data-design='table'] .header .icon-btn { width: 36px; height: 36px; } }
 [data-design='table'] .header .icon-btn:hover { border-color: var(--dim); background: color-mix(in srgb, var(--on) 8%, transparent); color: var(--on); }
 [data-design='table'] :is(.nav-donate, .nav-sheet-link) { color: var(--on); font-weight: 500; }
 [data-design='table'] :is(.nav-donate, .nav-sheet-link) .heart { color: var(--desk-link); }

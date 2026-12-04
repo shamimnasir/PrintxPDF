@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { CATEGORY_LABEL, type ToolCategory, type ToolMeta } from '../../features/pdf/toolsMeta'
 import type { ToolAlias } from '../../content/toolAliases'
-import { MENU_PER_CATEGORY, menuColumns, pillName } from './menuLayout'
+import { MENU_PER_CATEGORY, menuColumns } from './menuLayout'
 
 /**
  * The body of one tool menu: a column per category (heading with its count, the first few tools,
@@ -18,7 +18,7 @@ export function MegaMenu({ categories, tools, aliases }: { categories: ToolCateg
         {groups.map(({ c, list }) => (
           <div className="mega-col" key={c}>
             <Link to={`/tools/category/${c}`} className="mega-head" aria-label={`${CATEGORY_LABEL[c]}, ${list.length} tools`}>
-              <span>{CATEGORY_LABEL[c]}</span>
+              <span>{CATEGORY_LABEL[c]}</span>{' '}
               <span className="mega-count" aria-hidden="true">{list.length}</span>
             </Link>
             <ul className="mega-list">
@@ -43,7 +43,7 @@ export function MegaMenu({ categories, tools, aliases }: { categories: ToolCateg
             <ul className="mega-pills">
               {aliases.map((alias) => (
                 <li key={alias.slug}>
-                  <Link to={`/tools/${alias.slug}`}>{pillName(alias.name)}</Link>
+                  <Link to={`/tools/${alias.slug}`}>{alias.name}</Link>
                 </li>
               ))}
             </ul>
