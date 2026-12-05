@@ -49,6 +49,8 @@ export type KitSpec = {
   fields?: KitField[]
   /** recompute on every change instead of waiting for the button (text and number tools) */
   live?: boolean
+  /** re-run every this many milliseconds, for results that change with time (such as a TOTP code) */
+  refreshMs?: number
   /** label for the run button when not live */
   action?: string
   run: (ctx: KitContext) => KitOutput | Promise<KitOutput>

@@ -155,6 +155,8 @@ export function formatHashtags(input: string, o: { camel?: boolean; splitSpaces?
     .split(o.splitSpaces ? /[\s,;]+/ : /[\n,;]+/)
     .map((s) => s.trim())
     .filter(Boolean)
+    // Pasted hashtags such as "#coffee #tea" are separate tags, even without a comma between them.
+    .flatMap((s) => s.split(/\s+(?=#)/))
   const seen = new Set<string>()
   const tags: string[] = []
   for (const item of items) {
@@ -555,6 +557,8 @@ export const SPECS: KitSpec[] = [
     run: ({ opts }) => {
       if (!str(opts, 'url').trim()) return { type: 'empty', message: 'Enter a website address and a source to build the link.' }
       if (!str(opts, 'source').trim()) return { type: 'empty', message: 'Add a campaign source, such as newsletter or instagram. Analytics needs it to credit the visit.' }
+      if (!str(opts, 'medium').trim()) return { type: 'empty', message: 'Add a campaign medium, such as email, social or cpc. Analytics groups visits by it, and a link without one is not tagged properly.' }
+      if (!str(opts, 'campaign').trim()) return { type: 'empty', message: 'Add a campaign name, such as spring_sale. Without it, the visits cannot be told apart from other campaigns.' }
       const url = buildUtm(str(opts, 'url'), { source: str(opts, 'source'), medium: str(opts, 'medium'), campaign: str(opts, 'campaign'), term: str(opts, 'term'), content: str(opts, 'content') }, { lower: bool(opts, 'lower'), spaces: str(opts, 'spaces') })
       return { type: 'text', text: url }
     },

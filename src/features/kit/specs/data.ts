@@ -413,6 +413,9 @@ export function flatten(v: Json, prefix = '', out: Record<string, string> = {}):
 }
 
 export function jsonToTable(v: Json, flat = true) {
+  // {"data": [ {...}, {...} ]}: the common API wrapper is the table, one row per item
+  const keys = isObj(v) ? Object.keys(v) : []
+  if (keys.length === 1 && Array.isArray((v as Record<string, Json>)[keys[0]]) && ((v as Record<string, Json>)[keys[0]] as Json[]).every(isObj)) v = (v as Record<string, Json>)[keys[0]]
   const items: Json[] = Array.isArray(v) ? v : [v]
   if (!items.length) throw new KitError('The array is empty, so there are no rows to make.')
   const rows = items.map((it) => {
@@ -946,9 +949,14 @@ export function jsonToXml(v: Json, rootName = 'root', itemName = 'item', declara
       out.push(s === '' ? `${pad}<${tag}/>` : `${pad}<${tag}>${xmlEsc(s)}</${tag}>`)
       return
     }
-    const attrs = isObj(x['@attr']) ? Object.entries(x['@attr']).map(([a, av]) => ` ${xmlName(a)}="${xmlEsc(scalar(av as Json))}"`).join('') : ''
+    // "@attr": {...} and plain "@name": value keys both become attributes
+    const attrPairs: [string, Json][] = [
+      ...(isObj(x['@attr']) ? Object.entries(x['@attr']) : []),
+      ...Object.entries(x).filter(([k, av]) => k.startsWith('@') && k !== '@attr' && !isObj(av) && !Array.isArray(av)),
+    ]
+    const attrs = attrPairs.map(([a, av]) => ` ${xmlName(a.replace(/^@/, ''))}="${xmlEsc(scalar(av))}"`).join('')
     const text = '#text' in x ? scalar(x['#text']) : ''
-    const children = Object.entries(x).filter(([k]) => k !== '@attr' && k !== '#text')
+    const children = Object.entries(x).filter(([k]) => k !== '@attr' && k !== '#text' && !k.startsWith('@'))
     if (!children.length) {
       out.push(text === '' ? `${pad}<${tag}${attrs}/>` : `${pad}<${tag}${attrs}>${xmlEsc(text)}</${tag}>`)
       return
@@ -971,7 +979,8 @@ export function xmlToJson(xml: string, trim = true): Json {
   const doc = new DOMParser().parseFromString(xml, 'application/xml')
   const err = doc.getElementsByTagName('parsererror')[0]
   if (err) {
-    const msg = (err.textContent || '').replace(/\s+/g, ' ').trim()
+    // Chrome appends the browser's rendering of the broken page to the message; keep only the reason
+    const msg = (err.textContent || '').replace(/\s+/g, ' ').split(/Below is a rendering|This page contains/)[0].trim()
     throw new KitError(`This is not well-formed XML. ${msg.slice(0, 300)}`)
   }
   const root = doc.documentElement
@@ -1448,6 +1457,18 @@ const readWorkbook = async (file: File) => {
   // .xlsx, .xlsm, .xlsb and .ods are ZIP files; SheetJS would read anything else as loose text
   if (/\.(xlsx|xlsm|xlsb|ods)$/i.test(file.name) && !(bytes[0] === 0x50 && bytes[1] === 0x4b))
     throw new KitError(`${file.name} is not a valid ${file.name.split('.').pop()!.toUpperCase()} file. It may be damaged, or be another format with the wrong extension.`)
+  // Anything that is neither a ZIP-based workbook (xlsx, ods) nor an older one (xls, OLE2) is not a
+  // spreadsheet, and SheetJS would read a PDF or a text file as garbled cells.
+  const zip = bytes[0] === 0x50 && bytes[1] === 0x4b
+  const ole = bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0
+  if (!zip && !ole && !/\.(csv|tsv)$/i.test(file.name)) {
+    const isPdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46
+    throw new KitError(
+      isPdf
+        ? `${file.name} is a PDF, not a spreadsheet. Convert it to a spreadsheet first, or open it in an app that can read PDF tables.`
+        : `${file.name} is not a spreadsheet. Use an .xlsx, .xls or .ods file.`,
+    )
+  }
   const XLSX = await import('xlsx')
   try {
     return { XLSX, wb: XLSX.read(bytes, { type: 'array', cellDates: true }) }
