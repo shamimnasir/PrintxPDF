@@ -720,7 +720,11 @@ export function redact(text: string, o: RedactOptions): { text: string; counts: 
       const digits = m.replace(/\D/g, '').length
       const looksDate = /^\d{4}[-./]\d{1,2}[-./]\d{1,2}$|^\d{1,2}[-./]\d{1,2}[-./]\d{2,4}$/.test(m)
       const formatted = /[+(]/.test(m) || /\d[\s.-]\d/.test(m)
-      if (digits < 7 || digits > 15 || looksDate || (!formatted && digits < 10)) return m
+      // US Social Security numbers (123-45-6789) share the 3-2-4 phone shape; they are not phone numbers.
+      const looksSsn = /^\d{3}-\d{2}-\d{4}$/.test(m)
+      // A long unbroken run (account, order or ID numbers) is not a phone number.
+      const looksLongId = !/[+(\s.-]/.test(m) && digits > 10
+      if (digits < 7 || digits > 15 || looksDate || looksSsn || looksLongId || (!formatted && digits < 10)) return m
       return repl('phone')(m)
     })
   return { text: s, counts }

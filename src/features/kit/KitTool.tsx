@@ -145,9 +145,16 @@ function OutputView({ out, slug, onUse }: { out: KitOutput; slug: string; onUse:
             <button type="button" className="btn btn-sm btn-acid" onClick={() => copy(out.text ?? out.html)}>
               Copy {out.text ? 'text' : 'HTML'}
             </button>
-            <button type="button" className="btn btn-sm" onClick={() => save(out.html, out.filename || `${slug}.html`, 'text/html')}>
-              Download HTML
-            </button>
+            {out.text ? (
+              // the text is the result; the HTML is only its page-ready wrapper
+              <button type="button" className="btn btn-sm" onClick={() => save(out.text!, (out.filename || `${slug}.txt`).replace(/\.html?$/i, '.txt'), 'text/plain')}>
+                Download text
+              </button>
+            ) : (
+              <button type="button" className="btn btn-sm" onClick={() => save(out.html, out.filename || `${slug}.html`, 'text/html')}>
+                Download HTML
+              </button>
+            )}
           </div>
         </div>
       )

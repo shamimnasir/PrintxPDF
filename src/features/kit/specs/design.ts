@@ -841,9 +841,9 @@ export const SPECS: KitSpec[] = [
         headline: r.css,
         rows: [
           ['CSS', `${prop}: ${r.css};`],
-          ['Below ' + trimNum(minVw) + 'px wide', `${trimNum(minSize, 3)}px (${r.minRem}rem)`],
+          ['Below ' + trimNum(minVw) + 'px wide', `${trimNum(minSize, 3)}px (${trimNum(minSize / root, 4)}rem)`],
           [`At ${trimNum(mid)}px wide`, `${trimNum(minSize + ((maxSize - minSize) * (mid - minVw)) / (maxVw - minVw), 2)}px`],
-          ['Above ' + trimNum(maxVw) + 'px wide', `${trimNum(maxSize, 3)}px (${r.maxRem}rem)`],
+          ['Above ' + trimNum(maxVw) + 'px wide', `${trimNum(maxSize, 3)}px (${trimNum(maxSize / root, 4)}rem)`],
           ['Growth', `${r.slopeVw}vw: the size changes by ${trimNum(r.slopeVw, 3)}px for every 100px of viewport width`],
         ],
         note: 'The rem part keeps the size responsive to the reader’s browser text setting, which a px or vw value alone would ignore.',

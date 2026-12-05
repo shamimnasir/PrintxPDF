@@ -307,6 +307,13 @@ describe('privacy specs', () => {
     expect(p.redact('a@b.co', { ...all, emails: false, style: 'label' }).text).toBe('a@b.co')
   })
 
+  it('does not label Social Security numbers or long ID numbers as phones', () => {
+    const all = { emails: true, phones: true, cards: true, ips: true, urls: true }
+    expect(p.redact('SSN 123-45-6789 on file', { ...all, style: 'label' }).text).toBe('SSN 123-45-6789 on file')
+    expect(p.redact('Account 12345678901 closed', { ...all, style: 'label' }).text).toBe('Account 12345678901 closed')
+    expect(p.redact('Call 5551234567 now', { ...all, style: 'label' }).text).toBe('Call [PHONE] now')
+  })
+
   it('makes TOTP codes that match RFC 4226 and RFC 6238', async () => {
     const key = p.base32Decode('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ')
     expect(new TextDecoder().decode(key)).toBe('12345678901234567890')

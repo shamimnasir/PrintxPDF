@@ -261,3 +261,20 @@ describe('developer specs', () => {
     await expect(Promise.resolve().then(() => run('regex-tester', 'x', { pattern: 'a', flags: 'q' }))).rejects.toThrow(/not a JavaScript regex flag/)
   })
 })
+
+describe('css beautify keeps data URIs whole', () => {
+  it('does not add a space after the commas inside url(data:...)', () => {
+    const out = d.beautifyCss('.a{background:url(data:image/png;base64,AAAA,BBBB)}')
+    expect(out).toContain('url(data:image/png;base64,AAAA,BBBB)')
+  })
+})
+
+describe('sql formatter on table definitions', () => {
+  it('keeps the space before a column list after CREATE TABLE and upper-cases KEY', async () => {
+    const spec = (await import('../specs/developer')).SPECS.find((s) => s.slug === 'sql-formatter')!
+    const out = await spec.run({ text: 'create table z (id int primary key, name varchar(20))', text2: '', files: [], opts: { indent: '2', upper: true } })
+    const text = out.type === 'text' ? out.text : ''
+    expect(text).toMatch(/CREATE TABLE z \(/)
+    expect(text).toMatch(/PRIMARY KEY/)
+  })
+})

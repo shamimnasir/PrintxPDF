@@ -5,7 +5,9 @@ import { KitError, bool, num, str, type KitOutput, type KitSpec } from '../types
 export function countText(text: string) {
   const trimmed = text.trim()
   const words = trimmed ? trimmed.split(/\s+/u).filter((w) => /[\p{L}\p{N}]/u.test(w)).length : 0
-  const sentences = trimmed ? (trimmed.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/gu) || []).filter((s) => /[\p{L}\p{N}]/u.test(s)).length : 0
+  // A full stop ends a sentence only when a space or the end of the text follows it, so decimals
+  // (3.14), addresses (example.com) and initials inside a word (D.C.) do not add sentences.
+  const sentences = trimmed ? trimmed.split(/(?<=[.!?]+)(?=\s|$)|(?<=[。！？]+)/u).filter((s) => /[\p{L}\p{N}]/u.test(s)).length : 0
   const paragraphs = trimmed ? trimmed.split(/\n\s*\n/).filter((p) => p.trim()).length : 0
   const chars = [...text].length
   const charsNoSpaces = [...text.replace(/\s/g, '')].length
@@ -468,7 +470,9 @@ export function extract(text: string, kind: 'emails' | 'urls' | 'numbers', o: { 
   if (kind === 'emails') found = (text.match(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu) || []).map((e) => e.replace(/^[.]+|[.]+$/g, ''))
   else if (kind === 'urls') found = (text.match(/\b(?:https?:\/\/|ftp:\/\/|www\.)[^\s<>"'`]+/gi) || []).map(trimUrl).filter((u) => !/^(?:https?:\/\/|www\.)$/i.test(u))
   else {
-    found = (text.match(/(?<![\p{L}\p{N}.,])[-+\u2212]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\p{N}])/gu) || []).map((n) => n.replace('\u2212', '-'))
+    // A number may follow a comma (90,85,77.5) or a full stop (.75); only a digit before a full stop
+    // (the 5 of 77.5) or a letter before the number stops it from counting as a number of its own.
+    found = (text.match(/(?<![\p{L}\p{N}])(?<!\d\.)[-+\u2212]?(?=\.?\d)(?:\d{1,3}(?:,\d{3})+|\d*)(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\p{N}])/gu) || []).map((n) => n.replace('\u2212', '-'))
     if (o.plainNumbers) found = found.map((n) => n.replace(/,/g, ''))
   }
   if (o.dedupe) {
