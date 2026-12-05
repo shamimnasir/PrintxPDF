@@ -450,6 +450,36 @@
   position: absolute;
   box-sizing: border-box;
 }
+/* A line of the document that can be changed where it sits. Transparent until hovered, so the
+   page shows through; a changed or focused line gets a white ground that covers the old text. */
+.edit-run {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0 0.1em;
+  margin-left: -0.1em;
+  white-space: pre-wrap;
+  /* one line box per run, so the baseline lands where the page's own text has it */
+  line-height: 1;
+  font-family: Helvetica, Arial, sans-serif;
+  color: transparent;
+  background: transparent;
+  outline: 1px dashed transparent;
+  cursor: text;
+  z-index: 1;
+}
+.edit-run:hover {
+  outline-color: var(--acid, #ff7a2e);
+}
+/* An untouched line shows the page's own text underneath, so its overlay is invisible. */
+.edit-run.changed,
+.edit-run.focused {
+  color: #111;
+  background: #fff;
+  outline: 1px solid var(--acid, #ff7a2e);
+}
+.edit-run:focus {
+  outline: 2px solid var(--acid, #ff7a2e);
+}
 .edit-item.text {
   white-space: pre;
   line-height: 1.2;
