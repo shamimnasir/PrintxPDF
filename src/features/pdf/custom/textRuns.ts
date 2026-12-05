@@ -1,3 +1,5 @@
+import type { RunStyle } from './textStyle'
+
 /**
  * Turns the glyph positions pdf.js reports into editable lines.
  *
@@ -18,6 +20,8 @@ export type PlacedText = {
   width: number
   /** font size, points */
   size: number
+  /** pdf.js's id for the font this fragment is drawn in, used to match the style of a changed line */
+  font?: string
 }
 
 /** An editable line. Coordinates are fractions of the displayed page, top-left origin. */
@@ -32,6 +36,20 @@ export type TextRun = {
   h: number
   size: number
   text: string
+  /** the font that draws most of the line's characters */
+  font?: string
+  /** filled in by the editor once it has looked at the font and the rendered page */
+  style?: RunStyle
+}
+
+/** The font that covers the most characters of a line, so one bold word does not restyle the whole line. */
+function mainFont(items: PlacedText[]): string | undefined {
+  const count = new Map<string, number>()
+  for (const i of items) if (i.font) count.set(i.font, (count.get(i.font) ?? 0) + i.str.trim().length)
+  let best: string | undefined
+  let most = -1
+  for (const [f, n] of count) if (n > most) [best, most] = [f, n]
+  return best
 }
 
 const ASCENT = 0.8
@@ -85,6 +103,7 @@ export function groupRuns(items: PlacedText[], page: number, vw: number, vh: num
       h: ((ASCENT + DESCENT) * first.size) / vh,
       size: first.size,
       text: text.replace(/\s+$/, ''),
+      font: mainFont(line.items),
     }
   })
 }

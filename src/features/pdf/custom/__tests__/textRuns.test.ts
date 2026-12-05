@@ -49,4 +49,10 @@ describe('groupRuns', () => {
   it('returns nothing for a page with no text', () => {
     expect(groupRuns([], 0, 612, 792)).toEqual([])
   })
+
+  it('labels a line with the font that draws most of its characters', () => {
+    const runs = groupRuns([{ ...p('Note:', 72, 100, 28), font: 'bold' }, { ...p('the rest of this line is regular', 104, 100, 160), font: 'regular' }], 0, 612, 792)
+    expect(runs).toHaveLength(1)
+    expect(runs[0].font).toBe('regular')
+  })
 })

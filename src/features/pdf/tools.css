@@ -460,7 +460,6 @@
   white-space: pre-wrap;
   /* one line box per run, so the baseline lands where the page's own text has it */
   line-height: 1;
-  font-family: Helvetica, Arial, sans-serif;
   color: transparent;
   background: transparent;
   outline: 1px dashed transparent;
@@ -473,7 +472,8 @@
 /* An untouched line shows the page's own text underneath, so its overlay is invisible. */
 .edit-run.changed,
 .edit-run.focused {
-  color: #111;
+  /* the colour of the original line, measured from the page, so the edit looks like the result */
+  color: var(--run-color, #111);
   background: #fff;
   outline: 1px solid var(--acid, #ff7a2e);
 }
