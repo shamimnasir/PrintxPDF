@@ -319,8 +319,20 @@ const MODERN: Record<string, string> = {
 /** The name to show for a zone id: current spelling, spaces for underscores. */
 export const zoneLabel = (z: string) => (MODERN[z] || z).replace(/_/g, ' ')
 
-/** Accepts an IANA id in any case (old or current spelling), or a city such as "new york". */
+/** A fixed offset such as UTC+5, GMT+5:30 or UTC-03:00, which is not an IANA zone. Returns minutes east of UTC. */
+export function parseFixedOffset(input: string): number | null {
+  const m = /^(?:UTC|GMT)\s*([+\-\u2212])\s*(\d{1,2})(?::?(\d{2}))?$/i.exec(input.trim())
+  if (!m) return null
+  const h = Number(m[2])
+  const min = Number(m[3] || 0)
+  if (h > 14 || min > 59 || (h === 14 && min > 0)) return null
+  return (m[1] === '+' ? 1 : -1) * (h * 60 + min)
+}
+
+/** Accepts an IANA id in any case (old or current spelling), a city such as "new york", or a fixed offset such as UTC+5:30. */
 export function resolveZone(input: string, zones = allZones()): string | null {
+  const fixed = parseFixedOffset(input)
+  if (fixed !== null) return offsetText(fixed)
   const q = input.trim().toLowerCase().replace(/\s+/g, '_')
   if (!q) return null
   const names = (z: string) => [z.toLowerCase(), (MODERN[z] || z).toLowerCase()]
@@ -337,6 +349,8 @@ export function resolveZone(input: string, zones = allZones()): string | null {
 
 /** The zone's offset from UTC, in minutes, at a given instant. */
 export function zoneOffset(utc: number, zone: string) {
+  const fixed = /^UTC([+-])(\d{2}):(\d{2})$/.exec(zone)
+  if (fixed) return (fixed[1] === '+' ? 1 : -1) * (Number(fixed[2]) * 60 + Number(fixed[3]))
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(utc)
   const g = (t: string) => Number(parts.find((p) => p.type === t)?.value)
   const asUtc = Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute'), g('second'))
@@ -1190,7 +1204,9 @@ export const SPECS: KitSpec[] = [
         const z = resolveZone(t)
         if (!z) throw new KitError(`"${t}" is not a time zone this browser knows. Try a name such as Europe/Paris or a large city.`)
         const off = zoneOffset(utc, z)
-        const when = new Intl.DateTimeFormat('en-US', { timeZone: z, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(utc)
+        // A fixed offset has no IANA zone for Intl, so shift the instant and read it in UTC instead.
+        const isFixed = /^UTC[+-]/.test(z)
+        const when = new Intl.DateTimeFormat('en-US', { timeZone: isFixed ? 'UTC' : z, weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(isFixed ? utc + off * 60000 : utc)
         const diff = off - srcOff
         return [zoneLabel(z), when, offsetText(off), diff === 0 ? (z === from ? 'Source' : 'Same time') : `${diff > 0 ? '+' : '-'}${Math.floor(Math.abs(diff) / 60)}h${Math.abs(diff) % 60 ? ` ${Math.abs(diff) % 60}m` : ''}`]
       })

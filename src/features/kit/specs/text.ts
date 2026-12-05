@@ -517,6 +517,12 @@ export function mdInline(src: string): string {
   s = s.replace(/<((?:https?|mailto):[^\s>]+)>/gi, (_, u: string) => put(`<a href="${escapeHtml(safeUrl(u))}">${escapeHtml(u)}</a>`))
   s = s.replace(/!\[([^\]]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"([^"]*)")?\s*\)/g, (_, alt: string, url: string, title?: string) => put(`<img src="${escapeHtml(safeUrl(url))}" alt="${escapeHtml(alt)}"${title ? ` title="${escapeHtml(title)}"` : ''}>`))
   s = s.replace(/\[([^\]]+)\]\(\s*<?([^\s)>]+)>?(?:\s+"([^"]*)")?\s*\)/g, (_, label: string, url: string, title?: string) => put(`<a href="${escapeHtml(safeUrl(url))}"${title ? ` title="${escapeHtml(title)}"` : ''}>${emphasis(escapeHtml(label))}</a>`))
+  // reference links: [text][label], [text][] and [text] with a matching [label]: url definition
+  s = s.replace(/\[([^\]]+)\](?:\[([^\]]*)\])?/g, (m, label: string, ref?: string) => {
+    const def = linkDefs.get((ref || label).toLowerCase().replace(/\s+/g, ' '))
+    if (!def) return m
+    return put(`<a href="${escapeHtml(safeUrl(def.url))}"${def.title ? ` title="${escapeHtml(def.title)}"` : ''}>${emphasis(escapeHtml(label))}</a>`)
+  })
   s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]*[^\s<.,;:!?)'"])/g, (_, lead: string, u: string) => lead + put(`<a href="${escapeHtml(u)}">${escapeHtml(u)}</a>`))
   s = emphasis(escapeHtml(s))
   // eslint-disable-next-line no-control-regex -- \u0000 and \u0001 mark stashed fragments
@@ -547,8 +553,18 @@ const splitRow = (line: string) =>
     .map((c) => c.trim().replace(/\\\|/g, '|'))
 
 /** Block markdown: headings, paragraphs, lists (nested), quotes, code, tables and rules. */
+/** Link definitions ([label]: url "title") found in the document being converted, keyed by lower-case label. */
+let linkDefs = new Map<string, { url: string; title?: string }>()
+
 export function markdownToHtml(md: string): string {
-  return blocks(md.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n'), false).trim()
+  linkDefs = new Map()
+  const lines = md.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n').map((line) => {
+    const d = line.match(/^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?(?:\s+"([^"]*)")?\s*$/)
+    if (!d) return line
+    linkDefs.set(d[1].toLowerCase().replace(/\s+/g, ' '), { url: d[2], title: d[3] })
+    return ''
+  })
+  return blocks(lines, false).trim()
 }
 
 function blocks(lines: string[], tight: boolean): string {

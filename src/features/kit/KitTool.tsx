@@ -285,6 +285,14 @@ export default function KitTool({ tool }: { tool: ToolMeta }) {
     }
   }
 
+  // time-based tools (such as a TOTP code) run again on a timer so the code never goes stale
+  useEffect(() => {
+    if (!spec?.refreshMs) return
+    const id = setInterval(() => execute(spec), spec.refreshMs)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec, text, text2, files, opts])
+
   // live tools follow every keystroke; the rest wait for the button
   useEffect(() => {
     if (!spec?.live) return

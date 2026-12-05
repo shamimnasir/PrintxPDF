@@ -28,6 +28,22 @@ import catalog from '../catalog/text'
 
 const run = (slug: string, text: string, opts: Record<string, string | number | boolean> = {}, text2 = '') => SPECS.find((s) => s.slug === slug)!.run({ text, text2, files: [], opts })
 
+describe('markdown reference links', () => {
+  it('resolves [text][label], [text][] and [text] against definitions and drops the definition lines', async () => {
+    const { markdownToHtml } = await import('../specs/text')
+    const html = markdownToHtml('See [the guide][guide], [Pricing][], and [FAQ].\n\n[guide]: https://example.com/guide "Guide"\n[pricing]: https://example.com/pricing\n[faq]: https://example.com/faq')
+    expect(html).toContain('<a href="https://example.com/guide" title="Guide">the guide</a>')
+    expect(html).toContain('<a href="https://example.com/pricing">Pricing</a>')
+    expect(html).toContain('<a href="https://example.com/faq">FAQ</a>')
+    expect(html).not.toContain('[guide]:')
+  })
+
+  it('leaves brackets alone when no definition exists', async () => {
+    const { markdownToHtml } = await import('../specs/text')
+    expect(markdownToHtml('Array[0] and [note]')).toContain('Array[0] and [note]')
+  })
+})
+
 describe('text specs', () => {
   it('has a spec for every listed tool and a listing for every spec', () => {
     expect(SPECS.map((s) => s.slug).sort()).toEqual(catalog.map((t) => t.slug).sort())

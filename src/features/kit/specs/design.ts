@@ -456,7 +456,8 @@ export function simulateCvd(data: Uint8ClampedArray | number[], kind: string) {
 export type Stop = { color: string; pos: number }
 
 export function gradientCss(type: string, angle: number, shape: string, stops: Stop[]) {
-  const list = stops.map((s) => `${s.color} ${trimNum(s.pos, 1)}%`).join(', ')
+  // CSS reads stops in the order written and clamps any that step backwards, so sort them by position first.
+  const list = [...stops].sort((a, b) => a.pos - b.pos).map((s) => `${s.color} ${trimNum(s.pos, 1)}%`).join(', ')
   if (type === 'radial') return `radial-gradient(${shape === 'circle' ? 'circle' : 'ellipse'} at center, ${list})`
   if (type === 'conic') return `conic-gradient(from ${trimNum(angle, 1)}deg at center, ${list})`
   return `linear-gradient(${trimNum(angle, 1)}deg, ${list})`

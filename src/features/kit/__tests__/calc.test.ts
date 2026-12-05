@@ -234,6 +234,11 @@ describe('time zones', () => {
   })
   it('resolves ids and city names', () => {
     expect(resolveZone('new york')).toBe('America/New_York')
+    expect(resolveZone('UTC+5')).toBe('UTC+05:00')
+    expect(resolveZone('GMT+5:30')).toBe('UTC+05:30')
+    expect(resolveZone('UTC-3')).toBe('UTC-03:00')
+    expect(resolveZone('UTC+99')).toBeNull()
+    expect(zoneOffset(Date.UTC(2024, 0, 15), 'UTC+05:30')).toBe(330)
     expect(zoneLabel(resolveZone('Asia/Kolkata')!)).toBe('Asia/Kolkata')
     expect(zoneLabel(resolveZone('kolkata')!)).toBe('Asia/Kolkata')
     expect(zoneLabel(resolveZone('Europe/Kyiv')!)).toBe('Europe/Kyiv')
