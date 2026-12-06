@@ -28,6 +28,22 @@ import catalog from '../catalog/text'
 
 const run = (slug: string, text: string, opts: Record<string, string | number | boolean> = {}, text2 = '') => SPECS.find((s) => s.slug === slug)!.run({ text, text2, files: [], opts })
 
+describe('markdown reference links', () => {
+  it('resolves [text][label], [text][] and [text] against definitions and drops the definition lines', async () => {
+    const { markdownToHtml } = await import('../specs/text')
+    const html = markdownToHtml('See [the guide][guide], [Pricing][], and [FAQ].\n\n[guide]: https://example.com/guide "Guide"\n[pricing]: https://example.com/pricing\n[faq]: https://example.com/faq')
+    expect(html).toContain('<a href="https://example.com/guide" title="Guide">the guide</a>')
+    expect(html).toContain('<a href="https://example.com/pricing">Pricing</a>')
+    expect(html).toContain('<a href="https://example.com/faq">FAQ</a>')
+    expect(html).not.toContain('[guide]:')
+  })
+
+  it('leaves brackets alone when no definition exists', async () => {
+    const { markdownToHtml } = await import('../specs/text')
+    expect(markdownToHtml('Array[0] and [note]')).toContain('Array[0] and [note]')
+  })
+})
+
 describe('text specs', () => {
   it('has a spec for every listed tool and a listing for every spec', () => {
     expect(SPECS.map((s) => s.slug).sort()).toEqual(catalog.map((t) => t.slug).sort())
@@ -259,5 +275,23 @@ describe('text specs', () => {
     const rd = await run('remove-duplicate-lines', 'x\nx\ny', { trim: true, keepOrder: true })
     if (rd.type === 'html') expect(rd.html).toContain('2 lines kept, 1 removed')
     else throw new Error('expected html')
+  })
+})
+
+describe('fixes from the tool audit', () => {
+  it('counts a sentence only where a full stop is followed by a space or the end', async () => {
+    const { countText } = await import('../specs/text')
+    expect(countText('Version 3.14 is out. It is fast.').sentences).toBe(2)
+    expect(countText('Visit example.com today.').sentences).toBe(1)
+    expect(countText('Costs 1.5 and 2.5 each.').sentences).toBe(1)
+    expect(countText('Done! Really? Yes.').sentences).toBe(3)
+  })
+
+  it('finds numbers that follow a comma or a full stop', async () => {
+    const { extract } = await import('../specs/text')
+    expect(extract('90,85,77.5', 'numbers')).toEqual(['90', '85', '77.5'])
+    expect(extract('1,2,3', 'numbers')).toEqual(['1', '2', '3'])
+    expect(extract("pay .75 now", "numbers")).toEqual([".75"])
+    expect(extract('Total 1,250.50 and -15', 'numbers')).toEqual(['1,250.50', '-15'])
   })
 })

@@ -100,6 +100,14 @@ export function winAnsiSafe(s: string) {
   return s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, '...').replace(/[^\u0009\u000A\u000D -~ -ÿ€–•]/g, '?')
 }
 
+/** Characters that the standard PDF font cannot draw; winAnsiSafe turns each into "?". */
+export function unsupportedChars(s: string): string[] {
+  return [...new Set([...s].filter((c) => winAnsiSafe(c).includes('?') && c !== '?'))]
+}
+
+const unsupportedNote = (chars: string[]) =>
+  chars.length ? `Some characters cannot be drawn in the standard font and were replaced with "?": ${chars.join(' ')}. Use Latin letters for them to keep the original text.` : undefined
+
 /** Greedy word wrap by a width function; long words are broken by characters. */
 export function wrapLine(line: string, maxWidth: number, width: (s: string) => number): string[] {
   if (!line) return ['']
@@ -321,6 +329,7 @@ export const SPECS: KitSpec[] = [
       const header = winAnsiSafe(str(opts, 'header'))
       const footer = winAnsiSafe(str(opts, 'footer'))
       if (!header.trim() && !footer.trim()) throw new KitError('Type a header, a footer or both.')
+      const lost = unsupportedChars(str(opts, 'header') + str(opts, 'footer'))
       const font = await doc.embedFont(L.StandardFonts.Helvetica)
       const total = doc.getPageCount()
       const picked = new Set(pickPages(str(opts, 'pages'), total))
@@ -332,7 +341,7 @@ export const SPECS: KitSpec[] = [
         if (header.trim()) await stamp(page, fillTemplate(header, v), str(opts, 'headerPos'), num(opts, 'size'), font, color)
         if (footer.trim()) await stamp(page, fillTemplate(footer, v), str(opts, 'footerPos'), num(opts, 'size'), font, color)
       }
-      return save(doc, `${stripExt(file.name)}-header-footer.pdf`)
+      return save(doc, `${stripExt(file.name)}-header-footer.pdf`, unsupportedNote(lost))
     },
   },
   {
@@ -353,6 +362,7 @@ export const SPECS: KitSpec[] = [
       let n = Math.max(0, Math.floor(num(opts, 'start')))
       const outs: Output[] = []
       const first = n
+      const lost = unsupportedChars(str(opts, 'prefix') + str(opts, 'suffix'))
       for (const file of files) {
         const doc = await openPdf(L, file)
         const font = await doc.embedFont(L.StandardFonts.HelveticaBold)
@@ -361,7 +371,8 @@ export const SPECS: KitSpec[] = [
         doc.setProducer('PrintxPDF')
         outs.push({ name: `${stripExt(file.name)}-bates.pdf`, blob: pdfBlob(await doc.save({ useObjectStreams: true })), note: `${batesLabel(str(opts, 'prefix'), begin, num(opts, 'digits'), str(opts, 'suffix'))} to ${batesLabel(str(opts, 'prefix'), n - 1, num(opts, 'digits'), str(opts, 'suffix'))}` })
       }
-      return { type: 'files', files: outs, note: `Numbered ${n - first} pages across ${files.length} file${files.length === 1 ? '' : 's'}, continuing from one file to the next.` }
+      const count = `Numbered ${n - first} pages across ${files.length} file${files.length === 1 ? '' : 's'}, continuing from one file to the next.`
+      return { type: 'files', files: outs, note: [count, unsupportedNote(lost)].filter(Boolean).join(' ') }
     },
   },
   {
@@ -537,10 +548,15 @@ export const SPECS: KitSpec[] = [
         if (bool(opts, 'mirror') && i % 2 === 1) [l, r] = [r, l]
         const t = num(opts, 'top') * MM
         const b = num(opts, 'bottom') * MM
-        const page = out.addPage([vw + l * MM + r * MM, vh + t + b])
-        if (emb) placePage(L, page, emb, rot, { x: l * MM, y: b, w: vw, h: vh })
+        // The page keeps its size. The content is scaled down just enough to fit inside the margins, and centred.
+        const aw = vw - (l + r) * MM
+        const ah = vh - t - b
+        if (aw <= 0 || ah <= 0) throw new KitError(`The margins on page ${i + 1} are wider than the page. Use smaller margins.`)
+        const scale = Math.min(aw / vw, ah / vh)
+        const page = out.addPage([vw, vh])
+        if (emb) placePage(L, page, emb, rot, { x: l * MM + (aw - vw * scale) / 2, y: b + (ah - vh * scale) / 2, w: vw * scale, h: vh * scale })
       })
-      return save(out, `${stripExt(file.name)}-margins.pdf`, 'The pages grew to make room, so nothing was shrunk or cut off.')
+      return save(out, `${stripExt(file.name)}-margins.pdf`, 'The page size is unchanged. Content was scaled down to fit inside the margins, so nothing is cut off.')
     },
   },
   {
