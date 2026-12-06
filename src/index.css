@@ -1263,6 +1263,168 @@ p {
   line-height: 1.2;
   text-transform: var(--tt-display);
 }
+.img-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.img-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  border: var(--bw-thin) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 0.6rem;
+}
+.img-thumb {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  overflow: hidden;
+  font-size: 0.8rem;
+  text-align: center;
+}
+.img-thumb[hidden] {
+  display: none;
+}
+.img-thumb canvas {
+  max-width: 100%;
+  max-height: 180px;
+  border: 1px solid var(--line);
+}
+.img-card-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.img-card-name .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.img-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+}
+.img-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.crop-dialog {
+  width: min(760px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+  padding: 1rem;
+}
+.crop-dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+.crop-dialog h3,
+.crop-dialog p {
+  margin: 0;
+}
+.crop-name {
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.crop-shapes,
+.crop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+.crop-actions {
+  margin-bottom: 0;
+}
+.crop-actions .grow {
+  flex: 1;
+}
+/* Reset, Cancel and Apply stay on one row on a phone */
+@media (max-width: 440px) {
+  .crop-actions .btn {
+    padding-inline: 0.8rem;
+  }
+}
+.crop-help {
+  font-size: 0.8rem;
+}
+.crop-scroll {
+  display: flex;
+  justify-content: center;
+  min-height: 120px;
+  padding: 8px;
+}
+.crop-stage {
+  position: relative;
+  min-width: 0;
+  align-self: flex-start;
+  touch-action: none;
+  user-select: none;
+}
+.crop-stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 55dvh;
+}
+.crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--acid);
+  box-shadow: 0 0 0 1px #000;
+  cursor: move;
+}
+/* dims what will be cut away; clipped on its own layer so the handles can overhang the picture */
+.crop-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.crop-clip > div {
+  position: absolute;
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.6);
+}
+.crop-handle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+.crop-handle::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+}
+.crop-handle.nw { left: 0; top: 0; cursor: nwse-resize; }
+.crop-handle.n { left: 50%; top: 0; cursor: ns-resize; }
+.crop-handle.ne { left: 100%; top: 0; cursor: nesw-resize; }
+.crop-handle.e { left: 100%; top: 50%; cursor: ew-resize; }
+.crop-handle.se { left: 100%; top: 100%; cursor: nwse-resize; }
+.crop-handle.s { left: 50%; top: 100%; cursor: ns-resize; }
+.crop-handle.sw { left: 0; top: 100%; cursor: nesw-resize; }
+.crop-handle.w { left: 0; top: 50%; cursor: ew-resize; }
 .file-list {
   display: flex;
   flex-direction: column;

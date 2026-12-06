@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Dropzone, FileList } from '../../components/ui/Dropzone'
 import { PageStrip } from '../../components/ui/PageStrip'
+import { ImageEditList } from './custom/ImageEditList'
+import { NO_EDIT, type ImageEdit } from './imageEdit'
 import { useToast } from '../../components/ui/toastContext'
 import { ProgressBar, ResultList } from '../../components/ui/ResultList'
 import { downloadBlob } from '../../lib/download'
@@ -175,6 +177,8 @@ function serverFields(slug: string, opts: Opts): Record<string, string> | undefi
 export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialOptions?: Record<string, string | number> }) {
   const { toast } = useToast()
   const [files, setFiles] = useState<File[]>([])
+  // rotate and crop per picture, keyed by the file itself so reordering cannot mix them up
+  const [edits, setEdits] = useState(() => new Map<File, ImageEdit>())
   const [opts, setOpts] = useState<Opts>(() => ({ ...Object.fromEntries((FIELDS[tool.slug] || []).map((f) => [f.key, f.default])), ...initialOptions }))
   const [busy, setBusy] = useState(false)
   const [progress, setProgress] = useState<{ f: number; msg?: string } | null>(null)
@@ -272,7 +276,7 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
           out = await E.pdfToImages(f, { format: s('format') as 'jpg' | 'png', scale: n('scale'), pages: s('pages') }, onP)
           break
         case 'jpg-to-pdf':
-          out = await E.imagesToPdf(files, { fit: s('fit') as 'fit' | 'fill' | 'original', pageSize: s('pageSize') as 'A4' | 'Letter' | 'auto', margin: n('margin') }, onP)
+          out = await E.imagesToPdf(files, { fit: s('fit') as 'fit' | 'fill' | 'original', pageSize: s('pageSize') as 'A4' | 'Letter' | 'auto', margin: n('margin') }, onP, files.map((x) => edits.get(x) ?? NO_EDIT))
           break
         case 'pdf-to-text':
           out = await E.pdfToText(f, onP)
@@ -370,7 +374,11 @@ export function GenericTool({ tool, initialOptions }: { tool: ToolMeta; initialO
           <textarea className="textarea" placeholder="…or paste the web page code (HTML) here" value={html} onChange={(e) => setHtml(e.target.value)} />
         )}
         <Dropzone accept={tool.accept} multiple={!!tool.multiple} onFiles={addFiles} label={tool.multiple ? 'Drop files here' : 'Drop a file here'} />
-        <FileList files={files} onRemove={(i) => setFiles(files.filter((_, k) => k !== i))} onMove={tool.multiple ? move : undefined} />
+        {tool.slug === 'jpg-to-pdf' ? (
+          <ImageEditList files={files} edits={edits} onEdit={(file, edit) => setEdits((cur) => new Map(cur).set(file, edit))} onRemove={(i) => setFiles(files.filter((_, k) => k !== i))} onMove={move} />
+        ) : (
+          <FileList files={files} onRemove={(i) => setFiles(files.filter((_, k) => k !== i))} onMove={tool.multiple ? move : undefined} />
+        )}
         {files[0] && <PageStrip file={files[0]} max={tool.multiple ? 1 : 3} />}
 
         {progress && busy && <ProgressBar value={progress.f} msg={progress.msg} />}

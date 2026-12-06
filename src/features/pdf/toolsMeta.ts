@@ -105,7 +105,7 @@ export const TOOLS: ToolMeta[] = [
 
   // convert
   { slug: 'pdf-to-jpg', name: 'PDF to JPG', short: 'Save pages as pictures', description: 'Save each page of a PDF as a JPG or PNG picture for email, slides and the web. Pick the quality you need for screen or print.', icon: '▧', category: 'convert', status: 'real', accept: '.pdf' },
-  { slug: 'jpg-to-pdf', name: 'JPG to PDF', short: 'Turn pictures into one PDF', description: 'Combine JPG, PNG and WebP pictures into one tidy PDF. Great for scans, receipts and photo sets.', icon: '▨', category: 'convert', status: 'real', accept: '.jpg,.jpeg,.png,.webp', multiple: true },
+  { slug: 'jpg-to-pdf', name: 'JPG to PDF', short: 'Turn pictures into one PDF', description: 'Combine JPG, PNG and WebP pictures into one tidy PDF. Preview, rotate and crop each one first. Great for scans, receipts and photo sets.', icon: '▨', category: 'convert', status: 'real', accept: '.jpg,.jpeg,.png,.webp', multiple: true },
   { slug: 'word-to-pdf', name: 'Word to PDF', short: 'Word → PDF', description: 'Turn a Word document (.docx) into a PDF that looks the same on every device. Links, pictures and styling stay in place.', icon: 'W', category: 'convert', status: 'real', accept: '.docx' },
   { slug: 'excel-to-pdf', name: 'Excel to PDF', short: 'Excel → PDF', description: 'Turn an Excel spreadsheet into a neat PDF that is ready to share, print or file away.', icon: 'X', category: 'convert', status: 'real', accept: '.xlsx,.xls,.csv' },
   { slug: 'html-to-pdf', name: 'HTML to PDF', short: 'Web page file → PDF', description: 'Turn a saved web page (an .html file) or pasted web page code into a clean PDF, the same way our web page printer does.', icon: '<>', category: 'convert', status: 'real', accept: '.html,.htm' },
