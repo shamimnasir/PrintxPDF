@@ -268,6 +268,24 @@
       ]
     },
     {
+      "source": "/(screens|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon-48.png|favicon.ico|favicon.svg|apple-touch-icon.png|icon-192.png|icon-512.png|icons.svg|site.webmanifest|author.jpg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         {

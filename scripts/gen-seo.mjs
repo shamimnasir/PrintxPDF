@@ -107,10 +107,13 @@ ${urls.map((u) => `  <url>\n    <loc>${SITE}${u.loc}</loc>${u.mod ? `\n    <last
   const robots =
     cfg?.seo?.robotsTxt?.trim() ||
     `# ${SITE}
+# Crawl-delay is honoured by Bing, Yandex, Seznam and most AI crawlers; Googlebot ignores it.
+# Every request a crawler makes is billed as a CDN request, so the pace is deliberately gentle.
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /account
+Crawl-delay: 5
 
 # AI crawlers are welcome to read and cite these guides.
 # A crawler obeys only its most specific matching group, so each one repeats the Disallow
@@ -119,21 +122,50 @@ User-agent: GPTBot
 Allow: /
 Disallow: /admin
 Disallow: /account
+Crawl-delay: 10
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
 Disallow: /account
+Crawl-delay: 10
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
 Disallow: /account
+Crawl-delay: 10
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin
 Disallow: /account
+Crawl-delay: 10
+
+# SEO-tool and bulk scrapers: they send no visitors and cost a request per page.
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
 
 Sitemap: ${SITE}/sitemap.xml
 `
