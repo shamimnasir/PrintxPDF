@@ -214,3 +214,10 @@
 - A background job can be killed while the server it started keeps running. Check the port
   (`lsof -iTCP:4175 -sTCP:LISTEN`) before starting another server, and again when finishing.
 
+
+## 2026-12-06: JPG to PDF editing
+
+- pdf-lib ignores EXIF orientation, browsers honour it. Anything that previews a photo and then
+  embeds its bytes must read the tag, or preview and output disagree.
+- Content dates are checked against the UTC date. After local midnight, "today" can still be
+  "in the future" to the test; date posts in UTC.

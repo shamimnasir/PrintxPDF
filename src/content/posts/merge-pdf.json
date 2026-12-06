@@ -552,7 +552,7 @@
       "metaTitle": "Add Scanned Images to an Existing PDF",
       "metaDescription": "Convert supported images into PDF pages, then merge them with an existing document. Set page size, check rotation and review the final order before sharing.",
       "published": "2026-03-18",
-      "updated": "2026-10-03",
+      "updated": "2026-12-05",
       "readMinutes": 6,
       "intent": "howto",
       "primaryKeyword": "add images to an existing pdf",
@@ -600,7 +600,7 @@
             },
             {
               "h": "Check image orientation",
-              "x": "The converter does not offer an EXIF auto-rotate switch. Open the output and check each page; if one is sideways, rotate it with [Organize Pages](/tools/organize-pdf) or [Rotate PDF](/tools/rotate-pdf)."
+              "x": "Phone photos are turned the right way up from the orientation the camera recorded. On the previews, use the rotate buttons for any picture that is still sideways, and **Crop** to cut off edges you do not want."
             },
             {
               "h": "Convert",
@@ -768,7 +768,7 @@
         },
         {
           "q": "Why is my photo sideways in the PDF?",
-          "a": "The JPG to PDF tool does not expose an EXIF auto-rotate setting. Check the output and rotate a sideways page with [Organize Pages](/tools/organize-pdf) or [Rotate PDF](/tools/rotate-pdf)."
+          "a": "JPG to PDF follows the orientation your camera recorded, so most phone photos come out upright. If a preview is still sideways, use the rotate buttons on that picture before you make the PDF. For a PDF you already have, use [Organize Pages](/tools/organize-pdf) or [Rotate PDF](/tools/rotate-pdf)."
         },
         {
           "q": "How do I scan several pages into a single PDF?",

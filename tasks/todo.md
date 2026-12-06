@@ -473,3 +473,23 @@ the AdSense script (a report-only frame-ancestors notice and three ad-quality pi
 Left for the release: audit:features against production (the donate step needs the Worker, which
 does not answer a localhost origin), then `npm run indexnow`. Full report:
 `.superpowers/sdd/final-fix-report.md`.
+
+## 2026-12-06: JPG to PDF preview, rotate and crop (visitor request)
+
+Branch `jpg-to-pdf-edit`, from `main`.
+
+- [x] Preview grid for `jpg-to-pdf`, with rotate, crop, reorder and remove per picture
+- [x] Crop dialog (native `<dialog>`): drag, 8 handles, shape presets, arrow keys
+- [x] `imagesToPdf`: EXIF orientation honoured (phone photos used to land sideways), turns are
+      lossless, a crop redraws the picture so the cut part is gone from the file
+- [x] Tool copy, and the "combine images and PDFs" guide in en, es, hi and pt-BR, which said the
+      converter ignores orientation
+
+Review: `npm test` 493 passed, tsc and lint of `src` clean of errors, build 2,171 pages,
+audit:site no issues, audit:tools jpg-to-pdf passed (screenshot refreshed). In the browser with an
+EXIF-6 JPG, a PNG and a WebP, rendered PDF pages matched the previews for 0/90/180/270, crop plus
+turn included; the unturned and turned JPG bytes are embedded untouched; Escape closes the dialog
+and returns focus; no overflow at 375 px.
+
+Noticed, not changed: the same guide's "Convert" step says the tool can give one PDF per image. It
+only makes one multi-page PDF.

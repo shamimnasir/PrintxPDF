@@ -1,8 +1,10 @@
 // Every operation here runs in the browser and uploads nothing. The four server-backed
 // conversions (PowerPoint and ebook formats) live in src/lib/api.ts instead.
 import { PDFDocument, degrees, rgb, StandardFonts, PageSizes, PDFName } from 'pdf-lib'
+import type { PDFImage } from 'pdf-lib'
 import { loadPdf, renderPageToCanvas, canvasToBlob, extractText } from '../../lib/pdfjs'
 import { readAsDataURL, stripExt } from '../../lib/download'
+import { addTurn, drawEdited, exifTurn, NO_EDIT, turnedSize, withImage, type ImageEdit, type Turn } from './imageEdit'
 
 const readAsArrayBuffer = (f: File) => f.arrayBuffer()
 
@@ -218,41 +220,70 @@ export async function pdfToImages(file: File, opts: { format: 'jpg' | 'png'; sca
   return outs
 }
 
-export async function imagesToPdf(files: File[], opts: { fit: 'fit' | 'fill' | 'original'; pageSize: 'A4' | 'Letter' | 'auto'; margin: number }, onProgress?: Progress): Promise<Output[]> {
+export async function imagesToPdf(files: File[], opts: { fit: 'fit' | 'fill' | 'original'; pageSize: 'A4' | 'Letter' | 'auto'; margin: number }, onProgress?: Progress, edits: ImageEdit[] = []): Promise<Output[]> {
   const doc = await PDFDocument.create()
   for (let i = 0; i < files.length; i++) {
-    const f = files[i]
-    let bytes = await readAsArrayBuffer(f)
-    let isPng = /png$/i.test(f.type) || /\.png$/i.test(f.name)
-    if (/webp|gif|bmp/i.test(f.type) || /\.(webp|gif|bmp)$/i.test(f.name)) {
-      // re-encode unsupported formats through a canvas
-      bytes = await transcodeToPng(f)
-      isPng = true
-    }
-    const img = isPng ? await doc.embedPng(bytes) : await doc.embedJpg(bytes)
+    const { img, turn } = await embedPicture(doc, files[i], edits[i] ?? NO_EDIT)
+    const [iw, ih] = turnedSize(img.width, img.height, turn)
     const m = opts.margin
     let pw: number, ph: number
     if (opts.pageSize === 'auto') {
-      pw = img.width + m * 2
-      ph = img.height + m * 2
+      pw = iw + m * 2
+      ph = ih + m * 2
     } else {
       ;[pw, ph] = opts.pageSize === 'A4' ? PageSizes.A4 : PageSizes.Letter
-      if (img.width > img.height) [pw, ph] = [ph, pw]
+      if (iw > ih) [pw, ph] = [ph, pw]
     }
     const page = doc.addPage([pw, ph])
     const boxW = pw - m * 2
     const boxH = ph - m * 2
-    let w = img.width
-    let h = img.height
+    let w = iw
+    let h = ih
     if (opts.fit !== 'original' || w > boxW || h > boxH) {
       const r = opts.fit === 'fill' ? Math.max(boxW / w, boxH / h) : Math.min(boxW / w, boxH / h)
       w *= r
       h *= r
     }
-    page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h })
+    page.drawImage(img, placeTurned((pw - w) / 2, (ph - h) / 2, w, h, turn))
     onProgress?.((i + 1) / files.length)
   }
   return [{ name: 'images.pdf', blob: pdfBlob(await doc.save()) }]
+}
+
+/**
+ * Puts one picture into the document and says how far it still has to be turned on the page.
+ * Uncropped JPG and PNG bytes go in untouched. A cropped picture is redrawn, so the part cut
+ * away is really gone from the file rather than hidden behind the page edge.
+ */
+async function embedPicture(doc: PDFDocument, f: File, edit: ImageEdit): Promise<{ img: PDFImage; turn: Turn }> {
+  const isPng = /png$/i.test(f.type) || /\.png$/i.test(f.name)
+  const isOther = /webp|gif|bmp/i.test(f.type) || /\.(webp|gif|bmp)$/i.test(f.name)
+  const bytes = await readAsArrayBuffer(f)
+  // pdf-lib ignores the EXIF orientation tag that phone cameras rely on, so read it here
+  const orientation = isOther ? 1 : await exifOrientation(new Uint8Array(bytes))
+  const exif = exifTurn(orientation)
+  const asIs = !edit.crop && !isOther && exif !== null && (!isPng || orientation === 1)
+  if (asIs) return { img: isPng ? await doc.embedPng(bytes) : await doc.embedJpg(bytes), turn: addTurn(exif, edit.rotate) }
+
+  const asJpg = !isPng && !isOther
+  const canvas = await withImage(f, f.name, (el) => drawEdited(el, { rotate: 0, crop: edit.crop }))
+  const redrawn = await (await canvasToBlob(canvas, asJpg ? 'image/jpeg' : 'image/png', 0.95)).arrayBuffer()
+  return { img: asJpg ? await doc.embedJpg(redrawn) : await doc.embedPng(redrawn), turn: edit.rotate }
+}
+
+async function exifOrientation(bytes: Uint8Array): Promise<number> {
+  const { findExif, parseTiff } = await import('../kit/specs/privacy')
+  const { tiff } = findExif(bytes)
+  const value = tiff && parseTiff(tiff)?.ifd0.get(0x0112)
+  return typeof value === 'number' ? value : 1
+}
+
+/** drawImage options that put a picture, turned clockwise, into the box whose lower-left is (x, y). */
+export function placeTurned(x: number, y: number, w: number, h: number, turn: Turn) {
+  if (turn === 90) return { x, y: y + h, width: h, height: w, rotate: degrees(-90) }
+  if (turn === 180) return { x: x + w, y: y + h, width: w, height: h, rotate: degrees(180) }
+  if (turn === 270) return { x: x + w, y, width: h, height: w, rotate: degrees(90) }
+  return { x, y, width: w, height: h }
 }
 
 /** Decode any browser-supported image file onto a canvas. */
@@ -269,10 +300,6 @@ export async function fileToCanvas(file: File): Promise<HTMLCanvasElement> {
   c.height = img.naturalHeight
   c.getContext('2d')!.drawImage(img, 0, 0)
   return c
-}
-
-async function transcodeToPng(file: File): Promise<ArrayBuffer> {
-  return (await canvasToBlob(await fileToCanvas(file), 'image/png')).arrayBuffer()
 }
 
 export async function pdfToText(file: File, onProgress?: Progress): Promise<Output[]> {
