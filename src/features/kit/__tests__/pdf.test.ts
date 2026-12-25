@@ -148,9 +148,16 @@ describe('pdf kit', () => {
     expect(d.getPage(1).getSize()).toEqual({ width: 841.89, height: 595.28 })
   })
 
-  it('grows pages for margins instead of shrinking content', async () => {
+  it('keeps the page size when adding margins, scaling the content to fit', async () => {
     const d = await outDoc(await run('add-margins-pdf', [await pdfFile([[100, 100]])], { top: 10, right: 10, bottom: 10, left: 10 }))
-    expect(Math.round(d.getPage(0).getSize().width)).toBe(Math.round(100 + 20 * (72 / 25.4)))
+    expect(Math.round(d.getPage(0).getSize().width)).toBe(100)
+    expect(Math.round(d.getPage(0).getSize().height)).toBe(100)
+  })
+
+  it('warns when header or footer text uses characters the standard font cannot draw', async () => {
+    const file = await pdfFile([[200, 200]])
+    const res = await run('pdf-header-footer', [file], { header: 'Résumé 東京', footer: '' })
+    expect(res.type === 'files' && res.files[0].note).toMatch(/replaced with "\?"/)
   })
 
   it('writes text to a PDF across pages', async () => {

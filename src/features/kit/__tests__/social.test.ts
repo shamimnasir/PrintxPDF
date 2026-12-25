@@ -55,6 +55,7 @@ describe('social specs', () => {
   it('formats hashtags', () => {
     expect(formatHashtags('social media marketing\n#Small Business, content tips\nsocial media marketing\n2025\ncafé life', { camel: true }).tags).toEqual(['#SocialMediaMarketing', '#SmallBusiness', '#ContentTips', '#CaféLife'])
     expect(formatHashtags('Big Day, big day', { lower: true }).tags).toEqual(['#bigday'])
+    expect(formatHashtags('#coffee #tea\n#Local Shop', {}).tags).toEqual(['#coffee', '#tea', '#LocalShop'])
     expect(formatHashtags('one two three', { splitSpaces: true, max: 2 })).toEqual({ tags: ['#one', '#two'], dropped: 1 })
     expect(formatHashtags("rock'n'roll!", {}).tags).toEqual(['#rocknroll'])
   })

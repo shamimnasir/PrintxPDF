@@ -3,13 +3,13 @@ import type { ToolContent } from './types'
 export const editPdf: ToolContent = {
   slug: 'edit-pdf',
   answer:
-    'Edit PDF lets you add text, place PNG or JPG pictures, highlight areas, draw boxes and draw freehand on any page, delete unwanted pages, then save the result. It puts new things on top of the existing page; the original text is not retyped or moved. Free, in your browser, nothing uploaded.',
+    'Edit PDF lets you change the text already on a page: click a line, type, and the new wording is saved into the file in the same size, colour, weight and slant. You can also add text, place PNG or JPG pictures, highlight areas, draw boxes and draw freehand, and delete unwanted pages. Free, in your browser, nothing uploaded.',
   whatHeading: 'What does editing a PDF mean?',
   what: [
     {
       term: 'Why a PDF is not like a Word file',
       definition:
-        'A PDF is a fixed-layout format: every letter is pinned to a spot on the page, and the file often carries only the letters it actually uses from each typeface. Retyping a paragraph in place would need the full typeface and a reshuffle of everything after it, which PDF was never built for. This tool takes the practical route: it draws new text, pictures, boxes and freehand lines straight onto the page, exactly where you put them.',
+        'A PDF is a fixed-layout format: every letter is pinned to a spot on the page, and the file often carries only the letters it actually uses from each typeface. So the file cannot simply reflow like a document. This tool edits one line at a time: the old line is removed and the new wording is drawn where it stood, in the same size, colour, weight and slant, using the closest standard font (sans-serif, serif or monospace). A custom typeface is matched in kind, not exactly. A page you change is saved as a picture with the new lines on top, so its other text can no longer be selected or searched, and its links and form fields are lost. Pages you do not change keep everything.',
     },
     {
       term: 'Adding on top versus removing for good',
@@ -29,6 +29,7 @@ export const editPdf: ToolContent = {
   howHeading: 'How to edit a PDF, step by step',
   how: [
     { h: 'Open Edit PDF and drop your file.', x: 'Drag one PDF onto the drop zone. The first page appears in the editor; use the arrows beside Page 1 / N to move through the document.' },
+    { h: 'Click a line to change it.', x: 'Every line of text on the page can be clicked. Type the new wording where it sits; you see it in the colour, weight and kind of font it will be saved in. Press Enter to keep the change or Escape to cancel it. A changed line is outlined so you can find it again.' },
     { h: 'Pick a tool from the toolbar.', x: 'The toolbar offers **Select and move**, **Add text**, **Place an image**, **Draw a rectangle**, **Highlight**, **Freehand ink** and **Erase**. The panel on the right sets the style for new items: text size from 6 to 72 pt, colour, Bold, Filled rectangles, line width, and opacity.' },
     { h: 'Click the page to add an item.', x: 'With Add text, click where the words go; a New text item appears and you edit its wording in the panel. For a picture, choose a PNG or JPG under Image to place, then click the page. For a rectangle, drag out the shape. For freehand ink, draw with the mouse or a finger.' },
     { h: 'Adjust or remove.', x: 'Switch to Select and move to drag any item, or drag the corner square of a picture or rectangle to resize it. Use Delete page to remove the current page. The panel shows the selected item and a Delete this item button; Erase deletes whatever you click. Undo, or Ctrl/Cmd+Z, steps back through the last forty changes.' },
@@ -37,11 +38,11 @@ export const editPdf: ToolContent = {
   faqs: [
     {
       q: 'Can I edit the existing text in a PDF?',
-      a: 'Not in place. This tool adds things on top of the page; it does not retype or move what is already there. A common workaround is a filled white box over the old wording with new text on top, bearing in mind the old text remains in the file. To rewrite a document properly, convert it with [PDF to Word](/tools/pdf-to-word), edit, and export again.',
+      a: 'Yes, one line at a time. Click a line, type, and press Enter. The old words are removed from the page and the new ones are drawn in their place, in the same size, colour, weight and slant. The page you changed is saved as a picture, so its other text can no longer be selected or searched. To rewrite long passages, or a scanned page with no text in it, convert the file with [PDF to Word](/tools/pdf-to-word), edit, and export again.',
     },
     {
       q: 'Which typefaces can I use?',
-      a: 'One clean, standard typeface, regular or bold, at any size from 6 to 72 pt and in any colour. Other typefaces are not available, so text you add will not exactly match a document set in, say, Times or Calibri. The one we use is built into every PDF app, which is why it shows reliably everywhere.',
+      a: 'A changed line is retyped in the standard font closest to the original: a sans-serif, a serif or a monospace face, regular, bold, italic or both, so a line set in Times comes back in a Times-style serif and a bold heading stays bold. A custom typeface such as Calibri is matched in kind, not exactly. New text you add uses one clean sans-serif, regular or bold, from 6 to 72 pt in any colour. These fonts are built into every PDF app, which is why they show reliably everywhere.',
     },
     {
       q: 'Are the edits permanent?',

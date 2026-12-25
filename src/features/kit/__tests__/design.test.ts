@@ -238,6 +238,7 @@ describe('css generators', () => {
     ]
     expect(gradientCss('linear', 90, 'ellipse', stops)).toBe('linear-gradient(90deg, #ff0000 0%, #0000ff 100%)')
     expect(gradientCss('radial', 0, 'circle', stops)).toBe('radial-gradient(circle at center, #ff0000 0%, #0000ff 100%)')
+    expect(gradientCss('linear', 90, 'ellipse', [{ color: '#0000ff', pos: 100 }, { color: '#ff0000', pos: 0 }, { color: '#00ff00', pos: 50 }])).toBe('linear-gradient(90deg, #ff0000 0%, #00ff00 50%, #0000ff 100%)')
     expect(gradientCss('conic', 45, '', stops)).toBe('conic-gradient(from 45deg at center, #ff0000 0%, #0000ff 100%)')
   })
   it('shortens corner values', () => {

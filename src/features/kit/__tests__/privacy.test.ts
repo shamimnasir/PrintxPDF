@@ -166,6 +166,12 @@ describe('privacy specs', () => {
     expect(q.label).toBe('Very weak')
     expect(q.warnings.join(' ')).toMatch(/year/)
     expect(p.estimateStrength('aaaaaaaaaaaaaaaa').bits).toBeLessThan(15)
+    const phrase = p.estimateStrength('tiger lamp river cloud')
+    expect(phrase.warnings).toEqual([])
+    expect(phrase.bits).toBeGreaterThan(p.estimateStrength('tiger lamp river').bits)
+    expect(p.estimateStrength('correct horse battery staple').warnings.some((w) => /dictionary word/.test(w))).toBe(false)
+    expect(p.estimateStrength('Purple-Heron-Quartz-Maple').bits).toBeGreaterThan(60)
+    expect(p.estimateStrength('password password password').warnings.length).toBeGreaterThan(0)
     const strong = p.estimateStrength('x7#Kp2$mQ9vL!r4Z')
     expect(strong.label).toBe('Very strong')
     expect(strong.bits).toBeCloseTo(16 * Math.log2(95), 6)
@@ -305,6 +311,13 @@ describe('privacy specs', () => {
     expect(p.redact('a@b.co', { ...all, style: 'block' }).text).toBe('█'.repeat(6))
     expect(p.redact('a@b.co', { ...all, style: 'redacted' }).text).toBe('[REDACTED]')
     expect(p.redact('a@b.co', { ...all, emails: false, style: 'label' }).text).toBe('a@b.co')
+  })
+
+  it('does not label Social Security numbers or long ID numbers as phones', () => {
+    const all = { emails: true, phones: true, cards: true, ips: true, urls: true }
+    expect(p.redact('SSN 123-45-6789 on file', { ...all, style: 'label' }).text).toBe('SSN 123-45-6789 on file')
+    expect(p.redact('Account 12345678901 closed', { ...all, style: 'label' }).text).toBe('Account 12345678901 closed')
+    expect(p.redact('Call 5551234567 now', { ...all, style: 'label' }).text).toBe('Call [PHONE] now')
   })
 
   it('makes TOTP codes that match RFC 4226 and RFC 6238', async () => {

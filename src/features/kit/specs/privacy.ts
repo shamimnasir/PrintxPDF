@@ -132,10 +132,26 @@ export function estimateStrength(pw: string, guessesPerSecond = 1e10): Strength 
   const warnings: string[] = []
   const lower = pw.toLowerCase()
   let bits: number
+  // A passphrase of three or more plain words (separated by spaces, hyphens or dots) is scored word by word.
+  // A word from the passphrase list costs log2 of the list size, which is what the generator above uses.
+  const parts = pw.split(/[\s\-._,]+/).filter(Boolean)
+  const wordSet = new Set(WORDS)
+  const isPassphrase = parts.length >= 3 && parts.every((w) => /^[A-Za-z]{3,}$/.test(w)) && !COMMON_SET.has(lower)
   if (COMMON_SET.has(lower) || COMMON_SET.has(deleet(lower))) {
     const rank = Math.max(COMMON.indexOf(lower), COMMON.indexOf(deleet(lower)))
     bits = Math.log2(rank + 2) + (lower !== pw ? 1 : 0)
     warnings.push('This is one of the most common passwords. It is among the first anything tries.')
+  } else if (isPassphrase) {
+    const separators = len - parts.join('').length
+    const wordBits = (w: string) => {
+      const l = w.toLowerCase()
+      if (COMMON_WORDS.includes(l)) {
+        warnings.push(`"${w}" is a very common word. Use less common words, or add a word that is not in everyday use.`)
+        return 8
+      }
+      return wordSet.has(l) ? Math.log2(WORDS.length) : w.length * Math.log2(26)
+    }
+    bits = parts.reduce((sum, w) => sum + wordBits(w), 0) + separators * 2
   } else {
     const covered = new Array<boolean>(len).fill(false)
     let patternBits = 0
@@ -720,7 +736,11 @@ export function redact(text: string, o: RedactOptions): { text: string; counts: 
       const digits = m.replace(/\D/g, '').length
       const looksDate = /^\d{4}[-./]\d{1,2}[-./]\d{1,2}$|^\d{1,2}[-./]\d{1,2}[-./]\d{2,4}$/.test(m)
       const formatted = /[+(]/.test(m) || /\d[\s.-]\d/.test(m)
-      if (digits < 7 || digits > 15 || looksDate || (!formatted && digits < 10)) return m
+      // US Social Security numbers (123-45-6789) share the 3-2-4 phone shape; they are not phone numbers.
+      const looksSsn = /^\d{3}-\d{2}-\d{4}$/.test(m)
+      // A long unbroken run (account, order or ID numbers) is not a phone number.
+      const looksLongId = !/[+(\s.-]/.test(m) && digits > 10
+      if (digits < 7 || digits > 15 || looksDate || looksSsn || looksLongId || (!formatted && digits < 10)) return m
       return repl('phone')(m)
     })
   return { text: s, counts }
@@ -1065,6 +1085,7 @@ export const SPECS: KitSpec[] = [
     slug: 'totp-generator',
     input: { kind: 'none' },
     live: true,
+    refreshMs: 1000,
     fields: [
       { key: 'secret', label: 'Secret key or otpauth:// link', type: 'text', default: '', placeholder: 'JBSWY3DPEHPK3PXP' },
       { key: 'digits', label: 'Digits', type: 'select', default: '6', options: [['6', '6'], ['8', '8']] },

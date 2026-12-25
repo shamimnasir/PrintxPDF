@@ -79,7 +79,11 @@ export function sniffSampleRate(b: Uint8Array): number | null {
     if (at >= 0 && at + 16 <= b.length) return new DataView(b.buffer, b.byteOffset).getUint32(at + 12, true) || null
     return null
   }
-  // MP3: skip an ID3v2 tag, then read the first frame header
+  // MP3 only: a file that starts with an ID3 tag or a frame sync. Scanning other containers (WebM,
+  // MP4) for a sync pattern matched their video bytes and reported sound that is not there.
+  const isMp3 = ascii(b, 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)
+  if (!isMp3) return null
+  // skip an ID3v2 tag, then read the first frame header
   let o = 0
   if (ascii(b, 0, 3) === 'ID3' && b.length >= 10) o = 10 + ((b[6] & 0x7f) << 21 | (b[7] & 0x7f) << 14 | (b[8] & 0x7f) << 7 | (b[9] & 0x7f)) + (b[5] & 0x10 ? 10 : 0)
   for (let i = o; i < Math.min(b.length - 4, o + 65536); i++) {

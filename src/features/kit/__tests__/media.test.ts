@@ -241,3 +241,12 @@ describe('media specs', () => {
     expect(big.length).toBe(600 + 3 + 1)
   })
 })
+
+describe('media info sample rate', () => {
+  it('does not read an MP3 rate out of a WebM (video-only) file', async () => {
+    const { sniffSampleRate } = await import('../specs/media')
+    // EBML header of a WebM file followed by bytes that happen to look like an MP3 frame sync
+    const webm = new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x86, 0x81, 0x01, 0x00, 0x00, 0x00, 0xff, 0xfb, 0x90, 0x00, 0x00, 0x00])
+    expect(sniffSampleRate(webm)).toBeNull()
+  })
+})

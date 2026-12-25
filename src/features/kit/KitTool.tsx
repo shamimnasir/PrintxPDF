@@ -145,9 +145,16 @@ function OutputView({ out, slug, onUse }: { out: KitOutput; slug: string; onUse:
             <button type="button" className="btn btn-sm btn-acid" onClick={() => copy(out.text ?? out.html)}>
               Copy {out.text ? 'text' : 'HTML'}
             </button>
-            <button type="button" className="btn btn-sm" onClick={() => save(out.html, out.filename || `${slug}.html`, 'text/html')}>
-              Download HTML
-            </button>
+            {out.text ? (
+              // the text is the result; the HTML is only its page-ready wrapper
+              <button type="button" className="btn btn-sm" onClick={() => save(out.text!, (out.filename || `${slug}.txt`).replace(/\.html?$/i, '.txt'), 'text/plain')}>
+                Download text
+              </button>
+            ) : (
+              <button type="button" className="btn btn-sm" onClick={() => save(out.html, out.filename || `${slug}.html`, 'text/html')}>
+                Download HTML
+              </button>
+            )}
           </div>
         </div>
       )
@@ -277,6 +284,14 @@ export default function KitTool({ tool }: { tool: ToolMeta }) {
       if (id === runId.current) setBusy(false)
     }
   }
+
+  // time-based tools (such as a TOTP code) run again on a timer so the code never goes stale
+  useEffect(() => {
+    if (!spec?.refreshMs) return
+    const id = setInterval(() => execute(spec), spec.refreshMs)
+    return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec, text, text2, files, opts])
 
   // live tools follow every keystroke; the rest wait for the button
   useEffect(() => {

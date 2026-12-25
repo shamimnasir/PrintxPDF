@@ -2,14 +2,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Dropzone } from '../../../components/ui/Dropzone'
 import { useToast } from '../../../components/ui/toastContext'
 import { downloadAll, readAsDataURL, stripExt } from '../../../lib/download'
-import { loadPdf, renderPageToCanvas } from '../../../lib/pdfjs'
+import { canvasToBlob, loadPdf, pdfjs, renderPageToCanvas } from '../../../lib/pdfjs'
 import { uid } from '../../../lib/store'
 import { hexToRgb01, visualRect } from './pdfGeom'
-import { useSearchParams } from 'react-router-dom'
+import { groupRuns, type PlacedText, type TextRun } from './textRuns'
+import { cssFontFamily, DEFAULT_STYLE, inkColor, standardFontName, styleFromFont, type FontHints, type RunStyle } from './textStyle'
+import { Link, useSearchParams } from 'react-router-dom'
 
 type Pdf = Awaited<ReturnType<typeof loadPdf>>
 type Pt = { x: number; y: number }
 type Base = { id: string; page: number }
+/** An existing line of the document that the person has changed. `text` may be empty (a deletion). */
+type EditItem = Base & { kind: 'edit'; key: string; x: number; y: number; w: number; h: number; size: number; text: string; style?: RunStyle }
 /** All coordinates are top-left fractions of the page *as displayed* (rotation already applied). */
 type TextItem = Base & { kind: 'text'; x: number; y: number; text: string; size: number; color: string; bold: boolean }
 type ImageItem = Base & { kind: 'image'; x: number; y: number; w: number; h: number; src: string }
@@ -17,7 +21,7 @@ type RectItem = Base & { kind: 'rect'; x: number; y: number; w: number; h: numbe
 type InkItem = Base & { kind: 'ink'; pts: Pt[]; color: string; width: number }
 type NoteItem = Base & { kind: 'note'; x: number; y: number; w: number; h: number; text: string }
 type FieldItem = Base & { kind: 'field'; x: number; y: number; w: number; h: number; fieldType: 'text' | 'checkbox'; name: string }
-type Item = TextItem | ImageItem | RectItem | InkItem | NoteItem | FieldItem
+type Item = TextItem | ImageItem | RectItem | InkItem | NoteItem | FieldItem | EditItem
 type Mode = 'select' | 'text' | 'image' | 'signature' | 'rect' | 'highlight' | 'note' | 'field' | 'ink' | 'erase'
 
 const MODES: [Mode, string, string][] = [
@@ -58,6 +62,63 @@ function PageThumb({ pdf, page, active, onClick }: { pdf: Pdf; page: number; act
   )
 }
 
+/**
+ * One line of the document, editable where it sits. Unchanged lines are transparent so the page
+ * shows through; a changed or focused line gets a white ground so the original text is hidden.
+ */
+function RunEditor({ run, edited, pxPerPt, onCommit, onRemount }: { run: TextRun; edited: string | undefined; pxPerPt: number; onCommit: (text: string) => void; onRemount: () => void }) {
+  const shown = edited ?? run.text
+  const [focused, setFocused] = useState(false)
+  const cancelled = useRef(false)
+  return (
+    <div
+      className={`edit-run ${edited !== undefined ? 'changed' : ''} ${focused ? 'focused' : ''}`}
+      contentEditable
+      suppressContentEditableWarning
+      spellCheck={false}
+      role="textbox"
+      aria-label={`Text on page ${run.page + 1}: ${run.text}`}
+      style={
+        {
+          left: `${run.x * 100}%`,
+          top: `${run.y * 100}%`,
+          minWidth: `${run.w * 100}%`,
+          height: `${run.h * 100}%`,
+          fontSize: `${Math.max(6, run.size * pxPerPt)}px`,
+          // the line is typed in the look it will be saved in: same family kind, weight, slant and colour
+          fontFamily: cssFontFamily((run.style ?? DEFAULT_STYLE).family),
+          fontWeight: run.style?.bold ? 700 : 400,
+          fontStyle: run.style?.italic ? 'italic' : 'normal',
+          '--run-color': (run.style ?? DEFAULT_STYLE).color,
+        } as React.CSSProperties
+      }
+      onPointerDown={(e) => e.stopPropagation()}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        setFocused(false)
+        if (cancelled.current) {
+          cancelled.current = false
+          onRemount()
+          return
+        }
+        const text = (e.currentTarget.textContent ?? '').replace(/\s*\n\s*/g, ' ')
+        if (text !== shown) onCommit(text)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          e.currentTarget.blur()
+        } else if (e.key === 'Escape') {
+          cancelled.current = true
+          e.currentTarget.blur()
+        }
+      }}
+    >
+      {shown}
+    </div>
+  )
+}
+
 export default function EditTool() {
   const { toast } = useToast()
   const [params] = useSearchParams()
@@ -73,6 +134,10 @@ export default function EditTool() {
   const [sel, setSel] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [pending, setPending] = useState<{ src: string; aspect: number } | null>(null)
+  /** the lines of text already on the current page, which the person can change in place */
+  const [runs, setRuns] = useState<TextRun[]>([])
+  /** bumped to remount a line editor after an Escape, so it shows the saved text again */
+  const [rev, setRev] = useState(0)
 
   // style defaults for newly created items
   const [size, setSize] = useState(18)
@@ -158,12 +223,32 @@ export default function EditTool() {
       const vp = page.getViewport({ scale: 1 })
       if (cancel) return
       setDims({ vw: vp.width, vh: vp.height })
+      // Render first: drawing the page loads its fonts, which the line styles below are read from.
       const c = await renderPageToCanvas(pdf, sourcePage + 1, 1.4)
       if (cancel || !canvasRef.current) return
       const s = canvasRef.current
       s.width = c.width
       s.height = c.height
       s.getContext('2d')?.drawImage(c, 0, 0)
+      // the text on the page, moved into the displayed frame so it lines up with the render
+      const content = await page.getTextContent()
+      if (cancel) return
+      const placed: PlacedText[] = []
+      for (const it of content.items) {
+        if (!('str' in it) || !it.str) continue
+        const m = pdfjs.Util.transform(vp.transform, it.transform)
+        // pdf.js reports `width` in points already (the viewport is at scale 1), so it is not scaled again
+        placed.push({ str: it.str, x: m[4], baseline: m[5], width: it.width, size: Math.hypot(m[2], m[3]), font: it.fontName })
+      }
+      const pixels = c.getContext('2d', { willReadFrequently: true })
+      setRuns(
+        groupRuns(placed, sourcePage, vp.width, vp.height).map((run) => {
+          const font = run.font && page.commonObjs.has(run.font) ? (page.commonObjs.get(run.font) as FontHints) : null
+          const look = styleFromFont({ name: font?.name, bold: font?.bold, black: font?.black, italic: font?.italic, generic: run.font ? content.styles[run.font]?.fontFamily : undefined })
+          const box = pixels?.getImageData(Math.floor(run.x * c.width), Math.floor(run.y * c.height), Math.max(1, Math.ceil(run.w * c.width)), Math.max(1, Math.ceil(run.h * c.height)))
+          return { ...run, style: { ...look, color: (box && inkColor(box.data)) || DEFAULT_STYLE.color } }
+        }),
+      )
     })()
     return () => {
       cancel = true
@@ -213,6 +298,19 @@ export default function EditTool() {
   /** Item is a union, so a keyed patch cannot be typed as Partial<Item>; the cast is contained here. */
   const patch = (id: string, p: Record<string, string | number | boolean>) =>
     setItems((list) => list.map((i) => (i.id === id ? ({ ...i, ...p } as Item) : i)))
+
+  /** Records a change to an existing line. Setting it back to the original removes the change. */
+  const commitEdit = (run: TextRun, text: string) => {
+    if (text === run.text) {
+      push((list) => list.filter((i) => !(i.kind === 'edit' && i.key === run.key)))
+      return
+    }
+    push((list) => {
+      const existing = list.find((i): i is EditItem => i.kind === 'edit' && i.key === run.key)
+      const edit: EditItem = { id: existing?.id ?? uid(), kind: 'edit', page: run.page, key: run.key, x: run.x, y: run.y, w: run.w, h: run.h, size: run.size, text, style: run.style }
+      return existing ? list.map((i) => (i === existing ? edit : i)) : [...list, edit]
+    })
+  }
 
   // ---- stage pointer handling ----
   const onStageDown = (e: React.PointerEvent) => {
@@ -350,12 +448,71 @@ export default function EditTool() {
       const { PDFDocument, StandardFonts, rgb, degrees, LineCapStyle } = await import('pdf-lib')
       const source = await PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true, updateMetadata: false })
       const doc = await PDFDocument.create()
-      const copied = await doc.copyPages(source, pageOrder.length ? pageOrder : Array.from({ length: source.getPageCount() }, (_, i) => i))
-      copied.forEach((page) => doc.addPage(page))
+      const order = pageOrder.length ? pageOrder : Array.from({ length: source.getPageCount() }, (_, i) => i)
+      const copied = await doc.copyPages(source, order)
       const regular = await doc.embedFont(StandardFonts.Helvetica)
       const heavy = await doc.embedFont(StandardFonts.HelveticaBold)
+      // a changed line is retyped in the standard font closest to its original, embedded once per look
+      const standard = new Map<string, Awaited<ReturnType<typeof doc.embedFont>>>()
+      const fontFor = async (style: RunStyle) => {
+        const name = standardFontName(style)
+        if (!standard.has(name)) standard.set(name, await doc.embedFont(name as (typeof StandardFonts)[keyof typeof StandardFonts]))
+        return { name, font: standard.get(name)! }
+      }
+      const edits = items.filter((i): i is EditItem => i.kind === 'edit')
+      for (let k = 0; k < order.length; k++) {
+        const src = order[k]
+        const pageEdits = edits.filter((e) => e.page === src)
+        if (!pageEdits.length || !pdf) {
+          doc.addPage(copied[k])
+          continue
+        }
+        // The original text of an edited page must not survive in the file, so the page is redrawn
+        // from its render with the edited lines painted over. Unedited pages keep their real text.
+        const vp = (await pdf.getPage(src + 1)).getViewport({ scale: 1 })
+        const c = await renderPageToCanvas(pdf, src + 1, 2)
+        const ctx = c.getContext('2d')
+        if (!ctx) throw new Error('This browser could not prepare the page')
+        ctx.fillStyle = '#ffffff'
+        for (const e of pageEdits) {
+          const pad = 2
+          ctx.fillRect(e.x * c.width - pad, e.y * c.height - pad, e.w * c.width + pad * 2, e.h * c.height + pad * 2)
+        }
+        const picture = await doc.embedJpg(await (await canvasToBlob(c, 'image/jpeg', 0.92)).arrayBuffer())
+        const flat = doc.addPage([vp.width, vp.height])
+        flat.drawImage(picture, { x: 0, y: 0, width: vp.width, height: vp.height })
+      }
+      for (const e of edits) {
+        if (!e.text) continue
+        const pageIndex = order.indexOf(e.page)
+        if (pageIndex < 0) continue
+        const page = doc.getPage(pageIndex)
+        const line = e.text.replace(/\s+/g, ' ')
+        const { VW, VH } = visualRect(page, 0, 0, 1, 1)
+        const style = e.style ?? DEFAULT_STYLE
+        const { name, font } = await fontFor(style)
+        let width: number
+        try {
+          width = font.widthOfTextAtSize(line, e.size)
+        } catch {
+          const bad = [...line].find((ch) => {
+            try {
+              font.widthOfTextAtSize(ch, e.size)
+              return false
+            } catch {
+              return true
+            }
+          })
+          throw new Error(`“${bad ?? line}” cannot be drawn. Changed text uses the standard font ${name}, which covers Western European letters, digits and common punctuation.`)
+        }
+        // baseline sits 0.8 of a line below the top of the line box, the same place the editor shows it
+        const r = visualRect(page, e.x, e.y - (0.2 * e.size) / VH, width / VW, e.size / VH)
+        const [cr, cg, cb] = hexToRgb01(style.color)
+        page.drawText(line, { x: r.x, y: r.y, size: e.size, font, color: rgb(cr, cg, cb), rotate: degrees(r.rotateAngle) })
+      }
       for (const it of items) {
-        const pageIndex = (pageOrder.length ? pageOrder : Array.from({ length: source.getPageCount() }, (_, i) => i)).indexOf(it.page)
+        if (it.kind === 'edit') continue
+        const pageIndex = order.indexOf(it.page)
         if (pageIndex < 0) continue
         const page = doc.getPage(pageIndex)
         const { VW, VH } = visualRect(page, 0, 0, 1, 1)
@@ -426,9 +583,13 @@ export default function EditTool() {
       <div className="stack" style={{ maxWidth: 720 }}>
         <Dropzone accept=".pdf" multiple={false} onFiles={(f) => setFile(f[0])} label="Drop a PDF to edit" />
         <p className="muted">
-          Add text, pictures, boxes and freehand drawing on top of the existing pages, then save them into the file.
-          The original text is not retyped: this puts new things on top of the page rather than changing what is
-          already there.
+          Click any line of text on a page to change it, the way you would in a document editor. You can also add
+          text, pictures, boxes and freehand drawing, then save everything into the file. A changed line keeps its
+          size, colour, weight and slant, and is retyped in the closest standard font (sans-serif, serif or
+          monospace), so a custom typeface is matched in kind, not exactly. The original words are removed from the
+          page, so copy and search will not find them.
+          Pages you change are saved as pictures, so their links and form fields are lost. Pages you do not touch keep
+          their text as it was.
         </p>
       </div>
     )
@@ -446,6 +607,11 @@ export default function EditTool() {
               ›
             </button>
             <span className="badge">{pageItems.length} on this page</span>
+            {pdf && !runs.length && (
+              <span className="muted">
+                No selectable text on this page, so nothing here can be edited. If it is a scan, <Link to="/tools/ocr-pdf">run OCR</Link> first.
+              </span>
+            )}
             {pdf && (
               <button
                 className="btn btn-sm btn-ghost"
@@ -488,9 +654,22 @@ export default function EditTool() {
           onPointerCancel={onStageUp}
         >
           <canvas ref={canvasRef} />
+          {runs.map((run) => {
+            const edited = items.find((i): i is EditItem => i.kind === 'edit' && i.key === run.key)?.text
+            return (
+              <RunEditor
+                key={`${run.key}:${edited ?? run.text}:${rev}`}
+                run={run}
+                edited={edited}
+                pxPerPt={pxPerPt}
+                onCommit={(text) => commitEdit(run, text)}
+                onRemount={() => setRev((n) => n + 1)}
+              />
+            )
+          })}
           {pageItems.map((it) => {
             const isSel = it.id === sel
-            if (it.kind === 'ink') return null
+            if (it.kind === 'ink' || it.kind === 'edit') return null
             if (it.kind === 'text')
               return (
                 <div
@@ -755,8 +934,10 @@ export default function EditTool() {
           {busy ? 'Saving…' : `Save & download (${items.length})`}
         </button>
         <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
-            Ctrl/Cmd+Z undoes the last change. Text is written in a standard font. Everything is placed on top of the
-          page, so the original text underneath stays as it is. Highlights and page deletion are included in the saved PDF. To remove sensitive text for good, use Redact PDF.
+          Ctrl/Cmd+Z undoes the last change. A changed line keeps its size, colour, weight and slant, in the closest
+          standard font, and its old words are removed; that page is saved as a picture. Added text, pictures and boxes
+          sit on top of the page, so anything they cover is still in the file. To remove sensitive text for good, use
+          Redact PDF.
         </p>
       </div>
       </div>

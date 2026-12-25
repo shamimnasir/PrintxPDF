@@ -277,14 +277,14 @@ function findMatchesSafely(pattern: string, flags: string, text: string): Promis
 
 const SQL_KEYWORDS = new Set(
   (
-    'add all alter and any as asc between by case cast check column constraint create cross current_date current_time current_timestamp database default delete desc distinct drop else end except exists false fetch for foreign from full group having if ilike in index inner insert intersect into is join left like limit natural not null nulls offset on or order outer over partition primary references returning right rows select set table then top true truncate union unique update using values view when where window with recursive interval lateral escape collate begin commit rollback transaction grant revoke ' +
+    'add all alter and any as asc between by case cast check column constraint create key cross current_date current_time current_timestamp database default delete desc distinct drop else end except exists false fetch for foreign from full group having if ilike in index inner insert intersect into is join left like limit natural not null nulls offset on or order outer over partition primary references returning right rows select set table then top true truncate union unique update using values view when where window with recursive interval lateral escape collate begin commit rollback transaction grant revoke ' +
     'count sum avg min max coalesce nullif lower upper trim substring extract now round abs length concat'
   ).split(/\s+/),
 )
 const SQL_FUNCS = new Set('count sum avg min max coalesce nullif lower upper trim substring extract now round abs length concat cast'.split(' '))
 // clauses that start a new line at the current depth, longest first so "group by" wins over "group"
 const SQL_CLAUSES = [
-  'insert into', 'delete from', 'group by', 'order by', 'partition by', 'union all', 'left outer join', 'right outer join', 'full outer join', 'left join', 'right join', 'inner join', 'full join', 'cross join', 'natural join',
+  'create table', 'insert into', 'delete from', 'group by', 'order by', 'partition by', 'union all', 'left outer join', 'right outer join', 'full outer join', 'left join', 'right join', 'inner join', 'full join', 'cross join', 'natural join',
   'select', 'from', 'where', 'having', 'limit', 'offset', 'values', 'update', 'set', 'join', 'union', 'except', 'intersect', 'returning', 'with', 'window', 'fetch',
 ]
 
@@ -321,7 +321,7 @@ export function formatSql(sql: string, indent = '  ', upper = true): string {
   let prevWord = ''
   const push = (s: string) => {
     const last = line.slice(-1)
-    const call = s === '(' && /\w$/.test(line) && (SQL_FUNCS.has(prevWord) || (!SQL_KEYWORDS.has(prevWord) && clause !== 'insert into' && clause !== 'update' && clause !== 'from' && !clause.endsWith('join')))
+    const call = s === '(' && /\w$/.test(line) && (SQL_FUNCS.has(prevWord) || (!SQL_KEYWORDS.has(prevWord) && clause !== 'create table' && clause !== 'insert into' && clause !== 'update' && clause !== 'from' && !clause.endsWith('join')))
     const noSpace = call || line.trim() === '' || last === '(' || last === '.' || s === ',' || s === ')' || s === '.' || s === ';' || s === '::' || line.endsWith('::')
     line += (noSpace ? '' : ' ') + s
   }
@@ -670,6 +670,7 @@ export function beautifyCss(css: string, ind = '  '): string {
   let out = ''
   let depth = 0
   let paren = 0
+  let inUrl = false
   const nl = () => {
     out = out.replace(/[ \t]+$/, '') + '\n' + ind.repeat(depth)
   }
@@ -684,10 +685,17 @@ export function beautifyCss(css: string, ind = '  '): string {
       out += t.v
       continue
     }
-    if (t.v === '(') paren++
-    if (t.v === ')') paren = Math.max(0, paren - 1)
+    if (t.v === '(') {
+      paren++
+      // a url(...) holds data as written, such as a base64 image: its commas are not separators
+      if (/url$/i.test(out)) inUrl = true
+    }
+    if (t.v === ')') {
+      paren = Math.max(0, paren - 1)
+      if (paren === 0) inUrl = false
+    }
     if (paren > 0 || t.v === '(' || t.v === ')') {
-      out += t.v === ',' ? ', ' : t.v
+      out += t.v === ',' && !inUrl ? ', ' : t.v
       continue
     }
     switch (t.v) {
