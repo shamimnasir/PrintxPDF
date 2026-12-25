@@ -3791,26 +3791,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "Abre el PDF y elige File → Export as PDF. Despliega Permissions, activa “Require password to open document” y define la contraseña. Las versiones actuales de macOS usan AES-256."
-              ],
-              [
-                "LibreOffice",
-                "Elige File → Export as → Export as PDF, abre Security, selecciona Set Passwords e introduce la contraseña de apertura. Es gratis y multiplataforma."
-              ],
-              [
-                "Microsoft Word",
-                "Elige File → Save As, selecciona PDF, abre Options y activa “Encrypt the document with a password”."
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "Ve a All tools → Protect a PDF → Encrypt with password. Exige contraseña para abrir y elige compatibilidad Acrobat X o posterior para AES-256."
-              ],
-              [
-                "qpdf",
-                "Para scripts o lotes, ejecuta `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. Es gratuito y de código abierto."
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "Abre el PDF y elige File → Export as PDF. Despliega Permissions, activa “Require password to open document” y define la contraseña. Las versiones actuales de macOS usan AES-256."
+              },
+              {
+                "h": "LibreOffice",
+                "x": "Elige File → Export as → Export as PDF, abre Security, selecciona Set Passwords e introduce la contraseña de apertura. Es gratis y multiplataforma."
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "Elige File → Save As, selecciona PDF, abre Options y activa “Encrypt the document with a password”."
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "Ve a All tools → Protect a PDF → Encrypt with password. Exige contraseña para abrir y elige compatibilidad Acrobat X o posterior para AES-256."
+              },
+              {
+                "h": "qpdf",
+                "x": "Para scripts o lotes, ejecuta `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. Es gratuito y de código abierto."
+              }
             ]
           },
           {
@@ -4080,15 +4080,7 @@
             "t": "table",
             "head": [
               "Diseño",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "Texto de 24 pt",
               "Úsalo para"
             ],
             "rows": [
@@ -10052,26 +10044,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "Abra o PDF e escolha File → Export as PDF. Expanda Permissions, marque “Require password to open document” e defina a senha. As versões atuais do macOS usam AES-256."
-              ],
-              [
-                "LibreOffice",
-                "Escolha File → Export as → Export as PDF, abra Security, clique em Set Passwords e informe a senha de abertura. É grátis e multiplataforma."
-              ],
-              [
-                "Microsoft Word",
-                "Escolha File → Save As, selecione PDF, abra Options e marque “Encrypt the document with a password”."
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "Vá a All tools → Protect a PDF → Encrypt with password. Exija senha para abrir e escolha compatibilidade Acrobat X ou posterior para AES-256."
-              ],
-              [
-                "qpdf",
-                "Para scripts ou lotes, execute `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. É grátis e de código aberto."
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "Abra o PDF e escolha File → Export as PDF. Expanda Permissions, marque “Require password to open document” e defina a senha. As versões atuais do macOS usam AES-256."
+              },
+              {
+                "h": "LibreOffice",
+                "x": "Escolha File → Export as → Export as PDF, abra Security, clique em Set Passwords e informe a senha de abertura. É grátis e multiplataforma."
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "Escolha File → Save As, selecione PDF, abra Options e marque “Encrypt the document with a password”."
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "Vá a All tools → Protect a PDF → Encrypt with password. Exija senha para abrir e escolha compatibilidade Acrobat X ou posterior para AES-256."
+              },
+              {
+                "h": "qpdf",
+                "x": "Para scripts ou lotes, execute `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. É grátis e de código aberto."
+              }
             ]
           },
           {
@@ -10341,51 +10333,43 @@
             "t": "table",
             "head": [
               "Layout",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "Texto de 24 pt",
               "Use para"
             ],
             "rows": [
               [
-                "1 por hoja",
+                "1 por folha",
                 "≈13pt",
                 "Quase nunca; uma folha por slide"
               ],
               [
-                "2 por hoja",
+                "2 por folha",
                 "≈13pt",
                 "Gráficos densos que você precisa ler"
               ],
               [
-                "3 por hoja",
+                "3 por folha",
                 "≈6,5pt",
                 "Aula ao vivo; linhas para anotações"
               ],
               [
-                "4 por hoja",
+                "4 por folha",
                 "≈6,5pt",
-                "Fazer poucas anotações"
+                "Anotações leves"
               ],
               [
-                "6 por hoja",
+                "6 por folha",
                 "≈6,5pt",
-                "Revisar; 60 slides em 5 folhas duplex"
+                "Revisão; 60 slides em 5 folhas frente e verso"
               ],
               [
-                "9 por hoja",
+                "9 por folha",
                 "≈4pt",
                 "Só para localizar slides"
               ],
               [
-                "Esquema",
-                "Tamaño normal",
+                "Estrutura de tópicos",
+                "Tamanho normal",
                 "Você só precisa do texto"
               ]
             ]
@@ -16309,26 +16293,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "PDF खोलें और File → Export as PDF चुनें। Permissions खोलें, “Require password to open document” चालू करें और पासवर्ड सेट करें। मौजूदा macOS AES-256 इस्तेमाल करता है।"
-              ],
-              [
-                "LibreOffice",
-                "File → Export as → Export as PDF चुनें, Security खोलें, Set Passwords दबाएँ और खोलने वाला पासवर्ड दें। यह मुफ्त और कई प्लेटफ़ॉर्म पर उपलब्ध है।"
-              ],
-              [
-                "Microsoft Word",
-                "File → Save As में PDF चुनें, Options खोलें और “Encrypt the document with a password” चालू करें।"
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "All tools → Protect a PDF → Encrypt with password चुनें। खोलने के लिए पासवर्ड आवश्यक करें और AES-256 के लिए Acrobat X या नया चुनें।"
-              ],
-              [
-                "qpdf",
-                "स्क्रिप्ट या बैच काम के लिए `qpdf --encrypt user owner 256 -- in.pdf out.pdf` चलाएँ। यह मुफ्त और ओपन-सोर्स है।"
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "PDF खोलें और File → Export as PDF चुनें। Permissions खोलें, “Require password to open document” चालू करें और पासवर्ड सेट करें। मौजूदा macOS AES-256 इस्तेमाल करता है।"
+              },
+              {
+                "h": "LibreOffice",
+                "x": "File → Export as → Export as PDF चुनें, Security खोलें, Set Passwords दबाएँ और खोलने वाला पासवर्ड दें। यह मुफ्त और कई प्लेटफ़ॉर्म पर उपलब्ध है।"
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "File → Save As में PDF चुनें, Options खोलें और “Encrypt the document with a password” चालू करें।"
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "All tools → Protect a PDF → Encrypt with password चुनें। खोलने के लिए पासवर्ड आवश्यक करें और AES-256 के लिए Acrobat X या नया चुनें।"
+              },
+              {
+                "h": "qpdf",
+                "x": "स्क्रिप्ट या बैच काम के लिए `qpdf --encrypt user owner 256 -- in.pdf out.pdf` चलाएँ। यह मुफ्त और ओपन-सोर्स है।"
+              }
             ]
           },
           {
@@ -16598,52 +16582,44 @@
             "t": "table",
             "head": [
               "लेआउट",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "24pt टेक्स्ट",
               "किसके लिए"
             ],
             "rows": [
               [
-                "1 por hoja",
+                "1 प्रति पन्ना",
                 "≈13pt",
-                "शायद ही कभी; हर स्लाइड पर एक शीट"
+                "लगभग कभी नहीं; हर स्लाइड पर एक पन्ना"
               ],
               [
-                "2 por hoja",
+                "2 प्रति पन्ना",
                 "≈13pt",
-                "पढ़ने योग्य घने चार्ट"
+                "घने चार्ट जिन्हें पढ़ना ज़रूरी है"
               ],
               [
-                "3 por hoja",
-                "≈6,5pt",
-                "लाइव क्लास; नोट्स की लाइनें"
+                "3 प्रति पन्ना",
+                "≈6.5pt",
+                "लाइव क्लास; नोट्स के लिए रेखाएँ"
               ],
               [
-                "4 por hoja",
-                "≈6,5pt",
-                "हल्के नोट्स"
+                "4 प्रति पन्ना",
+                "≈6.5pt",
+                "हल्की टिप्पणियाँ"
               ],
               [
-                "6 por hoja",
-                "≈6,5pt",
-                "रिविज़न; 60 स्लाइड 5 डुप्लेक्स शीट में"
+                "6 प्रति पन्ना",
+                "≈6.5pt",
+                "दोहराई; 60 स्लाइड 5 दोनों तरफ़ छपे पन्नों पर"
               ],
               [
-                "9 por hoja",
+                "9 प्रति पन्ना",
                 "≈4pt",
-                "केवल स्लाइड खोजने के लिए"
+                "सिर्फ़ स्लाइड ढूँढने के लिए"
               ],
               [
-                "Esquema",
-                "Tamaño normal",
-                "सिर्फ टेक्स्ट चाहिए"
+                "आउटलाइन",
+                "सामान्य आकार",
+                "जब सिर्फ़ टेक्स्ट चाहिए"
               ]
             ]
           },
@@ -22566,26 +22542,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "افتح PDF واختر File → Export as PDF. وسّع Permissions، وفعّل “Require password to open document”، ثم عيّن كلمة المرور. تستخدم إصدارات macOS الحالية AES-256."
-              ],
-              [
-                "LibreOffice",
-                "اختر File → Export as → Export as PDF، وافتح Security، ثم Set Passwords وأدخل كلمة فتح الملف. البرنامج مجاني ومتعدد الأنظمة."
-              ],
-              [
-                "Microsoft Word",
-                "اختر File → Save As وحدد PDF، ثم افتح Options وفعّل “Encrypt the document with a password”."
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "انتقل إلى All tools → Protect a PDF → Encrypt with password. اطلب كلمة مرور لفتح الملف واختر Acrobat X أو أحدث لاستخدام AES-256."
-              ],
-              [
-                "qpdf",
-                "للمهام البرمجية أو المجمعة، نفّذ `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. الأداة مجانية ومفتوحة المصدر."
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "افتح PDF واختر File → Export as PDF. وسّع Permissions، وفعّل “Require password to open document”، ثم عيّن كلمة المرور. تستخدم إصدارات macOS الحالية AES-256."
+              },
+              {
+                "h": "LibreOffice",
+                "x": "اختر File → Export as → Export as PDF، وافتح Security، ثم Set Passwords وأدخل كلمة فتح الملف. البرنامج مجاني ومتعدد الأنظمة."
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "اختر File → Save As وحدد PDF، ثم افتح Options وفعّل “Encrypt the document with a password”."
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "انتقل إلى All tools → Protect a PDF → Encrypt with password. اطلب كلمة مرور لفتح الملف واختر Acrobat X أو أحدث لاستخدام AES-256."
+              },
+              {
+                "h": "qpdf",
+                "x": "للمهام البرمجية أو المجمعة، نفّذ `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. الأداة مجانية ومفتوحة المصدر."
+              }
             ]
           },
           {
@@ -22855,51 +22831,43 @@
             "t": "table",
             "head": [
               "التخطيط",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "نص 24 نقطة",
               "الاستخدام"
             ],
             "rows": [
               [
-                "1 por hoja",
+                "1 في الورقة",
                 "≈13pt",
-                "نادرًا؛ ورقة لكل شريحة"
+                "نادراً؛ ورقة لكل شريحة"
               ],
               [
-                "2 por hoja",
+                "2 في الورقة",
                 "≈13pt",
-                "الرسوم الكثيفة التي تحتاج إلى قراءتها"
+                "رسوم بيانية كثيفة تحتاج إلى قراءتها"
               ],
               [
-                "3 por hoja",
-                "≈6,5pt",
+                "3 في الورقة",
+                "≈6.5pt",
                 "محاضرة مباشرة؛ أسطر للملاحظات"
               ],
               [
-                "4 por hoja",
-                "≈6,5pt",
-                "إضافة ملاحظات قليلة"
+                "4 في الورقة",
+                "≈6.5pt",
+                "تعليقات خفيفة"
               ],
               [
-                "6 por hoja",
-                "≈6,5pt",
-                "المراجعة؛ 60 شريحة في 5 أوراق على الوجهين"
+                "6 في الورقة",
+                "≈6.5pt",
+                "المراجعة؛ 60 شريحة على 5 أوراق مطبوعة على الوجهين"
               ],
               [
-                "9 por hoja",
+                "9 في الورقة",
                 "≈4pt",
-                "للعثور على الشرائح فقط"
+                "للبحث عن الشرائح فقط"
               ],
               [
-                "Esquema",
-                "Tamaño normal",
+                "مخطط تفصيلي",
+                "حجم عادي",
                 "عندما تحتاج إلى النص فقط"
               ]
             ]
@@ -28823,26 +28791,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "PDF খুলে File → Export as PDF বেছে নিন। Permissions খুলে “Require password to open document” চালু করুন এবং পাসওয়ার্ড দিন। বর্তমান macOS AES-256 ব্যবহার করে।"
-              ],
-              [
-                "LibreOffice",
-                "File → Export as → Export as PDF বেছে Security খুলুন, Set Passwords চাপুন এবং খোলার পাসওয়ার্ড দিন। এটি বিনামূল্যে ও বহু প্ল্যাটফর্মে চলে।"
-              ],
-              [
-                "Microsoft Word",
-                "File → Save As-এ PDF বেছে Options খুলুন এবং “Encrypt the document with a password” চালু করুন।"
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "All tools → Protect a PDF → Encrypt with password খুলুন। খোলার জন্য পাসওয়ার্ড বাধ্যতামূলক করুন এবং AES-256-এর জন্য Acrobat X বা নতুন সংস্করণ বেছে নিন।"
-              ],
-              [
-                "qpdf",
-                "স্ক্রিপ্ট বা ব্যাচ কাজে `qpdf --encrypt user owner 256 -- in.pdf out.pdf` চালান। এটি বিনামূল্যের ওপেন-সোর্স টুল।"
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "PDF খুলে File → Export as PDF বেছে নিন। Permissions খুলে “Require password to open document” চালু করুন এবং পাসওয়ার্ড দিন। বর্তমান macOS AES-256 ব্যবহার করে।"
+              },
+              {
+                "h": "LibreOffice",
+                "x": "File → Export as → Export as PDF বেছে Security খুলুন, Set Passwords চাপুন এবং খোলার পাসওয়ার্ড দিন। এটি বিনামূল্যে ও বহু প্ল্যাটফর্মে চলে।"
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "File → Save As-এ PDF বেছে Options খুলুন এবং “Encrypt the document with a password” চালু করুন।"
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "All tools → Protect a PDF → Encrypt with password খুলুন। খোলার জন্য পাসওয়ার্ড বাধ্যতামূলক করুন এবং AES-256-এর জন্য Acrobat X বা নতুন সংস্করণ বেছে নিন।"
+              },
+              {
+                "h": "qpdf",
+                "x": "স্ক্রিপ্ট বা ব্যাচ কাজে `qpdf --encrypt user owner 256 -- in.pdf out.pdf` চালান। এটি বিনামূল্যের ওপেন-সোর্স টুল।"
+              }
             ]
           },
           {
@@ -29112,52 +29080,44 @@
             "t": "table",
             "head": [
               "লেআউট",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "24pt লেখা",
               "কখন ব্যবহার"
             ],
             "rows": [
               [
-                "1 por hoja",
+                "প্রতি পাতায় 1টি",
                 "≈13pt",
-                "প্রায় কখনোই নয়; এক স্লাইডে এক কাগজ"
+                "প্রায় কখনো নয়; প্রতি স্লাইডে একটি পাতা"
               ],
               [
-                "2 por hoja",
+                "প্রতি পাতায় 2টি",
                 "≈13pt",
-                "যে ঘন চার্ট পড়তে হবে"
+                "ঘন চার্ট যা পড়তে হবে"
               ],
               [
-                "3 por hoja",
-                "≈6,5pt",
-                "লাইভ ক্লাস; নোটের লাইন"
+                "প্রতি পাতায় 3টি",
+                "≈6.5pt",
+                "সরাসরি ক্লাস; নোট লেখার লাইন"
               ],
               [
-                "4 por hoja",
-                "≈6,5pt",
-                "অল্প নোট নেওয়া"
+                "প্রতি পাতায় 4টি",
+                "≈6.5pt",
+                "হালকা মন্তব্য"
               ],
               [
-                "6 por hoja",
-                "≈6,5pt",
-                "রিভিশন; দুই পাশে ৫ পাতায় ৬০ স্লাইড"
+                "প্রতি পাতায় 6টি",
+                "≈6.5pt",
+                "রিভিশন; দুই পিঠে 5 পাতায় 60টি স্লাইড"
               ],
               [
-                "9 por hoja",
+                "প্রতি পাতায় 9টি",
                 "≈4pt",
                 "শুধু স্লাইড খুঁজতে"
               ],
               [
-                "Esquema",
-                "Tamaño normal",
-                "শুধু লেখা দরকার"
+                "আউটলাইন",
+                "স্বাভাবিক আকার",
+                "যখন শুধু লেখা দরকার"
               ]
             ]
           },
@@ -35080,26 +35040,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "Mở PDF và chọn File → Export as PDF. Mở rộng Permissions, bật “Require password to open document” rồi đặt mật khẩu. macOS hiện nay dùng AES-256."
-              ],
-              [
-                "LibreOffice",
-                "Chọn File → Export as → Export as PDF, mở Security, chọn Set Passwords và nhập mật khẩu mở tệp. Công cụ miễn phí và đa nền tảng."
-              ],
-              [
-                "Microsoft Word",
-                "Chọn File → Save As, chọn PDF, mở Options rồi bật “Encrypt the document with a password”."
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "Mở All tools → Protect a PDF → Encrypt with password. Yêu cầu mật khẩu để mở và chọn Acrobat X trở lên để dùng AES-256."
-              ],
-              [
-                "qpdf",
-                "Với quy trình tự động hoặc hàng loạt, chạy `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. Công cụ miễn phí và mã nguồn mở."
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "Mở PDF và chọn File → Export as PDF. Mở rộng Permissions, bật “Require password to open document” rồi đặt mật khẩu. macOS hiện nay dùng AES-256."
+              },
+              {
+                "h": "LibreOffice",
+                "x": "Chọn File → Export as → Export as PDF, mở Security, chọn Set Passwords và nhập mật khẩu mở tệp. Công cụ miễn phí và đa nền tảng."
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "Chọn File → Save As, chọn PDF, mở Options rồi bật “Encrypt the document with a password”."
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "Mở All tools → Protect a PDF → Encrypt with password. Yêu cầu mật khẩu để mở và chọn Acrobat X trở lên để dùng AES-256."
+              },
+              {
+                "h": "qpdf",
+                "x": "Với quy trình tự động hoặc hàng loạt, chạy `qpdf --encrypt user owner 256 -- in.pdf out.pdf`. Công cụ miễn phí và mã nguồn mở."
+              }
             ]
           },
           {
@@ -35369,52 +35329,44 @@
             "t": "table",
             "head": [
               "Bố cục",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "Chữ 24pt",
               "Dùng khi"
             ],
             "rows": [
               [
-                "1 por hoja",
+                "1 slide mỗi trang",
                 "≈13pt",
-                "Hầu như không; mỗi slide một tờ"
+                "Hầu như không dùng; mỗi slide một tờ"
               ],
               [
-                "2 por hoja",
+                "2 slide mỗi trang",
                 "≈13pt",
-                "Biểu đồ dày cần đọc"
+                "Biểu đồ dày đặc cần đọc rõ"
               ],
               [
-                "3 por hoja",
+                "3 slide mỗi trang",
                 "≈6,5pt",
-                "Học trực tiếp; có dòng ghi chú"
+                "Học trên lớp; có dòng kẻ để ghi chú"
               ],
               [
-                "4 por hoja",
+                "4 slide mỗi trang",
                 "≈6,5pt",
-                "Ghi chú ngắn"
+                "Ghi chú ít"
               ],
               [
-                "6 por hoja",
+                "6 slide mỗi trang",
                 "≈6,5pt",
                 "Ôn tập; 60 slide trên 5 tờ in hai mặt"
               ],
               [
-                "9 por hoja",
+                "9 slide mỗi trang",
                 "≈4pt",
                 "Chỉ để tìm slide"
               ],
               [
-                "Esquema",
-                "Tamaño normal",
-                "Chỉ cần nội dung chữ"
+                "Dàn ý",
+                "Cỡ chữ thường",
+                "Khi chỉ cần phần chữ"
               ]
             ]
           },
@@ -41353,26 +41305,26 @@
           {
             "t": "steps",
             "items": [
-              [
-                "macOS Preview",
-                "打开 PDF，选择 File → Export as PDF。展开 Permissions，勾选 “Require password to open document” 并设置密码。当前 macOS 版本使用 AES-256。"
-              ],
-              [
-                "LibreOffice",
-                "选择 File → Export as → Export as PDF，打开 Security，点击 Set Passwords 并输入打开密码。它免费且支持多个平台。"
-              ],
-              [
-                "Microsoft Word",
-                "选择 File → Save As 并选 PDF，打开 Options，勾选 “Encrypt the document with a password”。"
-              ],
-              [
-                "Adobe Acrobat Pro",
-                "进入 All tools → Protect a PDF → Encrypt with password。选择打开文件时需要密码，并设为 Acrobat X 或更新版本以使用 AES-256。"
-              ],
-              [
-                "qpdf",
-                "需要脚本或批量处理时，运行 `qpdf --encrypt user owner 256 -- in.pdf out.pdf`。它免费且开源。"
-              ]
+              {
+                "h": "macOS Preview",
+                "x": "打开 PDF，选择 File → Export as PDF。展开 Permissions，勾选 “Require password to open document” 并设置密码。当前 macOS 版本使用 AES-256。"
+              },
+              {
+                "h": "LibreOffice",
+                "x": "选择 File → Export as → Export as PDF，打开 Security，点击 Set Passwords 并输入打开密码。它免费且支持多个平台。"
+              },
+              {
+                "h": "Microsoft Word",
+                "x": "选择 File → Save As 并选 PDF，打开 Options，勾选 “Encrypt the document with a password”。"
+              },
+              {
+                "h": "Adobe Acrobat Pro",
+                "x": "进入 All tools → Protect a PDF → Encrypt with password。选择打开文件时需要密码，并设为 Acrobat X 或更新版本以使用 AES-256。"
+              },
+              {
+                "h": "qpdf",
+                "x": "需要脚本或批量处理时，运行 `qpdf --encrypt user owner 256 -- in.pdf out.pdf`。它免费且开源。"
+              }
             ]
           },
           {
@@ -41642,52 +41594,44 @@
             "t": "table",
             "head": [
               "布局",
-              {
-                "es": "Texto de 24 pt",
-                "pt-BR": "Texto de 24 pt",
-                "hi": "24pt टेक्स्ट",
-                "ar": "نص 24 نقطة",
-                "bn": "24pt লেখা",
-                "vi": "Chữ 24pt",
-                "zh-CN": "24pt 正文"
-              },
+              "24pt 正文",
               "适用场景"
             ],
             "rows": [
               [
-                "1 por hoja",
+                "每页 1 张",
                 "≈13pt",
-                "几乎不用；每页一张纸"
+                "几乎不用；每张幻灯片占一页纸"
               ],
               [
-                "2 por hoja",
+                "每页 2 张",
                 "≈13pt",
-                "需要仔细阅读的密集图表"
+                "需要看清的密集图表"
               ],
               [
-                "3 por hoja",
-                "≈6,5pt",
-                "课堂记笔记；带备注横线"
+                "每页 3 张",
+                "≈6.5pt",
+                "课堂听讲；带笔记横线"
               ],
               [
-                "4 por hoja",
-                "≈6,5pt",
+                "每页 4 张",
+                "≈6.5pt",
                 "少量批注"
               ],
               [
-                "6 por hoja",
-                "≈6,5pt",
-                "复习；60 页用 5 张双面纸"
+                "每页 6 张",
+                "≈6.5pt",
+                "复习；60 张幻灯片双面打印 5 张纸"
               ],
               [
-                "9 por hoja",
+                "每页 9 张",
                 "≈4pt",
-                "仅用于查找页面"
+                "仅用于查找幻灯片"
               ],
               [
-                "Esquema",
-                "Tamaño normal",
-                "只需要文字内容"
+                "大纲",
+                "正常字号",
+                "只需要文字时"
               ]
             ]
           },

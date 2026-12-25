@@ -83,6 +83,7 @@ import rolling51 from './localized-posts/rolling-51.json'
 import rolling52 from './localized-posts/rolling-52.json'
 import { LANGUAGE_PACKS as basePacks, guidePath, normalizeLocalizedGuides } from './localizedGuides'
 import type { LanguagePack, LocalizedGuide } from './localizedGuides'
+import type { Block } from './types'
 export { guidePath } from './localizedGuides'
 
 const translations: { locale: string; guides: LocalizedGuide[] }[] = [esPosts, esBatch1, esBatch2, ptPosts, { ...hiPosts, guides: [...hiPosts.guides, ...hiBatch1.guides, ...hiBatch2.guides, ...hiBatch3.guides, ...hiBatch4.guides, ...hiBatch5.guides, ...hiBatch6.guides, ...hiBatch7.guides, ...hiBatch8.guides] }, { ...arPosts, guides: [...arPosts.guides, ...arBatch1.guides, ...arBatch2.guides, ...arBatch3.guides, ...arBatch4.guides, ...arBatch5.guides, ...arBatch6.guides, ...arBatch7.guides, ...arBatch8.guides, ...arBatch9.guides, ...arBatch10.guides, ...arBatch11.guides] }, { ...bnPosts, guides: [...bnPosts.guides, ...bnBatch1.guides, ...bnBatch2.guides, ...bnBatch3.guides, ...bnBatch4.guides, ...bnBatch5.guides, ...bnBatch6.guides, ...bnBatch7.guides, ...bnBatch8.guides, ...bnBatch9.guides, ...bnBatch10.guides, ...bnBatch11.guides] }, { ...viPosts, guides: [...viPosts.guides, ...viBatch1.guides, ...viBatch2.guides, ...viBatch3.guides, ...viBatch4.guides, ...viBatch5.guides, ...viBatch6.guides, ...viBatch7.guides, ...viBatch8.guides, ...viBatch9.guides, ...viBatch10.guides] }, zhPosts]
@@ -136,6 +137,18 @@ export function languagePack(locale: string, hub: string): LanguagePack | undefi
   return LANGUAGE_PACKS.find((pack) => pack.locale.toLowerCase() === locale.toLowerCase() && pack.hub === hub)
 }
 
+/** A block of the wrong shape renders as an empty page: one bad table cell loses the whole guide. */
+function hasRenderableText(block: Block): boolean {
+  const text = (value: unknown) => typeof value === 'string'
+  switch (block.t) {
+    case 'ul':
+    case 'ol': return block.items.every(text)
+    case 'steps': return block.items.every((item) => text(item.h) && text(item.x))
+    case 'table': return block.head.every(text) && block.rows.every((row) => row.every(text))
+    default: return text(block.x)
+  }
+}
+
 export function localizedContentIssues(): string[] {
   const issues: string[] = []
   const locales = new Set<string>()
@@ -162,6 +175,9 @@ export function localizedContentIssues(): string[] {
       const words = body.trim().split(/\s+/).filter(Boolean).length
       const cjkCharacters = [...body.replace(/\s/g, '')].length
       if (hasCjk ? cjkCharacters < 800 : words < 250) issues.push(`${route} has ${hasCjk ? `${cjkCharacters} CJK characters` : `${words} body words`}, needs ${hasCjk ? 'at least 800 CJK characters' : 'at least 250 words'}`)
+      for (const block of guide.body || []) {
+        if (!hasRenderableText(block)) issues.push(`${route} has a malformed ${block.t} block`)
+      }
       if (!guide.tool || !guide.ctaLabel) issues.push(`${route} needs a real tool and localized CTA`)
       for (const prose of [guide.title, guide.answer, body, ...guide.faqs.flatMap((faq) => [faq.q, faq.a])]) {
         if (prose.includes(String.fromCharCode(0x2014))) issues.push(`${route} contains an em dash`)

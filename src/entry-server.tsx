@@ -15,6 +15,8 @@ export async function render(url: string, config: Partial<SiteConfig>): Promise<
   // "outlined" as a hidden segment plus a swap script, even when it finished, so crawlers
   // without JavaScript would see "Loading…" and hydration would attach to moved nodes;
   // an unbounded chunk size keeps every completed boundary inline.
+  // React swallows a render error inside Suspense and ships the fallback; fail the build instead.
+  const errors: unknown[] = []
   const { prelude } = await prerenderToNodeStream(
     <StrictMode>
       <StaticRouter location={url} basename={basename}>
@@ -23,8 +25,9 @@ export async function render(url: string, config: Partial<SiteConfig>): Promise<
         </ToastProvider>
       </StaticRouter>
     </StrictMode>,
-    { progressiveChunkSize: Infinity },
+    { progressiveChunkSize: Infinity, onError: (error) => { errors.push(error) } },
   )
+  if (errors.length) throw new Error(`entry-server: ${url} failed to render: ${String(errors[0])}`)
   let html = ''
   for await (const chunk of prelude) html += chunk
   if (html.includes('<div hidden id="S:') || html.includes('<!--$?-->')) {

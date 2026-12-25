@@ -5,7 +5,7 @@
 // them with esbuild (an explicit devDependency) and import the result.
 
 import { build } from 'esbuild'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -65,6 +65,13 @@ async function main() {
     })),
   }
   await writeFile(path.join(ROOT, 'src/content/localized-guide-routes.json'), JSON.stringify(languageRoutes))
+
+  // Each language page loads exactly the guides that the sitemap and prerender list. Hand-written
+  // import lists drifted apart once and served the hub in place of hundreds of guides.
+  await mkdir(path.join(ROOT, 'src/content/generated'), { recursive: true })
+  for (const pack of LANGUAGE_PACKS) {
+    await writeFile(path.join(ROOT, `src/content/generated/guides-${pack.locale}.json`), JSON.stringify(pack.guides))
+  }
 
   // ---------- sitemap ----------
   const urls = [

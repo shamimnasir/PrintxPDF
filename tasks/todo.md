@@ -493,3 +493,33 @@ and returns focus; no overflow at 375 px.
 
 Noticed, not changed: the same guide's "Convert" step says the tool can give one PDF per image. It
 only makes one multi-page PDF.
+
+## 2026-12-25: SEO, translated guides served their hub (branch fix/seo-translated-guides)
+
+- [x] Root cause: `src/pages/localized/*.tsx` kept hand-written import lists without rolling-40..50,
+      so 105 of 228 guides per locale (735 URLs) rendered the hub, then added noindex and pointed
+      canonical at the hub. Pages now load `src/content/generated/`, written by gen-seo from
+      `LANGUAGE_PACKS`, the same list the sitemap uses.
+- [x] Fixed the faults that hid behind it: 14 guides crashed on malformed blocks, broken links to
+      /pricing and /tools/undefined, repeated paragraphs, raw tool slugs, hardcoded article dates.
+- [x] Unknown URLs now 404 (the rewrite to the app shell covers only /account and /admin).
+- [x] Guards: audit:site flags duplicate h1, content test flags malformed blocks, prerender fails
+      on a render error.
+- [ ] Release, then `npm run indexnow` and request re-indexing in Search Console.
+- [ ] Not fixed in code: few backlinks (20 referring domains), 1,596 translated pages on a young
+      domain, Vercel Security Checkpoint answering non-verified clients with 429.
+
+Review: build 2,171 pages, audit:site no issues, 493 tests (two hit the 5 s timeout under load and
+passed on rerun), worker 71, tsc clean. SEO snapshot differences are on translated pages only.
+
+### Search Console readings, 2026-12-25 (URL-prefix property, data to 12/21)
+- Indexed 992. Not indexed 1.2K: discovered, never crawled 1,004; noindex 99; crawled, not indexed 91;
+  alternate canonical 9. One URL indexed though blocked by robots.txt.
+- The noindex list holds 85 translated guides (the hub fault fixed above, plus two retired image-guide
+  addresses) and 14 print/sign-in URLs that are meant to be hidden.
+- [x] 301 the seven retired image-guide addresses to `images-to-pdf` (vercel.json, takes effect on deploy).
+- Of the 1,000 listed uncrawled URLs: 827 translated guides, 103 tool pages, 70 blog posts.
+- 3 months: 889 clicks, 31.5K impressions, position 45.5. Most clicks are searches for the brand name.
+- External links 423: wordpress.org 315 and github.com 86, mostly to /privacy and /terms.
+- [ ] Decide: hold translated guides out of the sitemap/index until tool pages are crawled.
+- [ ] After release: request re-indexing and validate the noindex fix in Search Console.

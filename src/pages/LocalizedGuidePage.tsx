@@ -31,7 +31,7 @@ function InlineCopy({ text }: { text: string }) {
   return <>{nodes}</>
 }
 
-function LocalizedBlock({ block }: { block: Block }) {
+function LocalizedBlock({ block, tool }: { block: Block; tool: string }) {
   switch (block.t) {
     case 'p': return <p><InlineCopy text={block.x} /></p>
     case 'h2': return <h2>{block.x}</h2>
@@ -45,8 +45,18 @@ function LocalizedBlock({ block }: { block: Block }) {
     case 'warn': return <aside className={`callout ${block.t}`}><p><InlineCopy text={block.x} /></p></aside>
     case 'quote': return <blockquote><InlineCopy text={block.x} /></blockquote>
     case 'code': return <pre className="code">{block.x}</pre>
-    case 'cta': return <p><InlineCopy text={block.x} /> <Link to={localizedToolPath(block.tool)}>{block.tool}</Link></p>
+    case 'cta': {
+      const path = localizedToolPath(block.tool || tool)
+      const name = TOOLS.find((item) => `/tools/${item.slug}` === path)?.name || block.tool || tool
+      return <p><InlineCopy text={block.x} /> <Link to={path}>{name}</Link></p>
+    }
   }
+}
+
+/** Some translations open the body with the summary and close it with the button label. The
+ *  page already shows both, so printing them again only adds duplicate text. */
+function withoutRepeats(body: Block[], guide: { answer: string; ctaLabel: string }): Block[] {
+  return body.filter((block) => !(block.t === 'p' && block.x === guide.answer) && !(block.t === 'cta' && block.x === guide.ctaLabel))
 }
 
 const toolDirectoryLabel: Record<string, string> = { es: 'Todas las herramientas', 'pt-BR': 'Todas as ferramentas', hi: 'सभी टूल', ar: 'كل الأدوات', bn: 'সব টুল', vi: 'Tất cả công cụ', 'zh-CN': '查看所有工具' }
@@ -72,7 +82,7 @@ function contentLinkTarget(href: string): string {
   if (href.startsWith('/एक्सटेंशन/')) return '/extensions/chrome'
   if (href === '/प्रिंट' || href === '/print') return '/print'
   if (href === '/वेबसाइट-बटन' || href === '/botão do site') return '/website-button'
-  if (href.startsWith('/मूल्य')) return '/donate'
+  if (href === '/pricing' || href.startsWith('/मूल्य')) return '/donate'
   if (href.startsWith('/गोपनीयता')) return '/privacy'
   if (href.trim().startsWith('/ ')) return '/privacy'
   return href
@@ -197,7 +207,7 @@ export default function LocalizedGuidePage({ pack }: { pack: LanguagePack }) {
         </div>
         <ToolShot slug={guide.tool} caption={guide.ctaLabel} />
         <div className="prose">
-          {guide.body ? guide.body.map((block, index) => <LocalizedBlock key={index} block={block} />) : guide.sections?.map((section) => (
+          {guide.body ? withoutRepeats(guide.body, guide).map((block, index) => <LocalizedBlock key={index} block={block} tool={guide.tool} />) : guide.sections?.map((section) => (
             <section key={section.heading}>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}

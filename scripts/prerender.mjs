@@ -355,10 +355,10 @@ async function main() {
       const bodyHtml = await ssr(route)
       const schema = [
         crumbs([{ name: pack.homeLabel, path: '/' }, { name: pack.hubTitle, path: hubRoute }, { name: guide.title, path: route }]),
-        { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.metaDescription, image: `${SITE}${guideImage(guideArtForTool(guide.tool))}`, abstract: guide.answer, mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${route}` }, datePublished: '2026-10-03', dateModified: '2026-10-03', author: person, publisher: org, keywords: [guide.keyword, ...guide.secondaryKeywords].join(', '), inLanguage: pack.locale, isAccessibleForFree: true },
+        { '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.metaDescription, image: `${SITE}${guideImage(guideArtForTool(guide.tool))}`, abstract: guide.answer, mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${route}` }, datePublished: guide.published, dateModified: guide.updated, author: person, publisher: org, keywords: [guide.keyword, ...guide.secondaryKeywords].join(', '), inLanguage: pack.locale, isAccessibleForFree: true },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: guide.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
       ]
-      await writeRoute(route, pageHtml(shell, { route, noindex: noindexAll, title: guide.metaTitle, description: guide.metaDescription, canonical: `${SITE}${route}`, keywords: [guide.keyword, ...guide.secondaryKeywords], schema, bodyHtml, published: '2026-10-03', updated: '2026-10-03', lang: pack.locale, dir: pack.dir, alternates, image: `${SITE}${guideImage(guideArtForTool(guide.tool))}`, imageAlt: GUIDE_IMAGE_ALT[guideArtForTool(guide.tool)] }))
+      await writeRoute(route, pageHtml(shell, { route, noindex: noindexAll, title: guide.metaTitle, description: guide.metaDescription, canonical: `${SITE}${route}`, keywords: [guide.keyword, ...guide.secondaryKeywords], schema, bodyHtml, published: guide.published, updated: guide.updated, lang: pack.locale, dir: pack.dir, alternates, image: `${SITE}${guideImage(guideArtForTool(guide.tool))}`, imageAlt: GUIDE_IMAGE_ALT[guideArtForTool(guide.tool)] }))
       count++
     }
   }

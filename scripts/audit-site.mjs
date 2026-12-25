@@ -42,6 +42,7 @@ const isKnown = (r) => known.has(r) || SHELL_ROUTES.some((re) => re.test(r))
 const titles = new Map()
 const descriptions = new Map()
 const hreflangByRoute = new Map()
+const headings = new Map()
 
 const expectedLocale = (route) => {
   const match = /^\/(es|pt-br|hi|ar|bn|vi|zh-cn)\//i.exec(route)
@@ -89,6 +90,9 @@ for (const [route, { html }] of pages) {
   // a noindex, sign-in-only route (/account) legitimately renders nothing until the browser takes over
   if (h1s.length === 0 && !noindex) add(route, 'no-h1', '')
   else if (h1s.length > 1) add(route, 'multiple-h1', `${h1s.length}`)
+
+  const heading = h1s[0]?.replace(/<[^>]+>/g, '').trim()
+  if (heading && !noindex) headings.set(heading, [...(headings.get(heading) || []), route])
 
   for (const img of tagsOf(body, 'img')) {
     if (attr(img, 'alt') === null) add(route, 'img-without-alt', img.slice(0, 90))
@@ -149,6 +153,8 @@ for (const [route, page] of hreflangByRoute) {
 
 for (const [title, routes] of titles) if (routes.length > 1) add(routes.join(', '), 'duplicate-title', title.slice(0, 60))
 for (const [desc, routes] of descriptions) if (routes.length > 1) add(routes.join(', '), 'duplicate-description', desc.slice(0, 60))
+
+for (const [heading, routes] of headings) if (routes.length > 1) add(routes.join(', '), 'duplicate-h1', heading.slice(0, 60))
 
 // ---------- sitemap ----------
 const sitemap = await readFile(path.join(DIST, 'sitemap.xml'), 'utf8')

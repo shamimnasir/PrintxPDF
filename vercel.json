@@ -1,5 +1,12 @@
 {
   "redirects": [
+    { "source": "/es/guias/convertir-fotos-a-pdf", "destination": "/es/guias/images-to-pdf", "permanent": true },
+    { "source": "/pt-br/guias/converter-fotos-para-pdf", "destination": "/pt-br/guias/images-to-pdf", "permanent": true },
+    { "source": "/hi/guides/photo-se-pdf-kaise-banaye", "destination": "/hi/guides/images-to-pdf", "permanent": true },
+    { "source": "/ar/adella/sowar-ila-pdf", "destination": "/ar/adella/images-to-pdf", "permanent": true },
+    { "source": "/bn/guides/chobi-theke-pdf", "destination": "/bn/guides/images-to-pdf", "permanent": true },
+    { "source": "/vi/guides/chuyen-anh-sang-pdf", "destination": "/vi/guides/images-to-pdf", "permanent": true },
+    { "source": "/zh-cn/guides/tupian-zhuan-pdf", "destination": "/zh-cn/guides/images-to-pdf", "permanent": true },
     {
       "source": "/",
       "has": [
@@ -225,6 +232,16 @@
       "permanent": true
     },
     {
+      "source": "/extensions",
+      "destination": "/extensions/chrome",
+      "permanent": false
+    },
+    {
+      "source": "/extensions/:browser((?!chrome$)[^/]+)",
+      "destination": "/extensions/chrome",
+      "permanent": false
+    },
+    {
       "source": "/pricing",
       "destination": "/donate",
       "permanent": true
@@ -232,7 +249,11 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!.*\\.).*)",
+      "source": "/(account|admin)",
+      "destination": "/app"
+    },
+    {
+      "source": "/(account|admin)/(.*)",
       "destination": "/app"
     }
   ],
